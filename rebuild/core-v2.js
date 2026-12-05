@@ -1,5 +1,5 @@
 const G=(function core(){
- const foods={boar:{n:"岩殻肉",xp:90,price:65,desc:"脂の香りが強く、噛むほどに赤身の甘みが広がる。"},frog:{n:"ヘビガエルの肉",xp:25,price:18,desc:"淡白で弾力があり、焼くと香ばしい。"},tiger:{n:"バロンタイガーの肉",xp:65,price:55,desc:"繊維が太く、濃厚な肉汁があふれる。"},snake:{n:"沼蛇の肉",xp:45,price:38,desc:"白く締まった身は、火を通すとほろりと崩れる。"},herb:{n:"蜜香草",xp:45,price:30,desc:"青い葉から蜜のような香りが立ち、後味は爽やか。"},rare:{n:"灼蜜根",xp:180,price:180,desc:"赤褐色の根。外は硬いが加熱すると柔らかくなり、辛味のあとに濃い甘みが残る。",compatible:{basil:{atk:.12,cal:.15}}},garara:{n:"ガララワニの肉",xp:650,price:550,desc:"厚い肉から芳醇な脂が溶け、力強い旨味が長く残る。"},ration:{n:"携帯食",xp:8,price:12,desc:"干し肉と穀物を固めた保存食。"}};
+ const foods={boar:{n:"岩殻肉",xp:90,price:65,desc:"脂の香りが強く、噛むほどに赤身の甘みが広がる。"},frog:{n:"ヘビガエルの肉",xp:25,price:18,desc:"淡白で弾力があり、焼くと香ばしい。"},tiger:{n:"バロンタイガーの肉",xp:65,price:55,desc:"繊維が太く、濃厚な肉汁があふれる。"},snake:{n:"沼蛇の肉",xp:80,price:75,desc:"白く締まった身は、火を通すとほろりと崩れる。"},herb:{n:"蜜香草",xp:45,price:30,desc:"青い葉から蜜のような香りが立ち、後味は爽やか。"},rare:{n:"灼蜜根",xp:180,price:180,desc:"赤褐色の根。外は硬いが加熱すると柔らかくなり、辛味のあとに濃い甘みが残る。",compatible:{basil:{atk:.12,cal:.15}}},garara:{n:"ガララワニの肉",xp:650,price:550,desc:"厚い肉から芳醇な脂が溶け、力強い旨味が長く残る。"},ration:{n:"携帯食",xp:8,price:12,desc:"干し肉と穀物を固めた保存食。"}};
  const slots=["前菜","スープ","魚料理","肉料理","主菜","サラダ","デザート","ドリンク"];
  Object.assign(foods,{
  broth:{n:"岩殻骨のスープ",xp:60,price:44,desc:"澄んだ琥珀色。骨の旨味と香ばしさが溶け込む。"},
@@ -14,7 +14,7 @@ const G=(function core(){
  boar:{n:"岩殻イノシシ",cl:4,hp:350,atk:25,def:7,spd:12,xp:75,food:"boar",ai:[["突進",1.2,60],["牙の払い",.95,40]]},
  frog:{n:"ヘビガエル",cl:1,hp:26,atk:6,def:2,spd:8,xp:18,food:"frog",ai:[["跳びつき",1,65],["噛みつき",.85,35]]},
  tiger:{n:"バロンタイガー",cl:3,hp:105,atk:21,def:5,spd:20,xp:40,food:"tiger",ai:[["爪",1,50],["噛みつき",1.1,35],["飛びかかり",1.35,15]]},
- snake:{n:"沼蛇",cl:2,hp:50,atk:10,def:4,spd:14,xp:30,food:"snake",ai:[["噛みつき",1,50],["締めつけ",1.25,30],["尾の払い",.7,20,"all"]]},
+ snake:{n:"沼蛇",cl:5,hp:180,atk:32,def:8,spd:16,xp:75,food:"snake",ai:[["噛みつき",1,50],["締めつけ",1.25,30],["尾の払い",.7,20,"all"]]},
  garara:{n:"ガララワニ",cl:8,hp:3300,atk:108,def:24,spd:38,xp:430,food:"garara",ai:[["噛みつき",1,55],["尾のなぎ払い",.75,25,"all"],["強い噛みつき",1.45,20]]}
  };
  const actors={basil:{n:"バジル",base:[105,19,4,12,75],growth:[15,4,1,2,2]},toriko:{n:"トリコ",base:[185,48,11,19,150],growth:[22,6,1.5,1.5,3]}};
@@ -30,7 +30,7 @@ const G=(function core(){
  const descriptions={heat:"拳を赤熱させて打ち込む。",kick:"脚に熱を集中した強烈な蹴り。",fork:"指をフォークの形にして突く。",knife:"手刀で切り裂く。",nail:"同じ箇所に高速打撃を重ねる。"};
  for(const [f,rs] of Object.entries(ranks))rs.forEach((x,i)=>{skills[x.id]={...skills[f],...x,n:x.n||skills[f].n+(i?"・"+(i+1)+"段階":""),h:x.h||1,family:f,rank:i+1,desc:descriptions[f]}});
  // Stages are arrays of data, independent of the generic encounter generator.
- const stages={intro:{n:"始まりの町近郊・杉の谷",steps:4,pool:[["frog",80],["snake",20]],gather:"herb",rare:"rare",boss:"boar",recommended:10},baron1:{n:"バロン諸島・鬼の口から湿地",steps:4,pool:[["frog",55],["tiger",20],["snake",25]],gather:"herb",rare:"rare",next:"baron2",event:"巨大な足跡を発見。普段は奥にいる猛獣が湿地まで追いやられている。",recommended:18},baron2:{n:"バロン諸島・ババリア島奥地",steps:6,pool:[["frog",35],["tiger",40],["snake",25]],gather:"herb",rare:"rare",boss:"garara",recommended:25}};
+ const stages={intro:{n:"始まりの町近郊・杉の谷",steps:4,pool:[["frog",100]],gather:"herb",rare:"rare",boss:"boar",recommended:10},baron1:{n:"バロン諸島・鬼の口から湿地",steps:4,pool:[["frog",55],["tiger",20],["snake",25]],gather:"herb",rare:"rare",next:"baron2",event:"巨大な足跡を発見。普段は奥にいる猛獣が湿地まで追いやられている。",recommended:18},baron2:{n:"バロン諸島・ババリア島奥地",steps:6,pool:[["frog",35],["tiger",40],["snake",25]],gather:"herb",rare:"rare",boss:"garara",recommended:25}};
  const copy=o=>JSON.parse(JSON.stringify(o));
  const need=l=>Math.floor(40+7*(l-1)+.25*(l-1)**2);
  const rnd=(n,r=Math.random)=>Math.floor(r()*n);
@@ -42,7 +42,7 @@ const G=(function core(){
  function sync(s,a){a.selected??={};a.known??={};for(const f of family[a.id]||[]){const list=learned(s,a,f);if(!list.length)continue;const latest=list[list.length-1];if(a.known[f]!==latest||!list.includes(a.selected[f])){if(a.known[f]&&a.known[f]!==latest)log(s,actors[a.id].n+"："+skills[latest].n+"を習得");a.known[f]=latest;a.selected[f]=latest}}}
  function selectRank(s,a,f,id){if(s.phase!=="town"||!learned(s,a,f).includes(id))return false;sync(s,a);a.selected[f]=id;return true}
  function setCourse(s,a,slot,id){if(s.phase!=="town"||!slots.includes(slot)||a.id!=="basil"||id&&(!a.eaten[id]||courseData[id]?.slot!==slot))return false;const old=stats(a);a.course??={};if(id)a.course[slot]=id;else delete a.course[slot];const st=stats(a);if(a.hp>0)a.hp=Math.max(1,Math.min(st.hp,a.hp+st.hp-old.hp));if(a.cal>0)a.cal=Math.max(1,Math.min(st.cal,a.cal+st.cal-old.cal));return true}
- function migrate(s){s.flags??={};s.course??={};for(const a of s.party){a.course??={};a.selected??={};a.known??={};a.growthStage??=0;sync(s,a)}if(s.battle){s.battle.auto??={};for(const e of s.battle.foes){e.history??=[]}for(const a of s.party){const o=s.battle.orders[a.id];if(o&&!available(s,a).includes(o.skill))delete s.battle.orders[a.id]}}if(s.checkpoint)migrate(s.checkpoint);return s}
+ function migrate(s){s.flags??={};s.course??={};for(const a of s.party){a.course??={};a.selected??={};a.known??={};a.growthStage??=0;sync(s,a)}if(s.battle){s.battle.auto??={};for(const e of s.battle.foes){e.history??=[];if(e.id==="snake"&&e.hpVersion!==2){e.hp=e.hp>0?Math.min(enemies.snake.hp,Math.ceil(e.hp*enemies.snake.hp/50)):0;e.hpVersion=2}}for(const a of s.party){const o=s.battle.orders[a.id];if(o&&!available(s,a).includes(o.skill))delete s.battle.orders[a.id]}}if(s.checkpoint)migrate(s.checkpoint);return s}
  function unlockAuto(s,id){s.flags??={};s.flags["auto_"+id]=true}
  function unlockGrowth(s,a,stage){growth(a,()=>{a.growthStage=Math.max(a.growthStage||0,stage)});sync(s,a)}
  function join(s,id,level,previous=null,absenceXp=0){if(s.party.length>=4||s.party.some(a=>a.id===id)||!actors[id])return false;const a=previous||actor(id,level);if(previous){xp(s,a,Math.floor(absenceXp*.5));growth(a,()=>{a.lv=Math.max(a.lv,level)})}s.party.push(a);sync(s,a);return true}
@@ -58,7 +58,7 @@ const G=(function core(){
  function snapshot(s){const p=copy(s);p.checkpoint=null;p.battle=null;return p}
  function enter(s,id,story){s.checkpoint=snapshot(s);s.stage=id;s.step=0;s.story=story;s.phase="explore";log(s,stages[id].n+"へ出発")}
  function encounter(stage,r=Math.random){const count=1+rnd(3,r);return Array.from({length:count},()=>weighted(stages[stage].pool,r))}
- function battle(s,ids,boss=false){s.phase="battle";s.battle={boss,round:1,foes:ids.map((id,i)=>({id,key:i,hp:enemies[id].hp,history:[]})),orders:{},auto:{}};log(s,ids.map(id=>enemies[id].n).join("、")+" が現れた！")}
+ function battle(s,ids,boss=false){s.phase="battle";s.battle={boss,round:1,foes:ids.map((id,i)=>({id,key:i,hp:enemies[id].hp,history:[],hpVersion:2})),orders:{},auto:{}};log(s,ids.map(id=>enemies[id].n).join("、")+" が現れた！")}
  function forward(s,r=Math.random){if(s.phase!=="explore")return;const st=stages[s.stage];if(s.step>=st.steps){if(st.boss){battle(s,[st.boss],true);return}if(st.next){log(s,st.event);s.stage=st.next;s.step=0;return}}s.step++;const p=r();if(p<.65)battle(s,encounter(s.stage,r));else if(p<.84){const f=weighted([["herb",35],["fish",20],["fruit",20],["water",15],["broth",10]],r);add(s,f,2);s.seen[f]=true;log(s,foods[f].n+"を2個入手")}else if(p<.91){const f=weighted([["rare",40],["spice",35],["amber",25]],r);add(s,f);s.seen[f]=true;log(s,"希少食材 "+foods[f].n+" を発見！")}else log(s,"周囲を警戒しながら先へ進んだ。")}
  const alive=a=>a.hp>0&&a.cal>0;
  const damage=(atk,m,def,guard=false,r=Math.random)=>Math.max(1,Math.round((atk*m-def)*(.95+.1*r())*(guard?.5:1)));
