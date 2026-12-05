@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101719">
+  <meta name="description" content="美食屋の弟子から始まる物語。行動を選び、仲間と戦い、料理を食べて強くなる。">
+  <link rel="preload" href="assets/cover.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="campaign-content.js" defer></script>
+  <script src="campaign.js" defer></script>
+  <script src="game.js" defer></script>
+  <title>狩りの前に ─ 美食屋の修業</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <button class="wordmark" data-do="home" aria-label="狩りの前に タイトルへ">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7l9-5Z" stroke="currentColor"/><path d="m7 14 5-7 5 7M9 17l3-4 3 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>狩りの前に</span>
+      </button>
+      <div class="top-actions">
+        <button class="quiet" data-do="help" aria-label="遊び方">遊び方</button>
+        <button class="quiet sound" data-do="sound" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4ZM17 9c2 1 2 5 0 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>音 OFF</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="app"></main>
+  <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <form method="dialog"><button class="quiet close" aria-label="閉じる">閉じる</button></form>
+    <h2 id="help-title">遊び方</h2>
+    <dl>
+      <dt>ストーリー</dt><dd>選択肢で行動し、パーティーを最大４人まで編成する。敵は同時に最大５体。仲間のコマンドと対象を選ぶと敵味方とも素早さ順に行動する。食べられる敵は勝利後の食事で、組手は勝利時に経験値を得る。最大カロリーはキャラごとのレベルの節目と、適合する特別な食材で増える。</dd>
+      <dt>ダメージ</dt><dd>当たった相手の上に、攻撃１発ごとの数字が出る。∞釘パンチだけ合計を１回表示する。</dd>
+      <dt>カロリー</dt><dd>技を使うと消費する。携帯食は１戦に１回使えて、食べた仲間のカロリーが３目盛り回復する。</dd>
+      <dt>練習の狩り・探索</dt><dd>痕跡を調べると、獲物の弱点や地形の使い方がわかる。場所を選ぶたびに夜が進む。</dd>
+      <dt>狩り</dt><dd>獣の仕草は次の行動の合図。突進は「かわす」、二連突きは「息を整える」で身構えよう。獣によって有効な手が変わる。</dd>
+      <dt>筋読みと捕獲</dt><dd>近くか側面で獣に触れると、直後の動きが読める。打撃や回避で獣の体勢を崩したら、側面や隙を突いてノッキングを狙おう。打撃を重ねても仕留められる。</dd>
+      <dt>料理</dt><dd>捕獲後はそのまま次の狩りへ進める。焚き火で作った料理はフルコース候補に登録できる。</dd>
+    </dl>
+    <p class="source-credit">『トリコ』© 島袋光年／集英社。人物画像は小学館集英社プロダクションのTVアニメ配信告知素材を使用。一部のモンスター画像には原作のコマを使用。<br>
+      <a href="https://shonenjumpplus.com/episode/10833519556325021793" target="_blank" rel="noopener noreferrer">原作第１話</a> ・
+      <a href="https://prtimes.jp/main/html/rd/p/000000864.000002610.html" target="_blank" rel="noopener noreferrer">人物画像の出典</a> ・ <a href="https://renote.net/articles/83721#article__item__23332195" target="_blank" rel="noopener noreferrer">バロン諸島の獣の画像出典</a> ・ <a href="https://renote.net/articles/83721/page/2#article__item__23332207" target="_blank" rel="noopener noreferrer">トロルコング</a> ・ <a href="https://renote.net/articles/83721/page/4#article__item__23332226" target="_blank" rel="noopener noreferrer">デビル大蛇</a>
+    </p>
+  </dialog>
+</body>
+</html>
