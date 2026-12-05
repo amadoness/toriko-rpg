@@ -57,7 +57,7 @@ const G=(function core(){
  function recover(s){for(const a of s.party){const st=stats(a),ko=a.hp<=0||a.cal<=0,b=courseBonus(a),h=Math.ceil(st.hp*(.1+(b.heal||0))),cal=Math.ceil(st.cal*(.1+(b.refuel||0)));a.hp=ko?Math.ceil(st.hp*.1):Math.min(st.hp,a.hp+h);a.cal=ko?Math.ceil(st.cal*.1):Math.min(st.cal,a.cal+cal)}}
  function snapshot(s){const p=copy(s);p.checkpoint=null;p.battle=null;return p}
  function enter(s,id,story){s.checkpoint=snapshot(s);s.stage=id;s.step=0;s.story=story;s.phase="explore";log(s,stages[id].n+"へ出発")}
- function encounter(stage,r=Math.random){const count=1+rnd(5,r);return Array.from({length:count},()=>weighted(stages[stage].pool,r))}
+ function encounter(stage,r=Math.random){const count=1+rnd(3,r);return Array.from({length:count},()=>weighted(stages[stage].pool,r))}
  function battle(s,ids,boss=false){s.phase="battle";s.battle={boss,round:1,foes:ids.map((id,i)=>({id,key:i,hp:enemies[id].hp,history:[]})),orders:{},auto:{}};log(s,ids.map(id=>enemies[id].n).join("、")+" が現れた！")}
  function forward(s,r=Math.random){if(s.phase!=="explore")return;const st=stages[s.stage];if(s.step>=st.steps){if(st.boss){battle(s,[st.boss],true);return}if(st.next){log(s,st.event);s.stage=st.next;s.step=0;return}}s.step++;const p=r();if(p<.65)battle(s,encounter(s.stage,r));else if(p<.84){const f=weighted([["herb",35],["fish",20],["fruit",20],["water",15],["broth",10]],r);add(s,f,2);s.seen[f]=true;log(s,foods[f].n+"を2個入手")}else if(p<.91){const f=weighted([["rare",40],["spice",35],["amber",25]],r);add(s,f);s.seen[f]=true;log(s,"希少食材 "+foods[f].n+" を発見！")}else log(s,"周囲を警戒しながら先へ進んだ。")}
  const alive=a=>a.hp>0&&a.cal>0;
