@@ -21,7 +21,7 @@ const G=(function core(){
  garara:{n:"ガララワニ",cl:8,hp:3300,atk:108,def:24,spd:38,xp:430,food:"garara",ai:[["噛みつき",1,55],["尾のなぎ払い",.75,25,"all"],["強い噛みつき",1.45,20]]}
  };
  const actors={basil:{n:"バジル",base:[105,19,4,12,75],growth:[15,4,1,2,2]},toriko:{n:"トリコ",base:[185,48,11,19,150],growth:[22,6,1.5,1.5,3]}};
- const skills={attack:{n:"通常攻撃",cost:0,m:1,h:1},guard:{n:"防御",cost:0},eat:{n:"携帯食",cost:0},heat:{n:"灼拳",cost:8,m:1.6,h:1},kick:{n:"炎脚",cost:15,m:2.15,h:1},fork:{n:"フォーク",cost:12,m:1.5,h:1},knife:{n:"ナイフ",cost:14,m:1.7,h:1}};
+ const skills={attack:{n:"通常攻撃",cost:1,m:1,h:1},guard:{n:"防御",cost:0},eat:{n:"携帯食",cost:0},heat:{n:"灼拳",cost:8,m:1.6,h:1},kick:{n:"炎脚",cost:15,m:2.15,h:1},fork:{n:"フォーク",cost:12,m:1.5,h:1},knife:{n:"ナイフ",cost:14,m:1.7,h:1}};
  const ranks={
  heat:[{id:"heat",lv:1,ch:1,m:1.6,cost:8},{id:"heat2",lv:18,ch:2,m:1.85,cost:11},{id:"heat3",lv:35,ch:3,m:2.1,cost:14}],
  kick:[{id:"kick",lv:12,ch:2,m:2.15,cost:15},{id:"kick2",lv:30,ch:3,m:2.45,cost:20}],
@@ -66,6 +66,7 @@ const G=(function core(){
  function eatMeals(s,id,ids,n=1,cook=false){if(!["town","explore"].includes(s.phase)||!Array.isArray(ids)||!Number.isSafeInteger(n)||n<1||n>maxMeals(s,id,ids,cook))return null;const a=diners(s,ids),parts=components(id,cook);for(const [k,v] of Object.entries(parts))s.bag[k]-=v*n*a.length;if(cook){s.cooked??={};s.cooked[id]=(s.cooked[id]||0)+n*a.length}const results=a.map(p=>feed(s,p,id,n,cook,true));log(s,(cook?recipes[id].n:foods[id].n)+"を"+a.length+"人で"+n+"食ずつ食べた。");return {id,n,cook,results}}
  function meal(s,id,rec=false){return s.party.map(a=>feed(s,a,id,1,false,rec))}
  function recover(s){for(const a of s.party){const st=stats(a),ko=a.hp<=0||a.cal<=0,b=courseBonus(a),h=Math.ceil(st.hp*(.1+(b.heal||0))),cal=Math.ceil(st.cal*(.1+(b.refuel||0)));a.hp=ko?Math.ceil(st.hp*.1):Math.min(st.hp,a.hp+h);a.cal=ko?Math.ceil(st.cal*.1):Math.min(st.cal,a.cal+cal)}}
+ function fullRecover(s){for(const a of s.party){const st=stats(a);a.hp=st.hp;a.cal=st.cal}log(s,"町で休息。全員のHP・カロリーが全回復した。")}
  function snapshot(s){const p=copy(s);p.checkpoint=null;p.battle=null;return p}
  function enter(s,id,story){s.checkpoint=snapshot(s);s.stage=id;s.step=0;s.story=story;s.phase="explore";log(s,stages[id].n+"へ出発")}
  function encounter(stage,r=Math.random){const count=1+rnd(3,r);return Array.from({length:count},()=>weighted(stages[stage].pool,r))}
@@ -80,7 +81,7 @@ const G=(function core(){
  const move=weighted(moves,r);e.history.push(move[0]);let target=living[rnd(living.length,r)];if(e.id==="tiger"&&living.length>1&&r()<.55)target=living.slice().sort((a,b)=>a.hp/stats(a).hp-b.hp/stats(b).hp)[0];return {move,targets:move[3]==="all"?living:[target]}}
 
   function win(s,r=Math.random){const b=s.battle;const total=b.foes.reduce((v,e)=>v+enemies[e.id].xp,0);for(const a of s.party)xp(s,a,total);const quantities={};for(const e of b.foes){const previous=s.kills[e.id]||0;s.kills[e.id]=previous+1;const f=enemies[e.id].food;if(f){const n=harvest(e.id,previous,r);quantities[f]=(quantities[f]||0)+n}}for(const [f,n] of Object.entries(quantities)){const consumed=Math.min(n,s.party.length),portion=consumed/s.party.length;for(const a of s.party)feed(s,a,f,portion);const left=n-consumed;if(left)add(s,f,left);log(s,foods[f].n+" "+n+"個獲得／食事 "+consumed+"個／持ち帰り "+left+"個")}recover(s);log(s,"勝利！ 戦闘EXP "+total+"／食事・小休憩でHPとカロリー回復（基本10%）");s.battle=null;
- if(b.boss){if(s.story&&s.stage==="intro"&&s.chapter===0){s.chapter=1;join(s,"toriko",20);log(s,"トリコ『いい根性だ。今日からお前は俺の弟子だ！』 灼拳を習得。トリコ加入。")}else if(s.story&&s.stage==="baron2"&&s.chapter===2){s.chapter=3;for(const a of s.party)sync(s,a);log(s,"トリコと共にガララワニを捕獲！ 小松『この肉、すごいです！』 第1章クリア。")}s.phase="town";s.stage=null;s.checkpoint=null}else s.phase="explore"}
+ if(b.boss){if(s.story&&s.stage==="intro"&&s.chapter===0){s.chapter=1;join(s,"toriko",20);log(s,"トリコ『いい根性だ。今日からお前は俺の弟子だ！』 灼拳を習得。トリコ加入。")}else if(s.story&&s.stage==="baron2"&&s.chapter===2){s.chapter=3;for(const a of s.party)sync(s,a);log(s,"トリコと共にガララワニを捕獲！ 小松『この肉、すごいです！』 第1章クリア。")}s.phase="town";s.stage=null;s.checkpoint=null;fullRecover(s)}else s.phase="explore"}
  function resolve(s,r=Math.random){const b=s.battle;if(!b||s.phase!=="battle")return [];const active=s.party.filter(alive);if(!active.length||active.some(a=>!b.orders[a.id]))return [];const plan=active.map(a=>({a,o:b.orders[a.id]}));if(plan.some(({a,o})=>!available(s,a).includes(o.skill)||cost(a,o.skill)>a.cal))return [];
  const guards=new Set(plan.filter(p=>p.o.skill==="guard").map(p=>p.a.id));let stock=s.bag.ration||0;for(const p of plan)if(p.o.skill==="eat"&&--stock<0)return [];
  const actions=[...plan.map(p=>({type:"p",spd:stats(p.a).spd,...p})),...b.foes.filter(e=>e.hp>0).map(e=>({type:"e",spd:enemies[e.id].spd,e}))].sort((a,b)=>b.spd-a.spd);const pops=[],link=combo(s,plan),acted=new Set();
@@ -95,9 +96,9 @@ const G=(function core(){
  }else{const e=x.e;if(e.hp<=0)continue;e.history??=[];const d=enemies[e.id],q=enemyChoice(s,e,r),en=d.n+(b.foes.length>1?" "+String.fromCharCode(65+e.key):"");if(q.charge){announce(en+"は力を溜めている！");log(s,d.n+"が力を溜めている！ 次のラウンドに大技の予兆。");continue}announce(en+"の"+q.move[0]);for(const a of q.targets)hit(a,damage(d.atk,q.move[1],stats(a).def,guards.has(a.id),r),d.n+"の"+q.move[0]+" → "+actors[a.id].n,"ally")}}
  // Victory on the last active round takes precedence over autophagy expiry.
  if(b.foes.some(e=>e.hp>0)){for(const a of s.party){const z=b.auto?.[a.id];if(z&&b.round>=z.end&&alive(a)){a.cal=0;log(s,actors[a.id].n+"：オートファジー終了、戦闘不能")}}}
- if(!s.party.some(alive)){const cp=s.checkpoint;if(cp){Object.assign(s,copy(cp));s.checkpoint=null;migrate(s);log(s,"全滅……出発時点へ戻った。")}else{Object.assign(s,fresh());log(s,"全滅……最初の町へ戻った。")}}else if(!b.foes.some(e=>e.hp>0))win(s,r);else{b.round++;b.orders={}}return pops}
+ if(!s.party.some(alive)){const cp=s.checkpoint;if(cp){Object.assign(s,copy(cp));s.checkpoint=null;migrate(s);log(s,"全滅……出発時点へ戻った。");if(s.phase==="town")fullRecover(s)}else{Object.assign(s,fresh());log(s,"全滅……最初の町へ戻った。")}}else if(!b.foes.some(e=>e.hp>0))win(s,r);else{b.round++;b.orders={}}return pops}
 
-  function retreat(s){if(s.phase==="battle"){if(s.battle.boss)return;s.battle=null;s.phase="explore";log(s,"逃走成功。報酬なし。消費したHP・カロリーは戻らない。")}else if(s.phase==="explore"){s.phase="town";s.stage=null;s.checkpoint=null;log(s,"町に帰還した。")}}
+  function retreat(s){if(s.phase==="battle"){if(s.battle.boss)return;s.battle=null;s.phase="explore";log(s,"逃走成功。報酬なし。消費したHP・カロリーは戻らない。")}else if(s.phase==="explore"){s.phase="town";s.stage=null;s.checkpoint=null;log(s,"町に帰還した。");fullRecover(s)}}
  function story(s){if(s.chapter===0)enter(s,"intro",true);else if(s.chapter===1){s.chapter=2;for(const a of s.party)sync(s,a);log(s,"一年後。ホテルグルメの小松がガララワニの捕獲を依頼。十夢の船でバロン諸島へ向かう。炎脚を習得。");enter(s,"baron1",true)}else if(s.chapter===2)enter(s,"baron1",true)}
  return {foods,recipes,yields,repeatYields,harvest,maxMeals,mealXp,eatMeals,enemies,actors,skills,stages,need,stats,fresh,actor,alive,available,log,add,meal,enter,encounter,battle,forward,resolve,retreat,story,damage,slots,courseData,courseBonus,cost,learned,selectRank,setCourse,migrate,unlockAuto,unlockGrowth,join,ranks,family,combo};
 })();
