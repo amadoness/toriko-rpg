@@ -163,7 +163,7 @@ if(typeof REGAL_ART!=="undefined")Object.assign(npcArt,{mansam:REGAL_ART.mansam,
 const regalSprite=id=>"assets/regal/sprites/"+id+".webp";
 const regalFoeSpriteIds={"crocShark":"crocodileShark","denden":"dendenSnake","devilKeeper":"devilKeeper","eightSnail":"eightSnail","gangHood":"gangHood","heavycliff":"heavycliff","megaOctopus":"megaOctopus","mudDragon":"mudDragon","obsaurus":"obsaurus","regalMammoth":"regalMammoth","rockDrum":"rockDrum","rozma":"rozmaGT","rubanda":"rubanda","sedoll":"sedollGT","starjun":"starjunGT","swampMoray":"swampEel","zebraKong":"zebraKong","gido":"gidoGT"};
 for(const [id,file] of Object.entries(regalFoeSpriteIds))foeArt[id]=regalSprite(file);
-allyArt.sunny=regalSprite("sunny");npcArt.sunny=allyArt.sunny;npcArt.rin=regalSprite("rin");
+allyArt.sunny=regalSprite("sunny");battleAllyArt.sunny=allyArt.sunny;npcArt.sunny=allyArt.sunny;npcArt.rin=regalSprite("rin");
 const portrait=(url,cls,label="？")=>url?'<img class="'+cls+'" src="'+esc(url)+'" alt="" draggable="false">':'<span class="'+cls+' missing-art">'+esc(label)+'</span>';
 const chapter=["序章｜狩りの前に","序章｜弟子入り後の自由行動","第1章｜ガララワニ","第1章クリア｜虹の実編は次の段階"][0];
 function preJoinGrowthView(a){const b=a.preJoinGrowth;if(!b||!Object.keys(b).length)return "";const labels={hp:"最大HP",atk:"攻撃力",def:"防御力",spd:"素早さ",cal:"最大カロリー"};return '<h3>加入前のグルメ細胞の成長</h3><p>'+Object.entries(b).map(([k,v])=>esc(labels[k]||k)+" +"+Math.round(v*1000)/10+"%").join(" ／ ")+'</p><small>食材の適合による成長とは別枠の永久補正</small>'}
