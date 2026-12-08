@@ -1,6 +1,6 @@
 /* Chapter 4 story and encounter controller. Dependencies are passed from the existing battle core. */
 function createRegalRuntime(ctx){
- const {allJoined,actor,sync,log,stages,openDialogue,battle,stats,foeData,alive,unlockAuto,weighted,rnd,collectFood,victoryResult,xp,allocate,enemies,repeatYields,yields,randomInt,harvest,fieldFood,recover,saveVictoryResult,need,markFood,taste,growth,adaptationGain,fullRecover,storyReturn,enter,damage,snapshot,encounter,nearbyHuntPool}=ctx;
+ const {allJoined,actor,sync,log,stages,openDialogue,battle,stats,foeData,alive,unlockAuto,weighted,rnd,collectFood,victoryResult,xp,allocate,enemies,repeatYields,yields,randomInt,harvest,fieldFood,recover,saveVictoryResult,need,markFood,taste,growth,adaptationGain,fullRecover,storyReturn,enter,damage,snapshot,encounter,nearbyHuntPool,beginStoryChain,endStoryChain}=ctx;
  function regalParty(s,ids){const people=allJoined(s);for(const id of ids){if(!people.some(a=>a.id===id)){const t=people.find(a=>a.id==="toriko");people.push(actor(id,Math.max(1,(t?.lv||20)-(id==="coco"?5:0))))}}s.party=ids.map(id=>people.find(a=>a.id===id));s.reserve=people.filter(a=>!ids.includes(a.id));for(const a of s.party)delete a.away;for(const a of s.reserve)a.away=true;for(const a of s.party)sync(s,a)}
  function regalStage(s,id,step=0){s.stage=id;s.step=step;s.phase="explore";s.story=true;s.freeRun=null;s.battle=null;s.rareFound=null;s.lastFind=null;log(s,stages[id].n+"へ進んだ")}
  function regalScene(s,id){s.battle=null;s.phase="explore";openDialogue(s,id)}
@@ -14,7 +14,7 @@ function createRegalRuntime(ctx){
  function regalAfterRound(s,r){const b=s.battle;if(!b||!s.story||!s.stage?.startsWith("regal"))return false;const e=b.foes[0],t=s.party[0];if(e.id==="rozma"&&!s.flags.heatFreeze&&e.hp<=regalFloor(s,e)&&alive(t)){b.round++;b.orders={};openDialogue(s,"rHeatFreeze");return true}if(e.id!=="starjun")return false;
  if(b.starPhase===1&&(t.hp<=Math.ceil(stats(t).hp*.3)||!alive(t))){s.flags.starHp=e.hp;regalScene(s,"rRinHurt");return true}
  if(b.starPhase===2){if(!alive(t)||b.round>=5){s.flags.starHp=e.hp;const first=!s.flags.dialogue_rAutoTalk;regalScene(s,first?"rAutoTalk":"rDefeat");s.flags.starAutoDefeat=true;return true}if(!s.flags.dialogue_rAutoTalk){b.round++;b.orders={};openDialogue(s,"rAutoTalk");return true}}
- if(b.starPhase===3&&!alive(t)){if(b.localRetry)return false;t.hp=stats(t).hp;t.cal=stats(t).cal;s.flags.starHp=s.flags.starFinalStart;regalScene(s,"rFinal");log(s,"最終戦敗北：覚醒後の状態で再挑戦");return true}
+ if(b.starPhase===3&&!alive(t))return false;
  if(b.starPhase===3&&b.round===1&&!e.armCut){b.round=2;b.orders={};openDialogue(s,"rArm");return true}return false}
  function regalRandom(s,r,nearby=false){const id=s.stage,p=r(),free=id==="regalFree",inside=id==="regalInside"||id==="regalDeep",white=id==="regalWhite",limit=white?.65:.60;
  if(!nearby&&free&&!s.special&&p>=.86&&p<.87){battle(s,["regalMammoth"],true);return}
@@ -28,7 +28,7 @@ function createRegalRuntime(ctx){
  res.noRecovery=chain;const before=Object.fromEntries(allJoined(s).map(a=>[a.id,[a.hp,a.cal]]));for(const a of allJoined(s)){const reward=solo&&!s.party.includes(a)?0:total;const row=res.actors.find(x=>x.id===a.id);row.battleExp=reward;if(reward)xp(s,a,reward)}
  const quantities={};for(const e of b.foes){if(e.captured)continue;const old=s.kills[e.id]||0;s.kills[e.id]=old+1;allocate(s,"kill",e.id,1);const food=enemies[e.id].food;if(!food)continue;let n;if(["devilKeeper","regalMammoth"].includes(e.id)){const q=old?repeatYields[e.id]:yields[e.id];n=randomInt(q[0],q[1],r)}else n=free?Math.ceil(harvest(e.id,false,r)/2):harvest(e.id,false,r);quantities[food]=(quantities[food]||0)+n}
  for(const [f,n] of Object.entries(quantities))fieldFood(s,f,n,res);if(chain){for(const a of allJoined(s)){a.hp=before[a.id][0];a.cal=before[a.id][1]}}else recover(s);s.battle=null;s.phase="explore";
- if(solo){const next={gido:"rGidoWin",sedoll:"rSedollWin",rozma:"rRozWin",starjun:"rFinish"}[id];openDialogue(s,next);res.note="タイマン戦：戦闘EXPは本人のみ／回復なし"}
+ if(solo){if(id==="starjun")endStoryChain(s,"starjun");const next={gido:"rGidoWin",sedoll:"rSedollWin",rozma:"rRozWin",starjun:"rFinish"}[id];openDialogue(s,next);res.note="タイマン戦：戦闘EXPは本人のみ／回復なし"}
  else if(s.story&&b.boss&&id==="rockDrum")openDialogue(s,"rSplit");
  else if(s.story&&b.boss&&id==="heavycliff")openDialogue(s,"rCoco");
  else if(free&&id==="devilKeeper"&&b.freeBoss){s.freeRun??={bossDone:false,bossWins:0};s.freeRun.bossDone=true;s.freeRun.bossWins++;res.note="デビルキーパー撃破！ 探索を続けられる。"}
@@ -63,8 +63,8 @@ function createRegalRuntime(ctx){
  case "rStarApproach":break;
  case "rRozma":regalSolo(s,"basil","rozma");break;
  case "rHeatFreeze":s.flags.heatFreeze=true;{const a=s.party[0];sync(s,a);a.cal=Math.max(a.cal,45)}break;
- case "rRozWin":regalParty(s,["toriko"]);next("rStar");break;
- case "rStar":regalSolo(s,"toriko","starjun",1);break;
+ case "rRozWin":regalParty(s,["basil","toriko"]);next("rStar");break;
+ case "rStar":{regalParty(s,["basil","toriko"]);const state=snapshot(s);state.stage="regalDeep";state.step=8;state.phase="explore";state.story=true;for(const k of ["starHp","starFinalStart","starAutoDefeat","dialogue_rAutoTalk","dialogue_rArm"])delete state.flags[k];beginStoryChain(s,"starjun",{scene:"rStar"},state);for(const k of ["starHp","starFinalStart","starAutoDefeat","dialogue_rAutoTalk","dialogue_rArm"])delete s.flags[k];regalSolo(s,"toriko","starjun",1);break;}
  case "rRinHurt":next("rDemon");break;
  case "rDemon":next("rAuto");break;
  case "rAuto":{const t=s.party[0];unlockAuto(s,"toriko");t.hp=Math.ceil(stats(t).hp*.5);t.cal=stats(t).cal;regalSolo(s,"toriko","starjun",2)}break;
