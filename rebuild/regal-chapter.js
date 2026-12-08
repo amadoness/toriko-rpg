@@ -886,52 +886,51 @@ const REGAL_CHAPTER={
       "recommended": 65
     },
     "regalFree": {
-      "n": "第1ビオトープ",
+      "n": "デビルアスレチック",
       "steps": 20,
       "pool": [
         [
-          "zebraKong",
-          10
-        ],
-        [
-          "mudDragon",
-          10
-        ],
-        [
-          "gangHood",
-          10
-        ],
-        [
-          "swampMoray",
-          10
-        ],
-        [
-          "eightSnail",
-          10
-        ],
-        [
           "rockDrum",
-          10
-        ],
-        [
-          "crocShark",
-          10
-        ],
-        [
-          "obsaurus",
-          10
-        ],
-        [
-          "rubanda",
-          10
+          25
         ],
         [
           "heavycliff",
-          10
+          30
+        ],
+        [
+          "obsaurus",
+          25
+        ],
+        [
+          "rubanda",
+          20
         ]
       ],
       "boss": "devilKeeper",
       "recommended": 85
+    },
+    "regalPlateau": {
+      "n": "リーガル高原",
+      "steps": 20,
+      "pool": [
+        [
+          "obsaurus",
+          30
+        ],
+        [
+          "heavycliff",
+          30
+        ],
+        [
+          "rubanda",
+          20
+        ],
+        [
+          "rockDrum",
+          20
+        ]
+      ],
+      "recommended": 75
     }
   },
   "gather": {
@@ -1014,39 +1013,37 @@ const REGAL_CHAPTER={
     "regalFree": [
       [
         "black_grass",
-        1
-      ],
-      [
-        "cocoa_mayonnaise",
-        1
+        20
       ],
       [
         "cream_matsutake",
-        1
+        25
       ],
       [
         "sirloin_mushroom",
-        1
-      ],
-      [
-        "soy_sauce_grasshopper",
-        1
-      ],
-      [
-        "pepper_berry",
-        1
-      ],
-      [
-        "milk_white_tree_sap",
-        1
-      ],
-      [
-        "swamp_lotus_root",
-        1
+        25
       ],
       [
         "rock_cheese",
-        1
+        30
+      ]
+    ],
+    "regalPlateau": [
+      [
+        "pepper_berry",
+        30
+      ],
+      [
+        "sirloin_mushroom",
+        25
+      ],
+      [
+        "milk_white_tree_sap",
+        25
+      ],
+      [
+        "rock_cheese",
+        20
       ]
     ]
   },
