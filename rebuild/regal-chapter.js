@@ -344,7 +344,7 @@ const REGAL_CHAPTER={
     },
     "gido": {
       "n": "大型GTロボ",
-      "cl": "不明",
+      "machine": true,
       "hp": 7500,
       "atk": 300,
       "def": 100,
@@ -372,7 +372,7 @@ const REGAL_CHAPTER={
     },
     "sedoll": {
       "n": "セドルGTロボ",
-      "cl": "不明",
+      "machine": true,
       "hp": 8500,
       "atk": 320,
       "def": 110,
@@ -402,7 +402,7 @@ const REGAL_CHAPTER={
     },
     "rozma": {
       "n": "ロズマGTロボ",
-      "cl": "不明",
+      "machine": true,
       "hp": 6500,
       "atk": 280,
       "def": 80,
@@ -432,7 +432,7 @@ const REGAL_CHAPTER={
     },
     "starjun": {
       "n": "GTロボ",
-      "cl": "不明",
+      "machine": true,
       "hp": 30000,
       "atk": 800,
       "def": 220,
