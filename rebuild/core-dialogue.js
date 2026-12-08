@@ -38,16 +38,15 @@ const G=(function core(){
  gauchi:{n:"ガウチ",cl:13,hp:1100,atk:125,def:30,spd:55,xp:300,ai:[["牙の一撃",1.15,60],["体当たり",1.3,40]]},
  gerold:{n:"怪鳥ゲロルド",cl:15,hp:1050,atk:135,def:24,spd:100,xp:330,ai:[["五つ首の連撃",.55,60,"multi",3],["翼のなぎ払い",.75,40,"all"]]},
  elephantSaurus:{n:"エレファントサウルス",cl:17,hp:1450,atk:155,def:40,spd:50,xp:400,ai:[["長い首の打撃",1.2,65],["踏みつけ",.8,35,"all"]]},
- regalGT:{n:"GTロボ",cl:"不明",hp:4800,atk:205,def:65,spd:105,xp:1200,ai:[["打撃",1.05,50],["光線",1.4,30],["連続攻撃",.55,20,"multi",3]]}});
+ regalGT:{n:"GTロボ",machine:true,hp:4800,atk:205,def:65,spd:105,xp:1200,ai:[["打撃",1.05,50],["光線",1.4,30],["連続攻撃",.55,20,"multi",3]]}});
  Object.assign(enemies,REGAL_CHAPTER.enemies);Object.assign(foods,REGAL_CHAPTER.foods);Object.assign(yields,REGAL_CHAPTER.yields);Object.assign(repeatYields,REGAL_CHAPTER.repeatYields);
  // Capture levels: published story values take precedence; estimates are game-only, not canon.
  const knownCaptureLevels={denden:4,megaOctopus:25,obsaurus:28,regalMammoth:48};
- const estimatedCaptureLevels={regalGT:32,gido:36,sedoll:38,rozma:35,starjun:50};
+ const machineEnemies=["regalGT","gido","sedoll","rozma","starjun"];
  for(const [id,cl] of Object.entries(knownCaptureLevels))enemies[id].cl=cl;
- for(const [id,cl] of Object.entries(estimatedCaptureLevels))Object.assign(enemies[id],{cl,clLabel:"推定"+cl});
+ for(const id of machineEnemies){delete enemies[id].cl;delete enemies[id].clLabel;enemies[id].machine=true;}
  for(const [id,enemy] of Object.entries({boar:"boar",frog:"frog",tiger:"tiger",snake:"snake",garara:"garara",megaoctopus_meat:"megaOctopus",obsaurus_meat:"obsaurus",regal_mammoth_meat:"regalMammoth"}))foods[id].cl=enemies[enemy].cl;
- const estimatedFoodCaptureLevels={herb:1,rare:6,broth:4,fish:2,fruit:2,water:1,spice:5,amber:6,squidTuna:8,jewel_meat:50};
- for(const [id,cl] of Object.entries(estimatedFoodCaptureLevels))Object.assign(foods[id],{cl,clLabel:"推定"+cl});
+
 
  actors.sunny={n:"サニー",base:actors.toriko.base.map((v,i)=>v*[.9,.9,.85,1.05,1][i]),growth:actors.toriko.growth.map((v,i)=>v*[.9,.9,.85,1.05,1][i])};
  const skills={attack:{n:"通常攻撃",cost:1,m:1,h:1},guard:{n:"防御",cost:0},eat:{n:"携帯食",cost:0},heat:{n:"灼拳",cost:8,m:1.6,h:1},kick:{n:"炎脚",cost:15,m:2.15,h:1},fork:{n:"フォーク",cost:12,m:2.0,h:1},knife:{n:"ナイフ",cost:14,m:2.3,h:1}};
