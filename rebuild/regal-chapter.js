@@ -986,37 +986,29 @@ const REGAL_CHAPTER={
     "regalInside": [
       [
         "soy_sauce_grasshopper",
+        40
+      ],
+      [
+        "cream_matsutake",
         30
       ],
       [
-        "megaoctopus_meat",
-        25
-      ],
-      [
-        "swamp_moray_eel",
-        20
-      ],
-      [
-        "eight_headed_snail",
-        25
+        "sirloin_mushroom",
+        30
       ]
     ],
     "regalDeep": [
       [
         "soy_sauce_grasshopper",
+        40
+      ],
+      [
+        "cream_matsutake",
         30
       ],
       [
-        "megaoctopus_meat",
-        25
-      ],
-      [
-        "swamp_moray_eel",
-        20
-      ],
-      [
-        "eight_headed_snail",
-        25
+        "sirloin_mushroom",
+        30
       ]
     ],
     "regalFree": [
