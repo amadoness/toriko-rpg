@@ -34,10 +34,11 @@ function createRegalRuntime(ctx){
  else if(free&&id==="devilKeeper"&&b.freeBoss){s.freeRun??={bossDone:false,bossWins:0};s.freeRun.bossDone=true;s.freeRun.bossWins++;res.note="デビルキーパー撃破！ 探索を続けられる。"}
  else if(free&&id==="regalMammoth")res.note="リーガルマンモス撃破！ ジュエルミートの再入手なし。";
  if(chain&&!res.note)res.note="連戦回復なし";saveVictoryResult(s,res)}
+ function jewelRecover(a){const st=stats(a);a.hp=st.hp;a.cal=st.cal;}
  function regalJewel(s,first){const ids=first?["toriko"]:["basil","coco","sunny"],flag=first?"jewelToriko":"jewelFeast";if(s.flags[flag])return;
  const rows=allJoined(s).map(a=>({id:a.id,lvBefore:a.lv,before:stats(a),battleExp:0,mealExp:0,adapted:[],intake:[]}));s._roundGrowth={};s._roundIntake={};s.flags[flag]=true;markFood(s,"jewel_meat");
  if(first){const exp=Math.max(30000,...allJoined(s).map(a=>need(a.lv)-a.xp));for(const a of allJoined(s)){xp(s,a,exp);rows.find(x=>x.id===a.id).mealExp=exp}}
- for(const a of allJoined(s).filter(a=>ids.includes(a.id))){const row=rows.find(x=>x.id===a.id),record=taste(s,a,"jewel_meat",1);growth(a,()=>{a.jewelEvolved=true});row.intake=[record].filter(Boolean);row.adapted=["jewel_meat"];sync(s,a);a.hp=stats(a).hp;a.cal=stats(a).cal}
+ for(const a of allJoined(s).filter(a=>ids.includes(a.id))){const row=rows.find(x=>x.id===a.id),record=taste(s,a,"jewel_meat",1);growth(a,()=>{a.jewelEvolved=true});row.intake=[record].filter(Boolean);row.adapted=["jewel_meat"];sync(s,a);jewelRecover(a);row.fullRecovery=true;log(s,a.id==="toriko"?"トリコ：ジュエルミート実食！ HP・カロリー全回復！":({basil:"バジル",coco:"ココ",sunny:"サニー"}[a.id]||a.id)+"：HP・カロリー全回復！")}
  for(const row of rows){const a=allJoined(s).find(x=>x.id===row.id);row.afterMeal=stats(a);row.after=stats(a);row.adaptGain=ids.includes(a.id)?adaptationGain("jewel_meat",a.id,a.eaten.jewel_meat||0,a):{}}
  if(!first)fullRecover(s);const result={kind:"jewelFeast",version:1,food:[],captured:[],sales:[],goldBefore:s.gold,battleExp:0,actors:rows,note:first?"ジュエルミート実食！ フォーク5倍・ナイフ6倍・10連釘パンチ習得":"ジュエルミート実食！ バジル・ココ・サニーのグルメ細胞が進化"};saveVictoryResult(s,result);delete s._roundGrowth;delete s._roundIntake;}
  function regalClear(s){s.flags.regalClear=true;s.phase="town";s.stage=null;s.step=0;s.story=false;s.freeRun=null;s.battle=null;s.checkpoint=null;fullRecover(s);regalParty(s,["basil","toriko","terry"]);storyReturn(s);log(s,"第4章 ジュエルミート編 CLEAR！ 第1ビオトープ自由探索解放。")}
@@ -72,7 +73,7 @@ function createRegalRuntime(ctx){
  case "rBasil":next("rJewel");break;
  case "rJewel":next("rAwake");break;
  case "rAwake":next("rFinal");regalJewel(s,true);break;
- case "rFinal":regalSolo(s,"toriko","starjun",3);break;
+ case "rFinal":{const t=allJoined(s).find(a=>a.id==="toriko");if(t&&s.flags.jewelToriko){jewelRecover(t);log(s,"ジュエルミートの効果：トリコのHP・カロリー全回復！")}regalSolo(s,"toriko","starjun",3);break;}
  case "rArm":{const b=s.battle,e=b.foes[0],t=s.party[0];e.armCut=true;e.hp=Math.max(0,e.hp-damage(stats(t).atk,6,foeData(e).def));if(e.hp<=0)regalWin(s,Math.random());}break;
  case "rFinish":next("rRinSaved");break;
  case "rRinSaved":next("rReunion");break;
