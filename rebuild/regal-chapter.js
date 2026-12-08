@@ -237,7 +237,7 @@ const REGAL_CHAPTER={
     },
     "heavycliff": {
       "n": "ヘビークリフ",
-      "cl": "不明",
+      "cl": 30,
       "hp": 3800,
       "atk": 210,
       "def": 70,
@@ -636,7 +636,7 @@ const REGAL_CHAPTER={
     "heavycliff_meat": {
       "n": "ヘビークリフの肉",
       "xp": 500,
-      "cl": "不明",
+      "cl": 30,
       "exactXp": true,
       "desc": "ヘビークリフの肉"
     },
