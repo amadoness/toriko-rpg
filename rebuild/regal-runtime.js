@@ -1,6 +1,6 @@
 /* Chapter 4 story and encounter controller. Dependencies are passed from the existing battle core. */
 function createRegalRuntime(ctx){
- const {allJoined,actor,sync,log,stages,openDialogue,battle,stats,foeData,alive,unlockAuto,weighted,rnd,collectFood,victoryResult,xp,allocate,enemies,repeatYields,yields,randomInt,harvest,fieldFood,recover,saveVictoryResult,need,markFood,taste,growth,adaptationGain,fullRecover,storyReturn,enter,damage,snapshot,encounter,nearbyHuntPool,beginStoryChain,endStoryChain}=ctx;
+ const {allJoined,actor,sync,log,stages,openDialogue,battle,stats,foeData,alive,unlockAuto,weighted,rnd,collectFood,victoryResult,xp,allocate,enemies,repeatYields,yields,randomInt,harvest,fieldFood,recover,saveVictoryResult,need,markFood,taste,growth,adaptationGain,fullRecover,storyReturn,enter,damage,snapshot,encounter,nearbyHuntPool,beginStoryChain,endStoryChain,resetPrematureJewel}=ctx;
  function regalParty(s,ids){const people=allJoined(s);for(const id of ids){if(!people.some(a=>a.id===id)){const t=people.find(a=>a.id==="toriko");people.push(actor(id,Math.max(1,(t?.lv||20)-(id==="coco"?5:0))))}}s.party=ids.map(id=>people.find(a=>a.id===id));s.reserve=people.filter(a=>!ids.includes(a.id));for(const a of s.party)delete a.away;for(const a of s.reserve)a.away=true;for(const a of s.party)sync(s,a)}
  function regalStage(s,id,step=0){s.stage=id;s.step=step;s.phase="explore";s.story=true;s.freeRun=null;s.battle=null;s.rareFound=null;s.lastFind=null;log(s,stages[id].n+"へ進んだ")}
  function regalScene(s,id){s.battle=null;s.phase="explore";openDialogue(s,id)}
@@ -37,7 +37,7 @@ function createRegalRuntime(ctx){
  function jewelRecover(a){const st=stats(a);a.hp=st.hp;a.cal=st.cal;}
  function regalJewel(s,first){const ids=first?["toriko"]:["basil","coco","sunny"],flag=first?"jewelToriko":"jewelFeast";if(s.flags[flag])return;
  const rows=allJoined(s).map(a=>({id:a.id,lvBefore:a.lv,before:stats(a),battleExp:0,mealExp:0,adapted:[],intake:[]}));s._roundGrowth={};s._roundIntake={};s.flags[flag]=true;markFood(s,"jewel_meat");
- if(first){const exp=Math.max(30000,...allJoined(s).map(a=>need(a.lv)-a.xp));for(const a of allJoined(s)){xp(s,a,exp);rows.find(x=>x.id===a.id).mealExp=exp}}
+ if(first&&!s.flags.jewelLegacyExpKept){const exp=Math.max(30000,...allJoined(s).map(a=>need(a.lv)-a.xp));for(const a of allJoined(s)){xp(s,a,exp);rows.find(x=>x.id===a.id).mealExp=exp}}
  for(const a of allJoined(s).filter(a=>ids.includes(a.id))){const row=rows.find(x=>x.id===a.id),record=taste(s,a,"jewel_meat",1);growth(a,()=>{a.jewelEvolved=true});row.intake=[record].filter(Boolean);row.adapted=["jewel_meat"];sync(s,a);jewelRecover(a);row.fullRecovery=true;log(s,a.id==="toriko"?"トリコ：ジュエルミート実食！ HP・カロリー全回復！":({basil:"バジル",coco:"ココ",sunny:"サニー"}[a.id]||a.id)+"：HP・カロリー全回復！")}
  for(const row of rows){const a=allJoined(s).find(x=>x.id===row.id);row.afterMeal=stats(a);row.after=stats(a);row.adaptGain=ids.includes(a.id)?adaptationGain("jewel_meat",a.id,a.eaten.jewel_meat||0,a):{}}
  if(!first)fullRecover(s);const result={kind:"jewelFeast",version:1,food:[],captured:[],sales:[],goldBefore:s.gold,battleExp:0,actors:rows,note:first?"ジュエルミート実食！ フォーク5倍・ナイフ6倍・10連釘パンチ習得":"ジュエルミート実食！ バジル・ココ・サニーのグルメ細胞が進化"};saveVictoryResult(s,result);delete s._roundGrowth;delete s._roundIntake;}
@@ -64,7 +64,7 @@ function createRegalRuntime(ctx){
  case "rRozma":regalSolo(s,"basil","rozma");break;
  case "rHeatFreeze":s.flags.heatFreeze=true;{const a=s.party[0];sync(s,a);a.cal=Math.max(a.cal,45)}break;
  case "rRozWin":regalParty(s,["basil","toriko"]);next("rStar");break;
- case "rStar":{regalParty(s,["basil","toriko"]);const state=snapshot(s);state.stage="regalDeep";state.step=8;state.phase="explore";state.story=true;for(const k of ["starHp","starFinalStart","starAutoDefeat","dialogue_rAutoTalk","dialogue_rArm"])delete state.flags[k];beginStoryChain(s,"starjun",{scene:"rStar"},state);for(const k of ["starHp","starFinalStart","starAutoDefeat","dialogue_rAutoTalk","dialogue_rArm"])delete s.flags[k];regalSolo(s,"toriko","starjun",1);break;}
+ case "rStar":{resetPrematureJewel(s);delete s.flags.auto_toriko;regalParty(s,["basil","toriko"]);const state=snapshot(s);state.stage="regalDeep";state.step=8;state.phase="explore";state.story=true;for(const k of ["starHp","starFinalStart","starAutoDefeat","dialogue_rAutoTalk","dialogue_rArm"])delete state.flags[k];beginStoryChain(s,"starjun",{scene:"rStar"},state);for(const k of ["starHp","starFinalStart","starAutoDefeat","dialogue_rAutoTalk","dialogue_rArm"])delete s.flags[k];regalSolo(s,"toriko","starjun",1);break;}
  case "rRinHurt":next("rDemon");break;
  case "rDemon":next("rAuto");break;
  case "rAuto":{const t=s.party[0];unlockAuto(s,"toriko");t.hp=Math.ceil(stats(t).hp*.5);t.cal=stats(t).cal;regalSolo(s,"toriko","starjun",2)}break;
