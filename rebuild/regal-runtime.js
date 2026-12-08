@@ -1,6 +1,6 @@
 /* Chapter 4 story and encounter controller. Dependencies are passed from the existing battle core. */
 function createRegalRuntime(ctx){
- const {allJoined,actor,sync,log,stages,openDialogue,battle,stats,foeData,alive,unlockAuto,weighted,rnd,collectFood,victoryResult,xp,allocate,enemies,repeatYields,yields,randomInt,harvest,fieldFood,recover,saveVictoryResult,need,markFood,taste,growth,adaptationGain,fullRecover,storyReturn,enter,damage,snapshot}=ctx;
+ const {allJoined,actor,sync,log,stages,openDialogue,battle,stats,foeData,alive,unlockAuto,weighted,rnd,collectFood,victoryResult,xp,allocate,enemies,repeatYields,yields,randomInt,harvest,fieldFood,recover,saveVictoryResult,need,markFood,taste,growth,adaptationGain,fullRecover,storyReturn,enter,damage,snapshot,encounter}=ctx;
  function regalParty(s,ids){const people=allJoined(s);for(const id of ids){if(!people.some(a=>a.id===id)){const t=people.find(a=>a.id==="toriko");people.push(actor(id,Math.max(1,(t?.lv||20)-(id==="coco"?5:0))))}}s.party=ids.map(id=>people.find(a=>a.id===id));s.reserve=people.filter(a=>!ids.includes(a.id));for(const a of s.party)delete a.away;for(const a of s.reserve)a.away=true;for(const a of s.party)sync(s,a)}
  function regalStage(s,id,step=0){s.stage=id;s.step=step;s.phase="explore";s.story=true;s.freeRun=null;s.battle=null;s.rareFound=null;s.lastFind=null;log(s,stages[id].n+"へ進んだ")}
  function regalScene(s,id){s.battle=null;s.phase="explore";openDialogue(s,id)}
@@ -16,7 +16,7 @@ function createRegalRuntime(ctx){
  function regalRandom(s,r){const id=s.stage,p=r(),free=id==="regalFree",inside=id==="regalInside"||id==="regalDeep",white=id==="regalWhite",limit=white?.65:.60;
  if(free&&!s.special&&p>=.86&&p<.87){battle(s,["regalMammoth"],true);return}
  if(free&&!s.special&&s.freeRun?.bossDone&&p>=.87&&p<.89){battle(s,["devilKeeper"],true,{freeBoss:"repeat"});return}
- if(p<limit){const n=weighted(inside?[[1,70],[2,25],[3,5]]:white?[[1,65],[2,30],[3,5]]:[[1,50],[2,35],[3,15]],r);let ids=Array.from({length:n},()=>weighted(stages[id].pool,r));if(ids.includes("crocShark")&&inside)ids=["crocShark"];else if(ids.includes("rubanda")&&white)ids=["rubanda"];else if(ids.some(x=>["rockDrum","rubanda","heavycliff"].includes(x)))ids=ids.slice(0,2);battle(s,ids);return}
+ if(p<limit){battle(s,encounter(id,r));return}
  if(p<limit+.25){const f=weighted(REGAL_CHAPTER.gather[id],r),n=1+rnd(3,r);s.lastFind=collectFood(s,f,n);return}
  if(p<limit+.26){const f=inside?"rock_cheese":"silver_melon";s.lastFind=collectFood(s,f,inside?5:1,!inside);if(!inside)s.rareFound=f;return}
  log(s,"周囲を警戒しながら先へ進んだ。")}
