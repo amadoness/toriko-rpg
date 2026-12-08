@@ -39,12 +39,12 @@ const G=(function core(){
  gerold:{n:"怪鳥ゲロルド",cl:15,hp:1050,atk:135,def:24,spd:100,xp:330,ai:[["五つ首の連撃",.55,60,"multi",3],["翼のなぎ払い",.75,40,"all"]]},
  elephantSaurus:{n:"エレファントサウルス",cl:17,hp:1450,atk:155,def:40,spd:50,xp:400,ai:[["長い首の打撃",1.2,65],["踏みつけ",.8,35,"all"]]},
  regalGT:{n:"GTロボ",cl:"不明",hp:4800,atk:205,def:65,spd:105,xp:1200,ai:[["打撃",1.05,50],["光線",1.4,30],["連続攻撃",.55,20,"multi",3]]}});
- const skills={attack:{n:"通常攻撃",cost:1,m:1,h:1},guard:{n:"防御",cost:0},eat:{n:"携帯食",cost:0},heat:{n:"灼拳",cost:8,m:1.6,h:1},kick:{n:"炎脚",cost:15,m:2.15,h:1},fork:{n:"フォーク",cost:12,m:1.5,h:1},knife:{n:"ナイフ",cost:14,m:1.7,h:1}};
+ const skills={attack:{n:"通常攻撃",cost:1,m:1,h:1},guard:{n:"防御",cost:0},eat:{n:"携帯食",cost:0},heat:{n:"灼拳",cost:8,m:1.6,h:1},kick:{n:"炎脚",cost:15,m:2.15,h:1},fork:{n:"フォーク",cost:12,m:3.0,h:1},knife:{n:"ナイフ",cost:14,m:3.3,h:1}};
  const ranks={
  heat:[{id:"heat",lv:1,ch:1,m:1.6,cost:8},{id:"heat2",lv:18,ch:2,m:1.85,cost:11},{id:"heat3",lv:35,ch:3,m:2.1,cost:14}],
  kick:[{id:"kick",lv:12,ch:2,m:2.15,cost:15},{id:"kick2",lv:30,ch:3,m:2.45,cost:20}],
- fork:[{id:"fork",lv:1,ch:1,m:1.5,cost:12},{id:"fork2",lv:28,ch:2,m:1.7,cost:16}],
- knife:[{id:"knife",lv:1,ch:1,m:1.7,cost:14},{id:"knife2",lv:30,ch:2,m:1.95,cost:18}],
+ fork:[{id:"fork",lv:1,ch:1,m:3.0,cost:12},{id:"fork2",lv:28,ch:2,m:3.6,cost:16}],
+ knife:[{id:"knife",lv:1,ch:1,m:3.3,cost:14},{id:"knife2",lv:30,ch:2,m:4.0,cost:18}],
  nail:[{id:"nail3",lv:1,ch:3,m:.8,cost:25,h:3,n:"3連釘パンチ"},{id:"nail5",lv:1,ch:4,m:.85,cost:40,h:5,n:"5連釘パンチ"}]
  };
  const family={basil:["heat","kick"],toriko:["fork","knife","nail"]};
