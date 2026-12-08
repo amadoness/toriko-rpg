@@ -1138,7 +1138,8 @@ Object.assign(DIALOGUE,{
     "left": [
       "basil",
       "toriko",
-      "komatsu"
+      "komatsu",
+      "coco"
     ],
     "lines": [
       [
@@ -1196,7 +1197,8 @@ Object.assign(DIALOGUE,{
     "left": [
       "basil",
       "toriko",
-      "komatsu"
+      "komatsu",
+      "coco"
     ],
     "lines": [
       [
@@ -1254,7 +1256,8 @@ Object.assign(DIALOGUE,{
     "left": [
       "basil",
       "toriko",
-      "komatsu"
+      "komatsu",
+      "coco"
     ],
     "lines": [
       [
@@ -1335,7 +1338,8 @@ Object.assign(DIALOGUE,{
     "left": [
       "basil",
       "toriko",
-      "komatsu"
+      "komatsu",
+      "coco"
     ],
     "lines": [
       [
@@ -1416,7 +1420,8 @@ Object.assign(DIALOGUE,{
     "left": [
       "basil",
       "toriko",
-      "komatsu"
+      "komatsu",
+      "coco"
     ],
     "lines": [
       [
@@ -1493,7 +1498,8 @@ Object.assign(DIALOGUE,{
     "left": [
       "basil",
       "toriko",
-      "komatsu"
+      "komatsu",
+      "coco"
     ],
     "lines": [
       [
@@ -1584,7 +1590,8 @@ Object.assign(DIALOGUE,{
     "left": [
       "basil",
       "toriko",
-      "komatsu"
+      "komatsu",
+      "coco"
     ],
     "lines": [
       [
@@ -1662,7 +1669,8 @@ Object.assign(DIALOGUE,{
     "left": [
       "basil",
       "toriko",
-      "komatsu"
+      "komatsu",
+      "coco"
     ],
     "lines": [
       [
