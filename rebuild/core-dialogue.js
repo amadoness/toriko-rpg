@@ -66,6 +66,8 @@ const G=(function core(){
  for(const [f,rs] of Object.entries(ranks))rs.forEach((x,i)=>{skills[x.id]={...skills[f],...x,n:x.n||skills[f].n+(i?"・"+(i+1)+"段階":""),h:x.h||1,family:f,rank:i+1,desc:descriptions[f]||x.desc}});
  const regalSkills={hairPunch:{n:"20万本髪パンチ",m:5.5,cost:50,h:1},flyReturn:{n:"フライ返し",m:0,cost:25,h:1,self:true,desc:"先制・自身半減・敵行動につき反撃"},hairNet:{n:"ヘアネット",m:0,cost:35,h:1,self:true,desc:"先制・味方全員30%軽減"},poisonSword:{n:"ポイズンソード",m:3.5,cost:25,h:1,flag:"regalCoco"},hellPoison:{n:"ヘルポイズン",m:3,cost:45,h:1,all:true,flag:"regalCoco"},heatFreeze:{n:"熱凍撃",m:4.5,cost:45,h:1,flag:"heatFreeze"}};
  family.sunny=["hairPunch","flyReturn","hairNet"];family.coco.push("poisonSword","hellPoison");family.basil.push("heatFreeze");for(const [id,k] of Object.entries(regalSkills)){skills[id]={...k,family:id,rank:1,desc:k.desc||k.n};ranks[id]=[{...k,id,lv:1,ch:5}]}
+ // Basil's post-Jewel Meat technique ranks.
+ for(const [f,id,m,cost] of [["heat","heat4",3,18],["kick","kick3",3.4,25],["freeze","freeze2",3.8,30],["heatWave","heatWave2",2.7,40],["heatFreeze","heatFreeze2",5.8,50]]){const old=ranks[f].at(-1),rank=ranks[f].length+1,k={...old,id,lv:1,ch:5,m,cost,flag:"jewelFeast",n:skills[f].n+"・"+rank+"段階"};ranks[f].push(k);skills[id]={...skills[old.id],...k,family:f,rank};}
  family.terry=["terryBite","terryClaw","terryRush"];
  for(const [id,k] of Object.entries({terryBite:{n:"噛みつき",m:2.5,cost:15,h:1,desc:"牙で単体を攻撃。"},terryClaw:{n:"爪撃",m:1.8,cost:30,h:2,desc:"爪による2連撃。"},terryRush:{n:"高速突進",m:2,cost:40,h:1,all:true,desc:"敵全体に高速で突進。"}})){skills[id]={...k,family:id,rank:1};ranks[id]=[{...k,id,lv:1,ch:5}]}
  // Stages are arrays of data, independent of the generic encounter generator.
