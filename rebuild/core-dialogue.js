@@ -41,6 +41,377 @@ const G=(function core(){
  regalGT:{n:"GTロボ",machine:true,hp:4800,atk:205,def:65,spd:105,xp:1200,ai:[["打撃",1.05,50],["光線",1.4,30],["連続攻撃",.55,20,"multi",3]]}});
  Object.assign(enemies,REGAL_CHAPTER.enemies);Object.assign(foods,REGAL_CHAPTER.foods);Object.assign(yields,REGAL_CHAPTER.yields);Object.assign(repeatYields,REGAL_CHAPTER.repeatYields);
  Object.assign(enemies,CH5.enemies);Object.assign(foods,CH5.foods);Object.assign(yields,CH5.yields);Object.assign(courseData,CH5.courses);Object.assign(recipes,CH5.recipes);
+ // Komatsu-only recipes; restaurant catalogue is deliberately unchanged.
+ Object.assign(recipes,{
+  "komatsu_fishBone": {
+    "n": "銀鱗小魚の骨だし煮",
+    "ingredients": {
+      "fish": 1,
+      "broth": 1
+    },
+    "factor": 1.3,
+    "unlockClear": 1,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_berryJuice": {
+    "n": "蜜露ベリーのジュース",
+    "ingredients": {
+      "fruit": 1,
+      "water": 1
+    },
+    "factor": 1.3,
+    "unlockClear": 1,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_frogMush": {
+    "n": "ヘビガエルの茸炒め",
+    "ingredients": {
+      "frog": 1,
+      "spice": 1
+    },
+    "factor": 1.4,
+    "unlockClear": 1,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_amberJelly": {
+    "n": "琥珀実のゼリー",
+    "ingredients": {
+      "amber": 1,
+      "water": 1
+    },
+    "factor": 1.4,
+    "unlockClear": 1,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_mangoParfait": {
+    "n": "黄金マンゴーの特製パフェ",
+    "ingredients": {
+      "goldenMango": 1,
+      "fruit": 1
+    },
+    "factor": 1.6,
+    "unlockClear": 1,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_baconMush": {
+    "n": "ベーコンボアの茸炒め",
+    "ingredients": {
+      "baconMeat": 1,
+      "butterMush": 1
+    },
+    "factor": 1.3,
+    "unlockClear": 2,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_nutRoast": {
+    "n": "ナッツアーマジロのロースト",
+    "ingredients": {
+      "nutMeat": 1,
+      "nutFat": 1
+    },
+    "factor": 1.4,
+    "unlockClear": 2,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_pepperGrill": {
+    "n": "ペッパーラプターの香辛焼き",
+    "ingredients": {
+      "pepperMeat": 1,
+      "consommeGrass": 1
+    },
+    "factor": 1.4,
+    "unlockClear": 2,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_potage": {
+    "n": "ポテトルートの濃厚ポタージュ",
+    "ingredients": {
+      "potatoRoot": 1,
+      "consommeGrass": 1,
+      "nutFat": 1
+    },
+    "factor": 1.5,
+    "unlockClear": 2,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_almondSweet": {
+    "n": "ハニーアーモンドの蜜菓子",
+    "ingredients": {
+      "honeyAlmond": 1,
+      "fruit": 1
+    },
+    "factor": 1.3,
+    "unlockClear": 2,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_truffleSteak": {
+    "n": "黄金トリュフの特製ステーキ",
+    "ingredients": {
+      "goldenTruffle": 1,
+      "baconMeat": 1
+    },
+    "factor": 1.6,
+    "unlockClear": 2,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_crabMilk": {
+    "n": "岩塩ガニのミルク煮",
+    "ingredients": {
+      "saltCrabMeat": 1,
+      "milkStalactite": 1
+    },
+    "factor": 1.4,
+    "unlockClear": 3,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_tunaGrill": {
+    "n": "イカマグロの海鮮焼き",
+    "ingredients": {
+      "squidTuna": 1,
+      "butterMush": 1
+    },
+    "factor": 1.4,
+    "unlockClear": 3,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_salamanderMush": {
+    "n": "バターサラマンダーの茸焼き",
+    "ingredients": {
+      "butterSalamanderMeat": 1,
+      "pokiMushroom": 1
+    },
+    "factor": 1.4,
+    "unlockClear": 3,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_melonMilk": {
+    "n": "洞窟メロンのミルクデザート",
+    "ingredients": {
+      "caveMelon": 1,
+      "milkStalactite": 1
+    },
+    "factor": 1.3,
+    "unlockClear": 3,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_devilStew": {
+    "n": "デビル大蛇の濃厚シチュー",
+    "ingredients": {
+      "devilMeat": 1,
+      "milkStalactite": 1,
+      "pokiMushroom": 1
+    },
+    "factor": 1.5,
+    "unlockClear": 3,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_saltRoast": {
+    "n": "ダイヤモンド岩塩の特製ロースト",
+    "ingredients": {
+      "diamondSalt": 1,
+      "truffleMoleMeat": 1
+    },
+    "factor": 1.6,
+    "unlockClear": 3,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_gangSoy": {
+    "n": "ギャングフッドの醤油焼き",
+    "ingredients": {
+      "gang_hood_meat": 1,
+      "soy_sauce_grasshopper": 1
+    },
+    "factor": 1.4,
+    "unlockClear": 4,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_drumPepper": {
+    "n": "ロックドラムの胡椒ステーキ",
+    "ingredients": {
+      "rock_drum_meat": 1,
+      "pepper_berry": 1
+    },
+    "factor": 1.5,
+    "unlockClear": 4,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_morayKabayaki": {
+    "n": "沼ウツボの蒲焼き",
+    "ingredients": {
+      "swamp_moray_eel": 1,
+      "soy_sauce_grasshopper": 1
+    },
+    "factor": 1.4,
+    "unlockClear": 4,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_snailCream": {
+    "n": "ヤマタノツムリのクリーム煮",
+    "ingredients": {
+      "eight_headed_snail": 1,
+      "cream_matsutake": 1,
+      "milk_white_tree_sap": 1
+    },
+    "factor": 1.5,
+    "unlockClear": 4,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_sharkCheese": {
+    "n": "鰐鮫のチーズ焼き",
+    "ingredients": {
+      "crocodile_shark_meat": 1,
+      "rock_cheese": 1
+    },
+    "factor": 1.4,
+    "unlockClear": 4,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_rubandaLotus": {
+    "n": "ルバンダのレンコン煮",
+    "ingredients": {
+      "rubanda_meat": 1,
+      "swamp_lotus_root": 1
+    },
+    "factor": 1.4,
+    "unlockClear": 4,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_mammothSteak": {
+    "n": "リーガルマンモスの豪華ステーキ",
+    "ingredients": {
+      "regal_mammoth_meat": 1,
+      "sirloin_mushroom": 1,
+      "pepper_berry": 1
+    },
+    "factor": 1.5,
+    "unlockClear": 4,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_silverParfait": {
+    "n": "白銀メロンの特製ミルクパフェ",
+    "ingredients": {
+      "silver_melon": 1,
+      "milk_white_tree_sap": 1
+    },
+    "factor": 1.6,
+    "unlockClear": 4,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_birdButter": {
+    "n": "二鉤鳥のバター焼き",
+    "ingredients": {
+      "hookbirdMeat": 1,
+      "butterSap": 1
+    },
+    "factor": 1.3,
+    "unlockClear": 5,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_strawFry": {
+    "n": "ストロヘビィーの香辛揚げ",
+    "ingredients": {
+      "strawMeat": 1,
+      "fireChili": 1
+    },
+    "factor": 1.4,
+    "unlockClear": 5,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_aloeAvocado": {
+    "n": "アロエとアボカドのサラダ",
+    "ingredients": {
+      "aloeFrill": 1,
+      "giantAvocado": 1
+    },
+    "factor": 1.4,
+    "unlockClear": 5,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_bambooButter": {
+    "n": "鋼竹の若芽のバター炒め",
+    "ingredients": {
+      "bambooShoot": 1,
+      "butterSap": 1
+    },
+    "factor": 1.4,
+    "unlockClear": 5,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_mantisFire": {
+    "n": "激辛カマ肉の火炎焼き",
+    "ingredients": {
+      "mantisMeat": 1,
+      "fireChili": 1
+    },
+    "factor": 1.5,
+    "unlockClear": 5,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_pantherHoney": {
+    "n": "ヴァインパンサーの蜜ソースステーキ",
+    "ingredients": {
+      "pantherMeat": 1,
+      "flowerNectar": 1
+    },
+    "factor": 1.5,
+    "unlockClear": 5,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_cacaoChocolate": {
+    "n": "黄金カカオの濃厚チョコレート",
+    "ingredients": {
+      "goldenCacao": 1,
+      "butterSap": 1
+    },
+    "factor": 1.6,
+    "unlockClear": 5,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  },
+  "komatsu_mangosteenParfait": {
+    "n": "七色マンゴスチンの特製パフェ",
+    "ingredients": {
+      "rainbowMangosteen": 1,
+      "crystalPine": 1,
+      "honeyBanana": 1
+    },
+    "factor": 1.6,
+    "unlockClear": 5,
+    "komatsuOnly": true,
+    "desc": "小松が食材の持ち味を引き出した料理。"
+  }
+});
  // Capture levels: published story values take precedence; estimates are game-only, not canon.
  const knownCaptureLevels={denden:4,megaOctopus:25,obsaurus:28,regalMammoth:48};
  const machineEnemies=["regalGT","gido","sedoll","rozma","starjun"];
@@ -123,10 +494,13 @@ const G=(function core(){
  function harvest(id,freeBoss=false,r=Math.random){const base=yields[id]||[1,1],q=freeBoss===true||freeBoss==="fixed"||freeBoss==="repeat"?base.map(n=>Math.max(1,Math.round(n*.5))):base;return q[0]+Math.min(q[1]-q[0],Math.max(0,Math.floor(r()*(q[1]-q[0]+1))))}
  function components(id,cook=false){return cook?recipes[id]?.ingredients:foods[id]?{[id]:1}:null}
  function diners(s,ids){return s.party.filter(a=>ids.includes(a.id)&&a.id!=="terry")}
- function maxMeals(s,id,ids,cook=false){const parts=components(id,cook),selected=diners(s,ids),n=selected.length;if(!parts||!n||!cook&&rationInfo[id]&&selected.some(a=>!alive(a))||cook&&(s.chapter<2||s.phase!=="town"||recipes[id]?.restaurantOnly))return 0;return Math.max(0,Math.min(...Object.entries(parts).map(([k,v])=>Math.floor((s.bag[k]||0)/(v*n)))))}
+ function komatsuGrowth(s){if(!s)return 1;if(s.flags?.melkClear)return 2;if(s.flags?.centurySoupClear)return 1.75;return [1,1,1.1,1.25,1.4,1.5][diningClear(s)]||1}
+ function komatsuRecipeUnlocked(s,id){const f=recipes[id];return !!(f&&!f.restaurantOnly&&s.chapter>=2&&(f.unlockClear??0)<=diningClear(s))}
+ function komatsuFactor(s,id){return Math.round((recipes[id]?.factor||1)*komatsuGrowth(s)*1000)/1000}
+ function maxMeals(s,id,ids,cook=false){const parts=components(id,cook),selected=diners(s,ids),n=selected.length;if(!parts||!n||!cook&&rationInfo[id]&&selected.some(a=>!alive(a))||cook&&(s.phase!=="town"||!komatsuRecipeUnlocked(s,id)))return 0;return Math.max(0,Math.min(...Object.entries(parts).map(([k,v])=>Math.floor((s.bag[k]||0)/(v*n)))))}
  function firstFoodXp(id){const f=foods[id];return f?f.xp*(f.exactXp?1:2):0}
  function repeatFoodXp(id){return Math.floor(firstFoodXp(id)*.5)}
- function mealXp(a,id,n=1,cook=false){const parts=components(id,cook);if(!parts||n<=0)return 0;const fixed=cook&&recipes[id]?.menuXp;if(fixed){const weight=Object.keys(parts).reduce((v,k)=>v+firstFoodXp(k)*parts[k],0),fresh=Object.keys(parts).reduce((v,k)=>v+(a.eaten?.[k]>0?0:firstFoodXp(k)),0);return Math.floor(fixed.repeat*n+(fixed.first-fixed.repeat)*fresh/Math.max(1,weight)+1e-9)}return Math.floor(Object.entries(parts).reduce((sum,[k,v])=>{const count=n*v,first=a.eaten?.[k]>0?0:Math.min(1,count);return sum+firstFoodXp(k)*first+repeatFoodXp(k)*(count-first)},0)*(cook?recipes[id].factor:1)+1e-9)}
+ function mealXp(a,id,n=1,cook=false,komatsuState=null){const parts=components(id,cook);if(!parts||n<=0)return 0;const fixed=cook&&recipes[id]?.menuXp;if(fixed){const weight=Object.keys(parts).reduce((v,k)=>v+firstFoodXp(k)*parts[k],0),fresh=Object.keys(parts).reduce((v,k)=>v+(a.eaten?.[k]>0?0:firstFoodXp(k)),0);return Math.floor(fixed.repeat*n+(fixed.first-fixed.repeat)*fresh/Math.max(1,weight)+1e-9)}return Math.floor(Object.entries(parts).reduce((sum,[k,v])=>{const count=n*v,first=a.eaten?.[k]>0?0:Math.min(1,count);return sum+firstFoodXp(k)*first+repeatFoodXp(k)*(count-first)},0)*(cook?(komatsuState&&!recipes[id].restaurantOnly?komatsuFactor(komatsuState,id):recipes[id].factor):1)+1e-9)}
  const addedGeneralAdaptations={"snake":{"basil":{"atk":0.03,"def":0.02},"coco":{"atk":0.03,"spd":0.03}},"butterMush":{"basil":{"cal":0.04}},"milkStalactite":{"basil":{"def":0.03,"cal":0.03}},"boar":{"toriko":{"hp":0.03,"atk":0.03}},"garara":{"toriko":{"hp":0.05,"atk":0.05}},"baconMeat":{"toriko":{"cal":0.05}},"truffleMoleMeat":{"toriko":{"atk":0.05,"hp":0.03},"zebra":{"atk":0.05,"def":0.03}},"herb":{"coco":{"cal":0.03}},"water":{"coco":{"hp":0.03,"cal":0.04}},"consommeGrass":{"coco":{"cal":0.05}},"squidTuna":{"coco":{"atk":0.04,"spd":0.03}},"fruit":{"sunny":{"spd":0.04}},"goldenMango":{"sunny":{"hp":0.05,"spd":0.06}},"honeyAlmond":{"sunny":{"def":0.03,"cal":0.04}},"caveMelon":{"sunny":{"spd":0.05}},"diamondSalt":{"sunny":{"def":0.06,"spd":0.05}},"tiger":{"zebra":{"hp":0.04,"atk":0.04}},"potatoRoot":{"zebra":{"hp":0.03}},"nutFat":{"zebra":{"cal":0.06}},"pepperMeat":{"zebra":{"atk":0.05}},"saltCrabMeat":{"zebra":{"def":0.05}}};
  for(const [id,entries] of Object.entries(addedGeneralAdaptations)){foods[id].compatible={...foods[id].compatible,...entries};}
  // Chapter adaptation balance: includes future Four Heavenly Kings, without changing join timing.
@@ -141,10 +515,10 @@ const G=(function core(){
  function adaptationGain(id,actorId,count,actor=null){if(actor?.adaptGrowth?.[id])return actor.adaptGrowth[id];const b=foods[id]?.compatible?.[actorId];if(!b)return {};const type=adaptationType(id,actorId),factor=adaptationFactor(type,count);return Object.fromEntries(Object.entries(b).map(([k,v])=>[k,v*factor]))}
  function tasteRecoveredJewel(s,a,n){const id="jewel_meat",prev=a.eaten[id]||0,first=!a.recoveredJewelEaten,before=stats(a),keys=["hp","atk","def","spd","cal"],record={id,type:"再入手ジュエルミート",from:prev,to:prev+n,amount:n,gain:{},delta:{},total:{},limit:1};markFood(s,id);a.eaten[id]=prev+n;if(first){growth(a,()=>{a.recoveredJewelEaten=true;a.adaptGrowth??={};const actual=a.adaptGrowth[id]??={};for(const k of keys){record.gain[k]=.05;a.bonus[k]=(a.bonus[k]||0)+.05;actual[k]=(actual[k]||0)+.05}if(!a.adapted.includes(id))a.adapted.push(id)});log(s,actors[a.id].n+"：再入手ジュエルミート初食、全能力+5%（一度限り）")}const after=stats(a);record.delta=Object.fromEntries(keys.filter(k=>record.gain[k]).map(k=>[k,after[k]-before[k]]));record.total={...(a.adaptGrowth?.[id]||{})};return record}
  function taste(s,a,id,n){if(n<=0)return;if(id==="jewel_meat"&&s.flags?.regalClear)return tasteRecoveredJewel(s,a,n);const f=foods[id],prev=a.eaten[id]||0,first=!prev; markFood(s,id);a.eaten[id]=prev+n;if(first)log(s,actors[a.id].n+"：初めての"+f.n+"。"+f.desc);const b=f.compatible?.[a.id],type=adaptationType(id,a.id),record={id,type,from:prev,to:prev+n,amount:n,gain:{},delta:{},total:{},limit:type==="原作重要適合"?1:5};if(!b)return record;const before=stats(a),factor=adaptationFactor(type,prev+n)-adaptationFactor(type,prev);if(factor){growth(a,()=>{a.adaptGrowth??={};const actual=a.adaptGrowth[id]??={};for(const k in b){const gain=b[k]*factor;record.gain[k]=gain;a.bonus[k]=(a.bonus[k]||0)+gain;actual[k]=(actual[k]||0)+gain}if(!a.adapted.includes(id))a.adapted.push(id)});log(s,actors[a.id].n+"："+type+" "+f.n+(first?"（初回）":"（追加成長）"))}const after=stats(a);record.delta=Object.fromEntries(Object.keys(record.gain).map(k=>[k,after[k]-before[k]]));record.total={...adaptationGain(id,a.id,a.eaten[id],a)};return record}
- function feed(s,a,id,n=1,cook=false,rec=false,share=true){const before={lv:a.lv,hp:a.hp,cal:a.cal,xp:a.xp},first=Object.keys(components(id,cook)).filter(k=>!a.eaten[k]),adapted=a.adapted.slice(),newFoods=Object.keys(components(id,cook)).filter(k=>!foodDiscovered(s,k)),exp=mealXp(a,id,n,cook),levelGain=xp(s,a,exp);if(share)for(const p of allJoined(s))if(p.id!==a.id)xp(s,p,exp);const intake=Object.entries(components(id,cook)).map(([k,v])=>taste(s,a,k,n*v)).filter(Boolean);if(s._roundIntake)(s._roundIntake[a.id]??=[]).push(...intake);let hp=0,cal=0;if(!cook&&id==="jewel_meat"&&s.flags?.regalClear){const st=stats(a);hp=st.hp-a.hp;cal=st.cal-a.cal;a.hp=st.hp;a.cal=st.cal}else if(rec&&a.hp>0&&a.cal>0){const st=stats(a),oldHp=a.hp,oldCal=a.cal;const rr=!cook&&rationInfo[id]?.rate;a.hp=Math.min(st.hp,a.hp+Math.ceil(st.hp*(rr||.18)*n));a.cal=Math.min(st.cal,a.cal+Math.ceil(st.cal*(rr||.2)*n));hp=a.hp-oldHp;cal=a.cal-oldCal}return {id:a.id,before,lv:a.lv,xp:a.xp,need:need(a.lv),exp,hp,cal,first,newFoods,levelGain,intake,adapted:a.adapted.filter(k=>!adapted.includes(k))}}
- function eatMeals(s,id,ids,n=1,cook=false){if(!["town","explore"].includes(s.phase)||!Array.isArray(ids)||!Number.isSafeInteger(n)||n<1||n>maxMeals(s,id,ids,cook))return null;const a=diners(s,ids),parts=components(id,cook);for(const [k,v] of Object.entries(parts))s.bag[k]-=v*n*a.length;if(cook){s.cooked??={};s.cooked[id]=(s.cooked[id]||0)+n*a.length}const results=groupFeed(s,a,id,n,cook,true);log(s,(cook?recipes[id].n:foods[id].n)+"を"+a.length+"人で"+n+"食ずつ食べた。");return {id,n,cook,results}}
+ function feed(s,a,id,n=1,cook=false,rec=false,share=true,komatsu=false){const before={lv:a.lv,hp:a.hp,cal:a.cal,xp:a.xp},first=Object.keys(components(id,cook)).filter(k=>!a.eaten[k]),adapted=a.adapted.slice(),newFoods=Object.keys(components(id,cook)).filter(k=>!foodDiscovered(s,k)),exp=mealXp(a,id,n,cook,komatsu?s:null),levelGain=xp(s,a,exp);if(share)for(const p of allJoined(s))if(p.id!==a.id)xp(s,p,exp);const intake=Object.entries(components(id,cook)).map(([k,v])=>taste(s,a,k,n*v)).filter(Boolean);if(s._roundIntake)(s._roundIntake[a.id]??=[]).push(...intake);let hp=0,cal=0;if(!cook&&id==="jewel_meat"&&s.flags?.regalClear){const st=stats(a);hp=st.hp-a.hp;cal=st.cal-a.cal;a.hp=st.hp;a.cal=st.cal}else if(rec&&a.hp>0&&a.cal>0){const st=stats(a),oldHp=a.hp,oldCal=a.cal;const rr=!cook&&rationInfo[id]?.rate;a.hp=Math.min(st.hp,a.hp+Math.ceil(st.hp*(rr||.18)*n));a.cal=Math.min(st.cal,a.cal+Math.ceil(st.cal*(rr||.2)*n));hp=a.hp-oldHp;cal=a.cal-oldCal}return {id:a.id,before,lv:a.lv,xp:a.xp,need:need(a.lv),exp,hp,cal,first,newFoods,levelGain,intake,adapted:a.adapted.filter(k=>!adapted.includes(k))}}
+ function eatMeals(s,id,ids,n=1,cook=false){if(!["town","explore"].includes(s.phase)||!Array.isArray(ids)||!Number.isSafeInteger(n)||n<1||n>maxMeals(s,id,ids,cook))return null;const a=diners(s,ids),parts=components(id,cook);for(const [k,v] of Object.entries(parts))s.bag[k]-=v*n*a.length;if(cook){s.cooked??={};s.cooked[id]=(s.cooked[id]||0)+n*a.length}const results=groupFeed(s,a,id,n,cook,true,cook);log(s,(cook?recipes[id].n:foods[id].n)+"を"+a.length+"人で"+n+"食ずつ食べた。");return {id,n,cook,results}}
  function meal(s,id,rec=false){return groupFeed(s,companions(s),id,1,false,rec)}
- function groupFeed(s,people,id,n=1,cook=false,rec=false){people=people.filter(a=>a.id!=="terry");if(!people.length||n<=0)return [];const out=people.map(a=>feed(s,a,id,n,cook,rec,false)),common=Math.max(...out.map(z=>z.exp));for(const a of allJoined(s)){const row=out.find(z=>z.id===a.id),extra=common-(row?.exp||0);if(extra>0){const gain=xp(s,a,extra);if(row){row.exp=common;row.lv=a.lv;row.xp=a.xp;row.need=need(a.lv);row.levelGain=gain||row.levelGain}}}if(s.flags.bbCornEaten){const t=s.party.find(a=>a.id==="terry");if(t&&rec&&alive(t)){const st=stats(t);t.hp=Math.min(st.hp,t.hp+Math.ceil(st.hp*.18*n));t.cal=Math.min(st.cal,t.cal+Math.ceil(st.cal*.2*n));log(s,"テリーはBBコーンを食べた。")}}return out}
+ function groupFeed(s,people,id,n=1,cook=false,rec=false,komatsu=false){people=people.filter(a=>a.id!=="terry");if(!people.length||n<=0)return [];const out=people.map(a=>feed(s,a,id,n,cook,rec,false,komatsu)),common=Math.max(...out.map(z=>z.exp));for(const a of allJoined(s)){const row=out.find(z=>z.id===a.id),extra=common-(row?.exp||0);if(extra>0){const gain=xp(s,a,extra);if(row){row.exp=common;row.lv=a.lv;row.xp=a.xp;row.need=need(a.lv);row.levelGain=gain||row.levelGain}}}if(s.flags.bbCornEaten){const t=s.party.find(a=>a.id==="terry");if(t&&rec&&alive(t)){const st=stats(t);t.hp=Math.min(st.hp,t.hp+Math.ceil(st.hp*.18*n));t.cal=Math.min(st.cal,t.cal+Math.ceil(st.cal*.2*n));log(s,"テリーはBBコーンを食べた。")}}return out}
  function recover(s){for(const a of s.party){const st=stats(a),ko=a.hp<=0||a.cal<=0,b=courseBonus(a),h=Math.ceil(st.hp*(.1+(b.heal||0))),cal=Math.ceil(st.cal*(.1+(b.refuel||0)));a.hp=ko?Math.ceil(st.hp*.1):Math.min(st.hp,a.hp+h);a.cal=ko?Math.ceil(st.cal*.1):Math.min(st.cal,a.cal+cal)}}
  function fullRecover(s){for(const a of allJoined(s)){const st=stats(a);a.hp=st.hp;a.cal=st.cal}log(s,"町で休息。全員のHP・カロリーが全回復した。")}
  function snapshot(s){const p=copy(s);p.checkpoint=null;p.battle=null;p.dialogue=null;delete p.chainRetry;return p}
@@ -367,7 +741,7 @@ function resolve(s,r=Math.random){const b=s.battle;if(!b||s.phase!=="battle"||s.
  function chooseSome(ids,n,r){const x=ids.slice(),o=[];while(x.length&&o.length<n)o.push(x.splice(rnd(x.length,r),1)[0]);return o}
  for(const id of rareIds){if(!foods[id]||foods[id].storyOnly)continue;recipes["rareMenu_"+id]={n:foods[id].n+"の特製料理",ingredients:{[id]:1},factor:4,menuXp:{first:firstFoodXp(id)*4,repeat:firstFoodXp(id)*2},rareIngredient:id,restaurantOnly:true,desc:"希少食材を使った特製料理。"};}
  function diningClear(s){return s.flags?.ch5Clear?5:s.flags?.regalClear?4:Math.max(0,Math.min(3,s.chapter-2))}
- function refreshDiningMenu(s,r=Math.random){const ec=s.economy,clear=diningClear(s),ids=shopFoods(s),[normalCount,highCount,limitedRate]=[[3,1,.1],[4,1,.1],[4,2,.15],[5,2,.15],[5,3,.2],[6,3,.25]][clear];const possible=Object.keys(recipes).filter(id=>(recipes[id].unlockClear??0)<=clear&&Object.keys(recipes[id].ingredients).every(k=>ids.includes(k))),normal=possible.filter(id=>!recipes[id].limited&&(recipes[id].tier?recipes[id].tier==="normal":recipeExp(id)<180)),high=possible.filter(id=>!recipes[id].limited&&(recipes[id].tier?recipes[id].tier==="high":recipeExp(id)>=180)),limited=possible.filter(id=>recipes[id].limited);ec.menu=[...chooseSome(normal,normalCount,r),...chooseSome(high,highCount,r),...(r()<limitedRate?chooseSome(limited,1,r):[]),...(r()<.05?chooseSome(eligibleRareDining(s).map(id=>"rareMenu_"+id).filter(id=>recipes[id]),1,r):[])];ec.diningMenuVersion=2;ec.diningClear=clear}
+ function refreshDiningMenu(s,r=Math.random){const ec=s.economy,clear=diningClear(s),ids=shopFoods(s),[normalCount,highCount,limitedRate]=[[3,1,.1],[4,1,.1],[4,2,.15],[5,2,.15],[5,3,.2],[6,3,.25]][clear];const possible=Object.keys(recipes).filter(id=>!recipes[id].komatsuOnly&&(recipes[id].unlockClear??0)<=clear&&Object.keys(recipes[id].ingredients).every(k=>ids.includes(k))),normal=possible.filter(id=>!recipes[id].limited&&(recipes[id].tier?recipes[id].tier==="normal":recipeExp(id)<180)),high=possible.filter(id=>!recipes[id].limited&&(recipes[id].tier?recipes[id].tier==="high":recipeExp(id)>=180)),limited=possible.filter(id=>recipes[id].limited);ec.menu=[...chooseSome(normal,normalCount,r),...chooseSome(high,highCount,r),...(r()<limitedRate?chooseSome(limited,1,r):[]),...(r()<.05?chooseSome(eligibleRareDining(s).map(id=>"rareMenu_"+id).filter(id=>recipes[id]),1,r):[])];ec.diningMenuVersion=2;ec.diningClear=clear}
  function refreshMarket(s,r=Math.random){const ec=s.economy;ec.stock={};ec.menu=[];ec.auction=[];ec.restaurantUsed=false;ec.marketChapter=s.chapter;if(!storeOpen(s))return;const ids=shopFoods(s);for(const id of ids){const [lo,hi]=stockRange(s,id);ec.stock[id]={n:randomInt(lo,hi,r),price:stockPrice(id)}}const k=Math.max(0,s.chapter-4);for(const [i,id] of Object.keys(rationInfo).entries()){if(i>0&&s.chapter<(i===1?3:4))continue;const max=(s.chapter<4?[3,1,1,1]:[7,3,2,1])[i]+Math.floor(k/[2,3,4,5][i]);ec.stock[id]={n:randomInt(1,max,r),price:rationInfo[id].price}}
  refreshDiningMenu(s,r);
  ec.auction=chooseSome(ids.filter(id=>foods[id].xp>=80),2,r).map(id=>({id,price:round100(stockPrice(id)*1.5),n:1}));const rares=eligibleRareAuction(s);if(rares.length&&r()<.1){const id=rares[rnd(rares.length,r)];ec.auction.push({id,price:firstFoodXp(id)*120,n:1})}}
@@ -409,5 +783,5 @@ function resolve(s,r=Math.random){const b=s.battle;if(!b||s.phase!=="battle"||s.
  if(/^c5End[DCBAS]$/.test(id)){const q=s.ch5GrinResult;if(!q||s.flags.ch5Clear)return;ch5Party(s,["basil","toriko","terry"]);s._roundGrowth={};const result=victoryResult(s,{foes:[]},q.xp);result.kind="ch5Clear";s.flags.ch5Clear=true;for(const a of allJoined(s)){xp(s,a,q.xp);sync(s,a);}result.note="第5章クリア！ 評価 "+q.grade+"／累計与ダメージ "+q.damage.toLocaleString()+"／全加入者 EXP+"+q.xp.toLocaleString();s.phase="town";s.stage=null;s.step=0;s.checkpoint=null;s.battle=null;storyReturn(s);saveVictoryResult(s,result);delete s._roundGrowth;delete s.ch5GrinResult;return;}
  }
  const {combatStats,autoBuffText,autoRemaining,regalFloor,regalInterruption,regalAfterRound,regalRandom,regalForward,regalWin,regalDialogueNext}=createRegalRuntime({allJoined,actor,sync,log,stages,openDialogue,battle,stats,foeData,alive,unlockAuto,weighted,rnd,collectFood,victoryResult,xp,allocate,enemies,repeatYields,yields,randomInt,harvest,fieldFood,recover,saveVictoryResult,need,markFood,taste,growth,adaptationGain,fullRecover,storyReturn,enter,damage,snapshot,encounter,nearbyHuntPool,beginStoryChain,endStoryChain,resetPrematureJewel});
- return {freeChapterGroups,regalFreeAreas,combatStats,autoBuffText,autoRemaining,nextStepHasBoss,canNearbyHunt,nearbyHunt,chooseTarget,companions,bench,revealedAdaptation,firstFoodXp,repeatFoodXp,eligibleRareAuction,isRareFood,isRareMenu,marketAlerts,allJoined,leave,freeProgress,isFreeExplore,freeBossId,areaFoodIds,foodDiscovered,dismissVictory,salePrices,variants,foeData,knockAllowed,knockChance,rationInfo,rationSkills,freeStages,clearedStages,storeOpen,ensureOpenMarket,questTypes,questName,acceptQuest,reportQuest,discardQuest,recipeExp,recipePrice,buyFood,orderMeal,adaptationType,adaptationGain,dialogueNext,seenDialogue,foods,recipes,yields,repeatYields,harvest,maxMeals,mealXp,eatMeals,enemies,actors,skills,stages,need,stats,fresh,actor,alive,available,log,add,meal,enter,encounter,battle,forward,resolve,retreat,story,damage,slots,courseData,courseBonus,cost,learned,sync,selectRank,setCourse,migrate,unlockAuto,unlockGrowth,join,ranks,family,combo};
+ return {freeChapterGroups,regalFreeAreas,combatStats,autoBuffText,autoRemaining,nextStepHasBoss,canNearbyHunt,nearbyHunt,chooseTarget,companions,bench,revealedAdaptation,firstFoodXp,repeatFoodXp,eligibleRareAuction,isRareFood,isRareMenu,marketAlerts,allJoined,leave,freeProgress,isFreeExplore,freeBossId,areaFoodIds,foodDiscovered,dismissVictory,salePrices,variants,foeData,knockAllowed,knockChance,rationInfo,rationSkills,freeStages,clearedStages,storeOpen,ensureOpenMarket,questTypes,questName,acceptQuest,reportQuest,discardQuest,recipeExp,recipePrice,buyFood,orderMeal,adaptationType,adaptationGain,dialogueNext,seenDialogue,foods,recipes,yields,repeatYields,harvest,maxMeals,mealXp,eatMeals,komatsuGrowth,komatsuFactor,komatsuRecipeUnlocked,enemies,actors,skills,stages,need,stats,fresh,actor,alive,available,log,add,meal,enter,encounter,battle,forward,resolve,retreat,story,damage,slots,courseData,courseBonus,cost,learned,sync,selectRank,setCourse,migrate,unlockAuto,unlockGrowth,join,ranks,family,combo};
 })();
