@@ -22,7 +22,7 @@ function createRegalRuntime(ctx){
  if(p<limit){battle(s,encounter(id,r,nearby?nearbyHuntPool(s):stages[id].pool));return}
  if(p<limit+.25){const f=weighted(REGAL_CHAPTER.gather[id],r),n=1+rnd(3,r);s.lastFind=collectFood(s,f,n);return}
  if(p<limit+.26){const f=inside?"rock_cheese":"silver_melon";s.lastFind=collectFood(s,f,inside?5:1,!inside);if(!inside)s.rareFound=f;return}
- log(s,nearby?"周辺を探索したが、何も見つからなかった。":"周囲を警戒しながら先へ進んだ。")}
+ if(p<(limit+.26+1)/2){battle(s,encounter(id,r,nearby?nearbyHuntPool(s):stages[id].pool));return}const f=weighted(REGAL_CHAPTER.gather[id],r);s.lastFind=collectFood(s,f,1+rnd(3,r))}
  function regalForward(s,r){s.step++;switch(s.stage){case "regalBlack":if(s.step>=6){s.step=6;openDialogue(s,"rRock");return}break;case "regalWhite":if(s.step===6){battle(s,["rubanda"],false,{localRetry:true});return}if(s.step===11){openDialogue(s,"rRin");return}if(s.step>=15){s.step=15;openDialogue(s,"rHigh");return}break;case "regalInside":if(s.step>=10){s.step=10;openDialogue(s,"rSedoll");return}break;case "regalDeep":if(s.step>=8){s.step=8;openDialogue(s,"rRozma");return}break;default:return}regalRandom(s,r)}
  function regalWin(s,r){const b=s.battle,first=b.foes[0],id=first.id,solo=s.story&&["gido","sedoll","rozma","starjun"].includes(id),chain=s.story&&(solo||b.boss),free=!s.story&&!s.special,total=b.foes.reduce((v,e)=>{const d=foeData(e);return v+(free&&!["devilKeeper","regalMammoth"].includes(e.id)?Math.round(d.xp*(d.food?.5:.75)):d.xp)},0),res=victoryResult(s,b,total);
  res.noRecovery=chain;const before=Object.fromEntries(allJoined(s).map(a=>[a.id,[a.hp,a.cal]]));for(const a of allJoined(s)){const reward=solo&&!s.party.includes(a)?0:total;const row=res.actors.find(x=>x.id===a.id);row.battleExp=reward;if(reward)xp(s,a,reward)}
