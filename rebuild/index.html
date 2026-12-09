@@ -316,14 +316,10 @@ function nail10PopupPosition(anchor,target,recent,r=Math.random){
  const a=anchor.getBoundingClientRect(),art=target.querySelector(".monster-art"),b=art?.getBoundingClientRect();
  const valid=b&&b.width>0&&b.height>0;
  const scale=valid&&art.naturalWidth>0&&art.naturalHeight>0?Math.min(b.width/art.naturalWidth,b.height/art.naturalHeight):0;
- const imageWidth=valid?(scale?art.naturalWidth*scale:b.width):a.width;
  const imageHeight=valid?(scale?art.naturalHeight*scale:b.height):Math.max(44,target.getBoundingClientRect().height*.6);
  const centerX=valid?b.left+b.width/2:a.left+a.width/2;
  const centerY=valid?b.bottom-imageHeight*.55:a.top-imageHeight*.5;
- const spreadX=Math.min(23,imageWidth*.22),spreadY=Math.min(14,imageHeight*.16);
- const slots=Array.from({length:9},(_,i)=>i),available=slots.filter(i=>!recent.includes(i)),slot=available[Math.floor(r()*available.length)];
- recent.push(slot);if(recent.length>4)recent.shift();
- return {x:centerX-(a.left+a.width/2)+((slot%3)-1)*spreadX+(r()-.5)*Math.min(4,spreadX*.3),y:centerY-(a.top+a.height/2)+(Math.floor(slot/3)-1)*spreadY+(r()-.5)*Math.min(3,spreadY*.3),slot};
+ return {x:centerX-(a.left+a.width/2)+(r()*2-1)*7,y:centerY-(a.top+a.height/2)+(r()*2-1)*7};
 }
 async function runRound(){if(!readyRound())return;targetActor=null;busy=true;logOpen=false;const result=G.resolve(s);activeActor=null;commandMenu=null;save();const app=$("app");app.querySelectorAll("button").forEach(z=>z.disabled=true);const banner=app.querySelector(".arena-hint"),speed=s.speed;
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms/speed));
