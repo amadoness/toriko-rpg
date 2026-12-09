@@ -234,8 +234,8 @@ function foodArt(id){if(foodAsset(id))return foodAsset(id);const symbol=foodSymb
 function mealOpen(id=null,back="home"){mealReturn=back;tab="restaurant";mealMode="food";mealPage=0;mealCategory="all";mealFilter="all";mealId=id;mealIds=s.party.filter(a=>a.id!=="terry").map(a=>a.id);mealCount=1;mealResult=null;window.scrollTo?.(0,0)}
 const cooking=()=>s.phase==="town"&&mealMode==="recipe";
 const mealData=()=>cooking()?G.recipes:G.foods;
-function mealUntried(id,cook=false,people=s.party){const keys=cook?Object.keys(G.recipes[id]?.ingredients||{}):[id];return people.filter(a=>keys.some(k=>!(a.eaten?.[k]>0)))}
-function mealUntriedLabel(id,cook=false){if(s.phase!=="town")return "";const people=mealUntried(id,cook);if(!people.length)return "";return '<small class="meal-untried" title="'+esc(people.map(name).join("・"))+'">'+esc(people.length===s.party.length?"全員未実食":people.map(name).join("・")+"未実食")+'</small>'}
+function mealUntried(id,cook=false,people=s.party){const keys=cook?Object.keys(G.recipes[id]?.ingredients||{}):[id];return people.filter(a=>a.id!=="terry"&&keys.some(k=>!(a.eaten?.[k]>0)))}
+function mealUntriedLabel(id,cook=false){if(s.phase!=="town")return "";const people=mealUntried(id,cook);if(!people.length)return "";return '<small class="meal-untried" title="'+esc(people.map(name).join("・"))+'">'+esc(people.length===s.party.filter(a=>a.id!=="terry").length?"全員未実食":people.map(name).join("・")+"未実食")+'</small>'}
 function mealScreen(){const data=mealData(),cook=cooking(),ids=mealIds.filter(id=>id!=="terry"&&s.party.some(a=>a.id===id)),size=(window.innerHeight||700)<580?4:5;
 const allRows=Object.keys(data).filter(k=>cook?!data[k].restaurantOnly:s.bag[k]>0),rows=cook?allRows:foodFilterRows(allRows,mealCategory,mealFilter),pages=Math.max(1,Math.ceil(rows.length/size));mealPage=Math.max(0,Math.min(mealPage,pages-1));
 let out='<div class="meal-ui"><header class="meal-head">'+btn(mealId||mealResult?"一覧へ":s.phase==="explore"?"探索へ戻る":"町へ戻る","meal-back")+'<h1>'+(mealResult?"食事結果":mealId?"食事の準備":"食事・料理")+'</h1><small>'+s.party.length+'人同行</small></header>';
