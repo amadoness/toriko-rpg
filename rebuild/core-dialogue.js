@@ -1,3 +1,916 @@
+/* Shionari Island: original port expedition. */
+const SHIONARI={
+  "enemies": {
+    "flyingShark": {
+      "n": "トビウオザメ",
+      "cl": 3,
+      "hp": 140,
+      "atk": 25,
+      "def": 5,
+      "spd": 35,
+      "xp": 45,
+      "food": "flyingSharkMeat",
+      "ai": [
+        [
+          "噛みつき",
+          1,
+          60
+        ],
+        [
+          "飛翔突進",
+          1.4,
+          40
+        ]
+      ],
+      "original": true
+    },
+    "sprayOctopus": {
+      "n": "潮吹きタコ",
+      "cl": 5,
+      "hp": 260,
+      "atk": 35,
+      "def": 10,
+      "spd": 18,
+      "xp": 80,
+      "food": "sprayOctopusLeg",
+      "ai": [
+        [
+          "触手連撃",
+          0.45,
+          60,
+          "multi",
+          3
+        ],
+        [
+          "潮吹き",
+          0.8,
+          40,
+          "all"
+        ]
+      ],
+      "original": true
+    },
+    "armorSeaSnake": {
+      "n": "鎧ウミヘビ",
+      "cl": 7,
+      "hp": 650,
+      "atk": 65,
+      "def": 35,
+      "spd": 25,
+      "xp": 130,
+      "food": "armorSeaSnakeMeat",
+      "ai": [
+        [
+          "噛みつき",
+          1.2,
+          45
+        ],
+        [
+          "締め上げ",
+          1.5,
+          35
+        ],
+        [
+          "防御態勢",
+          0,
+          20,
+          "armor"
+        ]
+      ],
+      "original": true
+    },
+    "beachHermit": {
+      "n": "浜辺ヤドカリ",
+      "cl": 4,
+      "hp": 220,
+      "atk": 24,
+      "def": 25,
+      "spd": 10,
+      "xp": 65,
+      "food": "beachHermitMeat",
+      "ai": [
+        [
+          "ハサミ攻撃",
+          1.2,
+          70
+        ],
+        [
+          "殻にこもる",
+          0,
+          30,
+          "armor"
+        ]
+      ],
+      "original": true
+    },
+    "coconutGorilla": {
+      "n": "ココナッツゴリラ",
+      "cl": 6,
+      "hp": 450,
+      "atk": 60,
+      "def": 15,
+      "spd": 30,
+      "xp": 100,
+      "food": "coconutGorillaMeat",
+      "ai": [
+        [
+          "豪腕パンチ",
+          1.3,
+          50
+        ],
+        [
+          "ヤシの実投げ",
+          1,
+          30
+        ],
+        [
+          "怒り",
+          0,
+          20,
+          "rage"
+        ]
+      ],
+      "original": true
+    },
+    "shionariClam": {
+      "n": "潮鳴貝",
+      "cl": 9,
+      "hp": 2400,
+      "atk": 100,
+      "def": 50,
+      "spd": 15,
+      "xp": 600,
+      "food": "shionariClamMeat",
+      "ai": [
+        [
+          "高圧潮水",
+          1,
+          100
+        ]
+      ],
+      "original": true
+    }
+  },
+  "yields": {
+    "flyingShark": [
+      2,
+      3
+    ],
+    "sprayOctopus": [
+      3,
+      5
+    ],
+    "armorSeaSnake": [
+      4,
+      6
+    ],
+    "beachHermit": [
+      1,
+      2
+    ],
+    "coconutGorilla": [
+      3,
+      5
+    ],
+    "shionariClam": [
+      8,
+      12
+    ]
+  },
+  "foods": {
+    "flyingSharkMeat": {
+      "n": "トビウオザメの肉",
+      "cl": 3,
+      "xp": 55,
+      "exactXp": true,
+      "price": 60,
+      "desc": "淡白ながら脂が乗り、弾むような歯応え。",
+      "original": true,
+      "portOnly": true,
+      "compatible": {
+        "basil": {
+          "spd": 0.04
+        }
+      },
+      "adaptType": {
+        "basil": "一般適合"
+      }
+    },
+    "sprayOctopusLeg": {
+      "n": "潮吹きタコの足",
+      "cl": 5,
+      "xp": 90,
+      "exactXp": true,
+      "price": 100,
+      "desc": "歯応えと潮の旨味が際立つ太い足。",
+      "original": true,
+      "portOnly": true,
+      "compatible": {
+        "coco": {
+          "atk": 0.04
+        }
+      },
+      "adaptType": {
+        "coco": "一般適合"
+      }
+    },
+    "armorSeaSnakeMeat": {
+      "n": "鎧ウミヘビの肉",
+      "cl": 7,
+      "xp": 125,
+      "exactXp": true,
+      "price": 180,
+      "desc": "鎧の下にある濃厚で柔らかな肉。",
+      "original": true,
+      "portOnly": true,
+      "compatible": {
+        "toriko": {
+          "def": 0.05
+        }
+      },
+      "adaptType": {
+        "toriko": "一般適合"
+      }
+    },
+    "beachHermitMeat": {
+      "n": "浜辺ヤドカリの身",
+      "cl": 4,
+      "xp": 75,
+      "exactXp": true,
+      "price": 80,
+      "desc": "甘くぷりぷりとした甲殻類の身。",
+      "original": true,
+      "portOnly": true,
+      "compatible": {},
+      "adaptType": {}
+    },
+    "coconutGorillaMeat": {
+      "n": "ココナッツゴリラの肉",
+      "cl": 6,
+      "xp": 110,
+      "exactXp": true,
+      "price": 160,
+      "desc": "ナッツのような香りを持つ力強い赤身。",
+      "original": true,
+      "portOnly": true,
+      "compatible": {
+        "toriko": {
+          "atk": 0.04
+        }
+      },
+      "adaptType": {
+        "toriko": "一般適合"
+      }
+    },
+    "shionariClamMeat": {
+      "n": "潮鳴貝の身",
+      "cl": 9,
+      "xp": 300,
+      "exactXp": true,
+      "price": 350,
+      "desc": "噛むたびに異なる海の幸の旨味が広がる。",
+      "original": true,
+      "portOnly": true,
+      "compatible": {
+        "basil": {
+          "atk": 0.05,
+          "def": 0.08
+        },
+        "toriko": {
+          "hp": 0.08,
+          "def": 0.05
+        }
+      },
+      "adaptType": {
+        "basil": "重要適合",
+        "toriko": "重要適合"
+      }
+    },
+    "tideButterSeaweed": {
+      "n": "潮バター海藻",
+      "cl": 3,
+      "xp": 75,
+      "exactXp": true,
+      "price": 75,
+      "desc": "海の塩気とバターのようなコクを併せ持つ。",
+      "original": true,
+      "portOnly": true,
+      "compatible": {
+        "toriko": {
+          "cal": 0.04
+        }
+      },
+      "adaptType": {
+        "toriko": "一般適合"
+      }
+    },
+    "honeySeaGrapes": {
+      "n": "蜜泡海葡萄",
+      "cl": 4,
+      "xp": 90,
+      "exactXp": true,
+      "price": 100,
+      "desc": "粒が弾けると甘い蜜が溢れる。",
+      "original": true,
+      "portOnly": true,
+      "compatible": {},
+      "adaptType": {}
+    },
+    "saltKelpCoral": {
+      "n": "塩昆布珊瑚",
+      "cl": 5,
+      "xp": 110,
+      "exactXp": true,
+      "price": 140,
+      "desc": "珊瑚のような形をした出汁の濃い海藻。",
+      "original": true,
+      "portOnly": true,
+      "compatible": {},
+      "adaptType": {}
+    },
+    "pearlSeaweed": {
+      "n": "真珠海藻",
+      "cl": 7,
+      "xp": 180,
+      "exactXp": true,
+      "price": 30000,
+      "desc": "真珠色に輝く希少な海藻。",
+      "original": true,
+      "portOnly": true,
+      "compatible": {
+        "sunny": {
+          "spd": 0.05
+        }
+      },
+      "adaptType": {
+        "sunny": "一般適合"
+      }
+    },
+    "saltHoneyPalm": {
+      "n": "塩蜜ヤシの実",
+      "cl": 2,
+      "xp": 60,
+      "exactXp": true,
+      "price": 60,
+      "desc": "塩気と蜜の甘さを含むヤシの実。",
+      "original": true,
+      "portOnly": true,
+      "compatible": {},
+      "adaptType": {}
+    },
+    "seaGrapeMelon": {
+      "n": "海葡萄メロン",
+      "cl": 4,
+      "xp": 90,
+      "exactXp": true,
+      "price": 100,
+      "desc": "果肉に海葡萄のような粒が詰まっている。",
+      "original": true,
+      "portOnly": true,
+      "compatible": {},
+      "adaptType": {}
+    },
+    "shoreCheeseMushroom": {
+      "n": "磯チーズ茸",
+      "cl": 5,
+      "xp": 110,
+      "exactXp": true,
+      "price": 140,
+      "desc": "熟成チーズを思わせる濃厚な香り。",
+      "original": true,
+      "portOnly": true,
+      "compatible": {
+        "basil": {
+          "def": 0.04
+        }
+      },
+      "adaptType": {
+        "basil": "一般適合"
+      }
+    },
+    "goldenTideHoney": {
+      "n": "黄金潮蜜",
+      "cl": 8,
+      "xp": 280,
+      "exactXp": true,
+      "price": 350,
+      "desc": "潮の香りがほのかに漂う黄金色の蜜。",
+      "original": true,
+      "portOnly": true,
+      "compatible": {
+        "basil": {
+          "hp": 0.08,
+          "cal": 0.1
+        }
+      },
+      "adaptType": {
+        "basil": "重要適合"
+      }
+    }
+  },
+  "courses": {
+    "flyingSharkMeat": {
+      "slot": "魚料理",
+      "bonus": {
+        "spd": 0.06
+      }
+    },
+    "sprayOctopusLeg": {
+      "slot": "魚料理",
+      "bonus": {
+        "atk": 0.07
+      }
+    },
+    "armorSeaSnakeMeat": {
+      "slot": "肉料理",
+      "bonus": {
+        "def": 0.1
+      }
+    },
+    "beachHermitMeat": {
+      "slot": "前菜",
+      "bonus": {
+        "def": 0.06
+      }
+    },
+    "coconutGorillaMeat": {
+      "slot": "肉料理",
+      "bonus": {
+        "atk": 0.09
+      }
+    },
+    "shionariClamMeat": {
+      "slot": "主菜",
+      "bonus": {
+        "hp": 0.05,
+        "atk": 0.04,
+        "def": 0.05,
+        "cal": 0.04
+      }
+    },
+    "tideButterSeaweed": {
+      "slot": "サラダ",
+      "bonus": {
+        "cal": 0.06
+      }
+    },
+    "honeySeaGrapes": {
+      "slot": "デザート",
+      "bonus": {
+        "hp": 0.06
+      }
+    },
+    "saltKelpCoral": {
+      "slot": "スープ",
+      "bonus": {
+        "def": 0.08
+      }
+    },
+    "pearlSeaweed": {
+      "slot": "サラダ",
+      "bonus": {
+        "spd": 0.12
+      }
+    },
+    "saltHoneyPalm": {
+      "slot": "ドリンク",
+      "bonus": {
+        "refuel": 0.05
+      }
+    },
+    "seaGrapeMelon": {
+      "slot": "デザート",
+      "bonus": {
+        "heal": 0.05
+      }
+    },
+    "shoreCheeseMushroom": {
+      "slot": "前菜",
+      "bonus": {
+        "def": 0.08
+      }
+    },
+    "goldenTideHoney": {
+      "slot": "ドリンク",
+      "bonus": {
+        "hp": 0.1,
+        "cal": 0.1
+      }
+    }
+  },
+  "recipes": {
+    "portSharkButter": {
+      "n": "トビウオザメのバター焼き",
+      "ingredients": {
+        "flyingSharkMeat": 1,
+        "tideButterSeaweed": 1
+      },
+      "factor": 1.4,
+      "unlockClear": 1,
+      "komatsuOnly": true,
+      "desc": "潮鳴島の食材を使った小松の料理。"
+    },
+    "portOctopusSalad": {
+      "n": "潮吹きタコの海藻サラダ",
+      "ingredients": {
+        "sprayOctopusLeg": 1,
+        "honeySeaGrapes": 1
+      },
+      "factor": 1.4,
+      "unlockClear": 1,
+      "komatsuOnly": true,
+      "desc": "潮鳴島の食材を使った小松の料理。"
+    },
+    "portSnakeKelp": {
+      "n": "鎧ウミヘビの昆布煮",
+      "ingredients": {
+        "armorSeaSnakeMeat": 1,
+        "saltKelpCoral": 1
+      },
+      "factor": 1.5,
+      "unlockClear": 1,
+      "komatsuOnly": true,
+      "desc": "潮鳴島の食材を使った小松の料理。"
+    },
+    "portHermitCheese": {
+      "n": "ヤドカリのチーズ焼き",
+      "ingredients": {
+        "beachHermitMeat": 1,
+        "shoreCheeseMushroom": 1
+      },
+      "factor": 1.5,
+      "unlockClear": 1,
+      "komatsuOnly": true,
+      "desc": "潮鳴島の食材を使った小松の料理。"
+    },
+    "portGorillaSteak": {
+      "n": "南国ゴリラステーキ",
+      "ingredients": {
+        "coconutGorillaMeat": 1,
+        "saltHoneyPalm": 1
+      },
+      "factor": 1.5,
+      "unlockClear": 1,
+      "komatsuOnly": true,
+      "desc": "潮鳴島の食材を使った小松の料理。"
+    },
+    "portMelonJuice": {
+      "n": "南国メロンジュース",
+      "ingredients": {
+        "seaGrapeMelon": 1,
+        "saltHoneyPalm": 1
+      },
+      "factor": 1.4,
+      "unlockClear": 1,
+      "komatsuOnly": true,
+      "desc": "潮鳴島の食材を使った小松の料理。"
+    },
+    "portClamGrill": {
+      "n": "潮鳴貝の浜焼き",
+      "ingredients": {
+        "shionariClamMeat": 1,
+        "tideButterSeaweed": 1
+      },
+      "factor": 1.7,
+      "unlockClear": 1,
+      "komatsuOnly": true,
+      "desc": "潮鳴島の食材を使った小松の料理。"
+    },
+    "portClamSoup": {
+      "n": "潮鳴貝の濃厚スープ",
+      "ingredients": {
+        "shionariClamMeat": 1,
+        "saltKelpCoral": 1
+      },
+      "factor": 1.8,
+      "unlockClear": 1,
+      "komatsuOnly": true,
+      "desc": "潮鳴島の食材を使った小松の料理。"
+    }
+  },
+  "dialogues": {
+    "pShionariIntro": {
+      "title": "潮鳴島への誘い",
+      "bg": "port",
+      "left": [
+        "basil",
+        "toriko"
+      ],
+      "lines": [
+        [
+          "tom",
+          "おう、トリコ！ ちょうどいいところに来たな"
+        ],
+        [
+          "toriko",
+          "なんだ十夢。面白そうな食材でも見つかったか？"
+        ],
+        [
+          "basil",
+          "十夢さん、俺たちもちょうど次の獲物を探してたんですよ"
+        ],
+        [
+          "tom",
+          "ここから船で少し行ったところに潮鳴島って島があるんだが、最近そこででかい貝が見つかったらしい"
+        ],
+        [
+          "komatsu",
+          "もしかして、潮鳴貝ですか！？"
+        ],
+        [
+          "basil",
+          "小松さん、知ってるんですか？"
+        ],
+        [
+          "komatsu",
+          "はい！ 一口食べるだけで、何種類もの海の幸を味わえると言われている幻の貝ですよ！"
+        ],
+        [
+          "toriko",
+          "へぇ……そりゃうまそうだな！"
+        ],
+        [
+          "basil",
+          "焼いてもうまそうですね。貝の汁もたまらなそうだ……"
+        ],
+        [
+          "komatsu",
+          "その汁を使ったスープも絶品でしょうね！"
+        ],
+        [
+          "tom",
+          "ただし捕獲レベルは9だ。ガララワニよりも高いぞ"
+        ],
+        [
+          "basil",
+          "ガララワニより上か……腕試しにはちょうどいいですね！"
+        ],
+        [
+          "toriko",
+          "ハハハ！ いいじゃねぇか、バジル！ 十夢、船を出してくれ！"
+        ],
+        [
+          "tom",
+          "おう、任せとけ！"
+        ]
+      ]
+    },
+    "pShionariLanding": {
+      "title": "潮鳴島上陸",
+      "bg": "shionariIsland",
+      "left": [
+        "basil",
+        "toriko"
+      ],
+      "lines": [
+        [
+          "komatsu",
+          "うわぁ……綺麗な島ですね！"
+        ],
+        [
+          "basil",
+          "海の水も透き通ってますね。海底まで見えそうだ"
+        ],
+        [
+          "toriko",
+          "おっ、いい匂いがするな！ 食材が豊富な島みてぇだ"
+        ],
+        [
+          "komatsu",
+          "潮鳴貝は潮が引いたときに姿を現すそうです"
+        ],
+        [
+          "basil",
+          "じゃあ、潮が満ちる前に見つけた方がよさそうですね"
+        ],
+        [
+          "toriko",
+          "そうだな！ 途中でうまそうな食材も捕まえていこうぜ！"
+        ],
+        [
+          "basil",
+          "はい！ せっかく来たんですから、潮鳴貝だけじゃもったいないですもんね"
+        ],
+        [
+          "komatsu",
+          "僕も珍しい食材を探してみます！"
+        ]
+      ]
+    },
+    "pShionariBoss": {
+      "title": "潮鳴貝発見",
+      "bg": "shionariIsland",
+      "left": [
+        "basil",
+        "toriko"
+      ],
+      "lines": [
+        [
+          "basil",
+          "トリコさん、あの岩……動いてませんか？"
+        ],
+        [
+          "toriko",
+          "岩じゃねぇぞ！ ありゃ貝だ！"
+        ],
+        [
+          "komatsu",
+          "あれが潮鳴貝！？ こんなに大きいんですか！？"
+        ],
+        [
+          "",
+          "潮鳴貝が巨大な貝殻を閉じる。"
+        ],
+        [
+          "basil",
+          "随分と硬そうな貝殻ですね……"
+        ],
+        [
+          "toriko",
+          "こりゃ釘パンチでも簡単には壊せそうにねぇな"
+        ],
+        [
+          "komatsu",
+          "潮鳴貝は定期的に貝殻を開く習性があります！ その瞬間なら攻撃が通るかもしれません！"
+        ],
+        [
+          "basil",
+          "なるほど……無理に貝殻を攻撃するより、開く瞬間を狙った方がよさそうですね"
+        ],
+        [
+          "toriko",
+          "おう！ バジル、タイミングを合わせるぞ！"
+        ],
+        [
+          "basil",
+          "はい！"
+        ],
+        [
+          "toriko",
+          "この世の全ての食材に感謝を込めて……いただきます！"
+        ]
+      ]
+    },
+    "pShionariFeast": {
+      "title": "潮鳴貝の実食",
+      "bg": "shionariIsland",
+      "left": [
+        "basil",
+        "toriko"
+      ],
+      "lines": [
+        [
+          "toriko",
+          "ふぅー！ なかなか頑丈な奴だったな！"
+        ],
+        [
+          "basil",
+          "貝殻が開く瞬間を狙って正解でしたね！"
+        ],
+        [
+          "komatsu",
+          "お二人とも、お疲れ様です！ 早速調理しますね！"
+        ],
+        [
+          "",
+          "小松が潮鳴貝を調理する。"
+        ],
+        [
+          "komatsu",
+          "お待たせしました！ 潮鳴貝の浜焼きと、貝の出汁を使ったスープです！"
+        ],
+        [
+          "toriko",
+          "うおおっ！ すげぇいい匂いだ！"
+        ],
+        [
+          "basil",
+          "これはたまらないな……いただきます！"
+        ],
+        [
+          "",
+          "実食。"
+        ],
+        [
+          "toriko",
+          "うめぇぇぇ！！ まるでカニとエビとホタテを一度に食ってるみてぇだ！"
+        ],
+        [
+          "basil",
+          "噛むたびに違う旨味が出てくる……こんな貝は初めてだ！"
+        ],
+        [
+          "komatsu",
+          "スープも飲んでみてください！ 貝の旨味だけで味付けはほとんどしてないんですよ！"
+        ],
+        [
+          "basil",
+          "うまい！ これなら何杯でも飲めますね！"
+        ],
+        [
+          "toriko",
+          "ハハハ！ 十夢にも土産を持って帰ってやろうぜ！"
+        ],
+        [
+          "komatsu",
+          "また来たいですね、この島！"
+        ]
+      ]
+    }
+  },
+  "fee": 500,
+  "stages": {
+    "shionariSea": {
+      "n": "潮鳴島への航路",
+      "steps": 3,
+      "pool": [
+        [
+          "flyingShark",
+          45
+        ],
+        [
+          "sprayOctopus",
+          35
+        ],
+        [
+          "armorSeaSnake",
+          20
+        ]
+      ],
+      "recommended": 20
+    },
+    "shionariIsland": {
+      "n": "潮鳴島",
+      "steps": 8,
+      "bossStep": 8,
+      "boss": "shionariClam",
+      "pool": [
+        [
+          "frog",
+          10
+        ],
+        [
+          "tiger",
+          15
+        ],
+        [
+          "snake",
+          20
+        ],
+        [
+          "beachHermit",
+          30
+        ],
+        [
+          "coconutGorilla",
+          25
+        ]
+      ],
+      "recommended": 20
+    }
+  },
+  "gather": {
+    "shionariSea": [
+      [
+        "tideButterSeaweed",
+        45
+      ],
+      [
+        "honeySeaGrapes",
+        35
+      ],
+      [
+        "saltKelpCoral",
+        20
+      ]
+    ],
+    "shionariIsland": [
+      [
+        "saltHoneyPalm",
+        25
+      ],
+      [
+        "seaGrapeMelon",
+        25
+      ],
+      [
+        "shoreCheeseMushroom",
+        25
+      ],
+      [
+        "goldenTideHoney",
+        25
+      ]
+    ]
+  },
+  "rare": {
+    "shionariSea": [
+      "pearlSeaweed"
+    ],
+    "shionariIsland": []
+  }
+};
+Object.assign(DIALOGUE,SHIONARI.dialogues);
 const G=(function core(){
  const foods={boar:{n:"岩殻肉",xp:65,price:65,desc:"脂の香りが強く、噛むほどに赤身の甘みが広がる。"},frog:{n:"ヘビガエルの肉",xp:25,price:18,desc:"淡白で弾力があり、焼くと香ばしい。"},tiger:{n:"バロンタイガーの肉",xp:50,price:55,desc:"繊維が太く、濃厚な肉汁があふれる。"},snake:{n:"沼蛇の肉",xp:90,price:75,desc:"白く締まった身は、火を通すとほろりと崩れる。"},herb:{n:"蜜香草",xp:45,price:30,desc:"青い葉から蜜のような香りが立ち、後味は爽やか。"},rare:{n:"灼蜜根",xp:180,price:180,desc:"赤褐色の根。外は硬いが加熱すると柔らかくなり、辛味のあとに濃い甘みが残る。",compatible:{basil:{atk:.12,cal:.15}}},garara:{n:"ガララワニの肉",xp:250,price:550,desc:"厚い肉から芳醇な脂が溶け、力強い旨味が長く残る。"},ration:{n:"携帯食",xp:8,price:12,desc:"干し肉と穀物を固めた保存食。"}};
  const yields={frog:[1,2],tiger:[3,5],boar:[3,5],snake:[4,6],garara:[10,15]};
@@ -41,6 +954,7 @@ const G=(function core(){
  regalGT:{n:"GTロボ",machine:true,hp:4800,atk:205,def:65,spd:105,xp:1200,ai:[["打撃",1.05,50],["光線",1.4,30],["連続攻撃",.55,20,"multi",3]]}});
  Object.assign(enemies,REGAL_CHAPTER.enemies);Object.assign(foods,REGAL_CHAPTER.foods);Object.assign(yields,REGAL_CHAPTER.yields);Object.assign(repeatYields,REGAL_CHAPTER.repeatYields);
  Object.assign(enemies,CH5.enemies);Object.assign(foods,CH5.foods);Object.assign(yields,CH5.yields);Object.assign(courseData,CH5.courses);Object.assign(recipes,CH5.recipes);
+ Object.assign(enemies,SHIONARI.enemies);Object.assign(foods,SHIONARI.foods);Object.assign(yields,SHIONARI.yields);Object.assign(courseData,SHIONARI.courses);Object.assign(recipes,SHIONARI.recipes);
  // Komatsu-only recipes; restaurant catalogue is deliberately unchanged.
  Object.assign(recipes,{
   "komatsu_fishBone": {
@@ -450,7 +1364,7 @@ const G=(function core(){
  stages.colosseum={n:"グルメコロシアム",steps:1,pool:[],recommended:40};
  Object.assign(stages,REGAL_CHAPTER.stages);courseData.jewel_meat={slot:"主菜",bonus:{hp:.10,atk:.10,def:.10,spd:.10,cal:.10}};
  Object.assign(courseData,{"black_grass":{"slot":"サラダ","bonus":{"hp":0.065}},"cocoa_mayonnaise":{"slot":"前菜","bonus":{"def":0.07}},"cream_matsutake":{"slot":"スープ","bonus":{"cal":0.09}},"sirloin_mushroom":{"slot":"肉料理","bonus":{"atk":0.11}},"soy_sauce_grasshopper":{"slot":"スープ","bonus":{"cal":0.08,"discount":0.03}},"gang_hood_meat":{"slot":"肉料理","bonus":{"atk":0.12,"spd":0.04}},"rock_drum_meat":{"slot":"肉料理","bonus":{"def":0.15,"hp":0.05}},"zebra_kong_meat":{"slot":"肉料理","bonus":{"atk":0.1,"hp":0.04}},"mud_dragon_meat":{"slot":"肉料理","bonus":{"hp":0.1,"def":0.07}},"swamp_moray_eel":{"slot":"魚料理","bonus":{"atk":0.08,"def":0.11}},"eight_headed_snail":{"slot":"前菜","bonus":{"def":0.14,"cal":0.06}},"crocodile_shark_meat":{"slot":"魚料理","bonus":{"atk":0.13,"def":0.07}},"rubanda_meat":{"slot":"肉料理","bonus":{"atk":0.12,"spd":0.1}},"devil_keeper_meat":{"slot":"主菜","bonus":{"hp":0.11,"atk":0.12,"def":0.11,"spd":0.1,"cal":0.1}},"milk_white_tree_sap":{"slot":"ドリンク","bonus":{"refuel":0.09,"cal":0.05}},"pepper_berry":{"slot":"サラダ","bonus":{"atk":0.07,"spd":0.09}},"swamp_lotus_root":{"slot":"サラダ","bonus":{"hp":0.12,"def":0.05}},"rock_cheese":{"slot":"前菜","bonus":{"def":0.12,"hp":0.05}},"silver_melon":{"slot":"デザート","bonus":{"heal":0.1,"hp":0.08,"cal":0.06}},"heavycliff_meat":{"slot":"肉料理","bonus":{"atk":0.15,"def":0.1}},"megaoctopus_meat":{"slot":"魚料理","bonus":{"def":0.12,"spd":0.08}},"obsaurus_meat":{"slot":"肉料理","bonus":{"atk":0.13,"spd":0.08}},"regal_mammoth_meat":{"slot":"主菜","bonus":{"hp":0.14,"atk":0.14,"def":0.12,"spd":0.1,"cal":0.12}}});
- stages.wooJungle=CH5.stage;
+ stages.wooJungle=CH5.stage;Object.assign(stages,SHIONARI.stages);
  function addCh5Rank(f,id,m,cost,flag,h=1,n=null,extra={}){const old=ranks[f].at(-1),rank=ranks[f].length+1,k={...old,id,lv:1,ch:6,m,cost,h,flag,n:n||skills[f].n+"・"+rank+"段階",...extra};ranks[f].push(k);skills[id]={...skills[old.id],...k,family:f,rank};}
  for(const [f,id,m,cal] of [["heat","heat5",3.6,20],["kick","kick4",4.2,28],["freeze","freeze3",4.6,33],["heatWave","heatWave3",3.3,45],["heatFreeze","heatFreeze3",7,55],["fork","fork4",5.8,22],["knife","knife4",7,28]])addCh5Rank(f,id,m,cal,"ch5Clear");
  addCh5Rank("nail","nail10Ch5",1.1,60,"ch5Clear",10,"10連釘パンチ");
@@ -475,7 +1389,7 @@ const G=(function core(){
  function setCourse(s,a,slot,id){if(s.phase!=="town"||!slots.includes(slot)||a.id!=="basil"||id&&(!a.eaten[id]||courseData[id]?.slot!==slot))return false;const old=stats(a);a.course??={};if(id)a.course[slot]=id;else delete a.course[slot];const st=stats(a);if(a.hp>0)a.hp=Math.max(1,Math.min(st.hp,a.hp+st.hp-old.hp));if(a.cal>0)a.cal=Math.max(1,Math.min(st.cal,a.cal+st.cal-old.cal));return true}
  function resetPrematureJewel(s){const t=allJoined(s).find(a=>a.id==="toriko");if(!t)return false;const had=!!(s.flags?.jewelToriko||t.jewelEvolved||t.eaten?.jewel_meat||t.adaptGrowth?.jewel_meat);if(!had)return false;s.flags??={};s.flags.jewelLegacyExpKept=true;delete s.flags.jewelToriko;const old=stats(t),gain=t.adaptGrowth?.jewel_meat||(t.adapted?.includes("jewel_meat")?foods.jewel_meat.compatible.toriko:{});for(const [k,v] of Object.entries(gain)){t.bonus[k]=Math.max(0,(t.bonus[k]||0)-v)}delete t.jewelEvolved;if(t.eaten)delete t.eaten.jewel_meat;if(t.adaptGrowth)delete t.adaptGrowth.jewel_meat;t.adapted=(t.adapted||[]).filter(id=>id!=="jewel_meat");const st=stats(t);for(const k of ["hp","cal"])if(t[k]>0)t[k]=Math.max(1,Math.min(st[k],t[k]+st[k]-old[k]));sync(s,t);return true}
  function repairStarRetry(s){if(!s.story||s.flags?.regalClear)return;const phase=s.battle?.foes?.[0]?.id==="starjun"?s.battle.starPhase:0;const pre=s.retryEncounter?.scene==="rStar"||s.dialogue?.id==="rStar"||phase===1||phase===2;if(pre){resetPrematureJewel(s);if(phase!==2)delete s.flags.auto_toriko;}if(s.chainRetry?.id==="starjun"&&s.chainRetry.state){const old=s.chainRetry.state;if(resetPrematureJewel(old))s.flags.jewelLegacyExpKept=true;delete old.flags.auto_toriko;}}
- function migrate(s){s.huntMode=s.phase!=="town"&&s.huntMode===true;s.reserve??=[];for(const a of s.reserve)if(typeof a.away!=="boolean")a.away=true;for(const a of s.party)delete a.away;s.flags??={};if(!s.dialogue||!DIALOGUE[s.dialogue.id]||!Number.isInteger(s.dialogue.line)||s.dialogue.line<0||s.dialogue.line>=DIALOGUE[s.dialogue.id].lines.length)s.dialogue=null;s.course??={};for(const a of allJoined(s)){a.course??={};a.selected??={};a.known??={};a.growthStage??=0;a.adaptGrowth??={};for(const [id,n] of Object.entries(a.eaten||{})){if(Number.isFinite(n)&&n>0&&!Number.isInteger(n))a.eaten[id]=Math.max(1,Math.floor(n+1e-9))}for(const id of a.adapted||[]){if(!a.adaptGrowth[id]&&legacyAdaptations[id]?.[a.id])a.adaptGrowth[id]={...legacyAdaptations[id][a.id]}}backfillAddedAdaptations(a);if(!a.rainbowCourseBalance){if(a.course?.["デザート"]==="rainbowFruit"){const st=stats(a),factor=a.adapted.includes("rainbowFruit")?.15:.1,d=actors[a.id],stage=a.growthStage||0;for(const [k,i] of [["hp",0],["cal",4]]){const base=d.base[i]+(a.lv-1)*d.growth[i]*(1+stage*.25),old=Math.floor(base*(1+(a.bonus[k]||0)+(a.preJoinGrowth?.[k]||0)+(courseBonus(a)[k]||0)-factor));if(a[k]>0)a[k]=Math.min(st[k],a[k]+st[k]-old)}}a.rainbowCourseBalance=true}ensurePreJoinGrowth(a);sync(s,a)}repairStarRetry(s);if(s.battle){s.battle.auto??={};for(const e of s.battle.foes){e.history??=[];if(!e.balance20261207){const old={garara:3300,silverback:1375}[e.id];if(old&&e.hp>0)e.hp=Math.min(enemies[e.id].hp,Math.max(1,Math.ceil(e.hp*enemies[e.id].hp/old)));e.balance20261207=true}if(e.id==="boar"&&!e.foodBalance){e.hp=e.hp>0?Math.max(1,Math.min(230,Math.ceil(e.hp*230/350))):0;e.foodBalance=true}if(e.id==="snake"&&e.hpVersion!==2){e.hp=e.hp>0?Math.min(enemies.snake.hp,Math.ceil(e.hp*enemies.snake.hp/50)):0;e.hpVersion=2}}for(const a of s.party){const o=s.battle.orders[a.id];if(o&&!available(s,a).includes(o.skill))delete s.battle.orders[a.id]}}const legacyEconomy=!s.economy;if(s.checkpoint)migrate(s.checkpoint);if(s.battle){s.battle.foes=s.battle.foes.slice(0,3);for(const a of s.party){delete a.poisonUntil;delete a.smokeUntil;const o=s.battle.orders[a.id];if(o&&["knock"].includes(o.skill)&&!s.battle.foes.some(e=>e.key===o.target&&e.hp>0))delete s.battle.orders[a.id];else if(o&&skills[o.skill]?.m&&!skills[o.skill]?.all&&!s.battle.foes.some(e=>e.key===o.target&&e.hp>0))delete s.battle.orders[a.id]}}initEconomy(s);if(s.flags.regalClear)repairRegalQuestPlaces(s);if(isFreeExplore(s)){s.freeRun??={bossDone:false,bossWins:0};if(s.battle?.boss&&s.battle.foes.length===1&&s.battle.foes[0].id===freeBossId(s.stage)){const b=s.battle,e=b.foes[0],mode=b.freeBoss==="fixed"||b.freeBoss==="repeat"?b.freeBoss:s.freeRun.bossDone?"repeat":"fixed";if(!e.bossBalance20261208||e.freeBoss!==mode){const old=e.bossBalance20261208?foeData(e).hp:e.freeBoss?Math.round(enemies[e.id].hp*.8):enemies[e.id].hp;e.freeBoss=mode;const max=foeData(e).hp;e.hp=e.hp>0?Math.max(1,Math.min(max,Math.ceil(e.hp*max/old))):0;e.bossBalance20261208=true}b.freeBoss=mode}}else s.freeRun=null;if(legacyEconomy&&s.checkpoint&&s.checkpoint.economy)s.economy=copy(s.checkpoint.economy);return s}
+ function migrate(s){if(!SHIONARI.stages[s.stage])s.portRun=null;s.huntMode=s.phase!=="town"&&s.huntMode===true;s.reserve??=[];for(const a of s.reserve)if(typeof a.away!=="boolean")a.away=true;for(const a of s.party)delete a.away;s.flags??={};if(!s.dialogue||!DIALOGUE[s.dialogue.id]||!Number.isInteger(s.dialogue.line)||s.dialogue.line<0||s.dialogue.line>=DIALOGUE[s.dialogue.id].lines.length)s.dialogue=null;s.course??={};for(const a of allJoined(s)){a.course??={};a.selected??={};a.known??={};a.growthStage??=0;a.adaptGrowth??={};for(const [id,n] of Object.entries(a.eaten||{})){if(Number.isFinite(n)&&n>0&&!Number.isInteger(n))a.eaten[id]=Math.max(1,Math.floor(n+1e-9))}for(const id of a.adapted||[]){if(!a.adaptGrowth[id]&&legacyAdaptations[id]?.[a.id])a.adaptGrowth[id]={...legacyAdaptations[id][a.id]}}backfillAddedAdaptations(a);if(!a.rainbowCourseBalance){if(a.course?.["デザート"]==="rainbowFruit"){const st=stats(a),factor=a.adapted.includes("rainbowFruit")?.15:.1,d=actors[a.id],stage=a.growthStage||0;for(const [k,i] of [["hp",0],["cal",4]]){const base=d.base[i]+(a.lv-1)*d.growth[i]*(1+stage*.25),old=Math.floor(base*(1+(a.bonus[k]||0)+(a.preJoinGrowth?.[k]||0)+(courseBonus(a)[k]||0)-factor));if(a[k]>0)a[k]=Math.min(st[k],a[k]+st[k]-old)}}a.rainbowCourseBalance=true}ensurePreJoinGrowth(a);sync(s,a)}repairStarRetry(s);if(s.battle){s.battle.auto??={};for(const e of s.battle.foes){e.history??=[];if(!e.balance20261207){const old={garara:3300,silverback:1375}[e.id];if(old&&e.hp>0)e.hp=Math.min(enemies[e.id].hp,Math.max(1,Math.ceil(e.hp*enemies[e.id].hp/old)));e.balance20261207=true}if(e.id==="boar"&&!e.foodBalance){e.hp=e.hp>0?Math.max(1,Math.min(230,Math.ceil(e.hp*230/350))):0;e.foodBalance=true}if(e.id==="snake"&&e.hpVersion!==2){e.hp=e.hp>0?Math.min(enemies.snake.hp,Math.ceil(e.hp*enemies.snake.hp/50)):0;e.hpVersion=2}}for(const a of s.party){const o=s.battle.orders[a.id];if(o&&!available(s,a).includes(o.skill))delete s.battle.orders[a.id]}}const legacyEconomy=!s.economy;if(s.checkpoint)migrate(s.checkpoint);if(s.battle){s.battle.foes=s.battle.foes.slice(0,3);for(const a of s.party){delete a.poisonUntil;delete a.smokeUntil;const o=s.battle.orders[a.id];if(o&&["knock"].includes(o.skill)&&!s.battle.foes.some(e=>e.key===o.target&&e.hp>0))delete s.battle.orders[a.id];else if(o&&skills[o.skill]?.m&&!skills[o.skill]?.all&&!s.battle.foes.some(e=>e.key===o.target&&e.hp>0))delete s.battle.orders[a.id]}}initEconomy(s);if(s.flags.regalClear)repairRegalQuestPlaces(s);if(isFreeExplore(s)){s.freeRun??={bossDone:false,bossWins:0};if(s.battle?.boss&&s.battle.foes.length===1&&s.battle.foes[0].id===freeBossId(s.stage)){const b=s.battle,e=b.foes[0],mode=b.freeBoss==="fixed"||b.freeBoss==="repeat"?b.freeBoss:s.freeRun.bossDone?"repeat":"fixed";if(!e.bossBalance20261208||e.freeBoss!==mode){const old=e.bossBalance20261208?foeData(e).hp:e.freeBoss?Math.round(enemies[e.id].hp*.8):enemies[e.id].hp;e.freeBoss=mode;const max=foeData(e).hp;e.hp=e.hp>0?Math.max(1,Math.min(max,Math.ceil(e.hp*max/old))):0;e.bossBalance20261208=true}b.freeBoss=mode}}else s.freeRun=null;if(legacyEconomy&&s.checkpoint&&s.checkpoint.economy)s.economy=copy(s.checkpoint.economy);return s}
  function unlockAuto(s,id){s.flags??={};s.flags["auto_"+id]=true}
  function unlockGrowth(s,a,stage){growth(a,()=>{a.growthStage=Math.max(a.growthStage||0,stage)});sync(s,a)}
  function allJoined(s){return [...s.party,...(s.reserve||[]).filter(a=>!s.party.some(p=>p.id===a.id))]}
@@ -485,7 +1399,7 @@ const G=(function core(){
  function bench(s,id){const a=s.party.find(a=>a.id===id);if(!a||s.party.length<=1)return false;s.reserve??=[];s.party=s.party.filter(p=>p.id!==id);a.away=false;s.reserve.push(a);return true}
 
   function actor(id,lv=1){const a={id,lv,xp:0,hp:0,cal:0,eaten:{},bonus:{},adapted:[],course:{},selected:{},known:{},growthStage:0};if(preJoinGrowth[id])a.preJoinGrowth={...preJoinGrowth[id]};if(id==="terry")a.joinBaseAdjustment=actors.toriko.growth.map((v,i)=>(lv-1)*v*([.70,.75,.65,1.30,.80][i]-1));const st=stats(a);a.hp=st.hp;a.cal=st.cal;return a}
- function fresh(){return initEconomy({v:1,chapter:0,phase:"town",huntMode:false,dialogue:null,party:[actor("basil")],reserve:[],bag:{ration:8},gold:100,stage:null,step:0,battle:null,checkpoint:null,log:["小松とトリコが出会う約1年前。バジルの美食屋としての冒険が始まる。"],quests:{active:false,done:0},seen:{},kills:{},course:{},flags:{},speed:1,special:null,freeRun:null})}
+ function fresh(){return initEconomy({v:1,chapter:0,phase:"town",huntMode:false,dialogue:null,party:[actor("basil")],reserve:[],bag:{ration:8},gold:100,stage:null,step:0,battle:null,checkpoint:null,log:["小松とトリコが出会う約1年前。バジルの美食屋としての冒険が始まる。"],quests:{active:false,done:0},seen:{},kills:{},course:{},flags:{},speed:1,special:null,freeRun:null,portRun:null})}
  const log=(s,m)=>{s.log.push(m);if(s.log.length>80)s.log.shift()};
  function markFood(s,id){const fresh=!foodDiscovered(s,id);s.seen??={};s.seen[id]=true;if(fresh)log(s,"NEW！ "+(foods[id]?.n||specialFoods[id]?.n||id)+" 初入手");return fresh}
  function add(s,id,n=1){if(n>0&&foods[id])markFood(s,id);s.bag[id]=(s.bag[id]||0)+n}
@@ -550,10 +1464,11 @@ const G=(function core(){
  if(regal){if(ids.includes("crocShark")&&inside)ids=["crocShark"];else if(ids.includes("rubanda")&&white)ids=["rubanda"];else if(ids.some(x=>["rockDrum","rubanda","heavycliff"].includes(x)))ids=ids.slice(0,2);}
  return ids
  }
- function battle(s,ids,boss=false,extra={}){const {retryState,retryScene,localRetry:forceRetry,...battleExtra}=extra;let retry=null;if((s.story||boss||forceRetry)&&!s.special&&(!ids.includes("starjun")||retryScene==="rFinal")){const state=retryState||snapshot(s);delete state.victory;delete state._roundGrowth;delete state._roundMealExp;delete state._roundIntake;delete state.retryEncounter;state.phase="explore";retry={state,route:retryScene?{scene:retryScene}:boss||forceRetry?{ids:[...ids],boss,extra:{...battleExtra,localRetry:forceRetry}}:null}}s.phase="battle";s.battle={boss,round:1,foes:ids.slice(0,3).map((id,i)=>{const e={id,key:i,variant:extra.variant||null,freeBoss:extra.freeBoss||null,bossBalance20261208:true,hp:0,history:[],hpVersion:2,foodBalance:true,balance20261207:true};e.hp=foeData(e).hp;return e}),orders:{},auto:{},questFinal:!!extra.questFinal,freeBoss:extra.freeBoss||null};if(retry)s.battle.localRetry=retry;log(s,s.battle.foes.map(e=>foeData(e).n).join("、")+" が現れた！")}
- function randomEvent(s,r=Math.random,nearby=false){if(s.stage==="wooJungle"){const p=r(),free=!nearby&&isFreeExplore(s);if(free&&p>=.63&&p<.65){battle(s,["goblinplant"],true,{freeBoss:"repeat"});return}if(p<.65){battle(s,encounter(s.stage,r,nearby?nearbyHuntPool(s):stages[s.stage].pool));return}if(p<.99){const f=weighted(CH5.gather,r),[lo,hi]=CH5.gatherYields[f];s.lastFind=collectFood(s,f,randomInt(lo,hi,r));return}const f=CH5.rare[rnd(CH5.rare.length,r)];s.lastFind=collectFood(s,f,1,true);s.rareFound=f;return}if(REGAL_CHAPTER.gather[s.stage])return regalRandom(s,r,nearby);const p=r(),repeat=!nearby&&isFreeExplore(s)&&s.freeRun?.bossDone&&freeBossId(s.stage);if(repeat&&p>=.58&&p<.60){battle(s,[repeat],true,{freeBoss:"repeat"});return}if(p<.60)battle(s,encounter(s.stage,r,nearby?nearbyHuntPool(s):stages[s.stage].pool));else if(p<.85){const f=weighted(gatherPool(s.stage),r);s.lastFind=collectFood(s,f,2);log(s,foods[f].n+"を2個入手")}else if(p<.86){const f=s.stage==="fuguCave"?"diamondSalt":s.stage==="biotope8"?"goldenTruffle":s.stage.startsWith("baron")?"goldenMango":weighted([["rare",40],["spice",35],["amber",25]],r);s.lastFind=collectFood(s,f,1,true);s.rareFound=f;log(s,"レア食材発見！！ "+foods[f].n+" を1個入手！")}else if(p<.93)battle(s,encounter(s.stage,r,nearby?nearbyHuntPool(s):stages[s.stage].pool));else{const f=weighted(gatherPool(s.stage),r);s.lastFind=collectFood(s,f,2);log(s,foods[f].n+"を2個入手")}}
+ function battle(s,ids,boss=false,extra={}){const {retryState,retryScene,localRetry:forceRetry,...battleExtra}=extra;let retry=null;if((s.story||boss||forceRetry)&&!s.special&&(!ids.includes("starjun")||retryScene==="rFinal")){const state=retryState||snapshot(s);delete state.victory;delete state._roundGrowth;delete state._roundMealExp;delete state._roundIntake;delete state.retryEncounter;state.phase="explore";retry={state,route:retryScene?{scene:retryScene}:boss||forceRetry?{ids:[...ids],boss,extra:{...battleExtra,localRetry:forceRetry}}:null}}s.phase="battle";s.battle={boss,round:1,foes:ids.slice(0,3).map((id,i)=>{const e={id,key:i,variant:extra.variant||null,freeBoss:extra.freeBoss||null,portRepeat:!!extra.portRepeat,portRandom:!!extra.portRandom,shellOpen:false,bossBalance20261208:true,hp:0,history:[],hpVersion:2,foodBalance:true,balance20261207:true};e.hp=foeData(e).hp;return e}),orders:{},auto:{},questFinal:!!extra.questFinal,freeBoss:extra.freeBoss||null};if(retry)s.battle.localRetry=retry;log(s,s.battle.foes.map(e=>foeData(e).n).join("、")+" が現れた！")}
+ function randomEvent(s,r=Math.random,nearby=false){if(s.portRun&&SHIONARI.stages[s.stage])return portRandom(s,r,nearby);if(s.stage==="wooJungle"){const p=r(),free=!nearby&&isFreeExplore(s);if(free&&p>=.63&&p<.65){battle(s,["goblinplant"],true,{freeBoss:"repeat"});return}if(p<.65){battle(s,encounter(s.stage,r,nearby?nearbyHuntPool(s):stages[s.stage].pool));return}if(p<.99){const f=weighted(CH5.gather,r),[lo,hi]=CH5.gatherYields[f];s.lastFind=collectFood(s,f,randomInt(lo,hi,r));return}const f=CH5.rare[rnd(CH5.rare.length,r)];s.lastFind=collectFood(s,f,1,true);s.rareFound=f;return}if(REGAL_CHAPTER.gather[s.stage])return regalRandom(s,r,nearby);const p=r(),repeat=!nearby&&isFreeExplore(s)&&s.freeRun?.bossDone&&freeBossId(s.stage);if(repeat&&p>=.58&&p<.60){battle(s,[repeat],true,{freeBoss:"repeat"});return}if(p<.60)battle(s,encounter(s.stage,r,nearby?nearbyHuntPool(s):stages[s.stage].pool));else if(p<.85){const f=weighted(gatherPool(s.stage),r);s.lastFind=collectFood(s,f,2);log(s,foods[f].n+"を2個入手")}else if(p<.86){const f=s.stage==="fuguCave"?"diamondSalt":s.stage==="biotope8"?"goldenTruffle":s.stage.startsWith("baron")?"goldenMango":weighted([["rare",40],["spice",35],["amber",25]],r);s.lastFind=collectFood(s,f,1,true);s.rareFound=f;log(s,"レア食材発見！！ "+foods[f].n+" を1個入手！")}else if(p<.93)battle(s,encounter(s.stage,r,nearby?nearbyHuntPool(s):stages[s.stage].pool));else{const f=weighted(gatherPool(s.stage),r);s.lastFind=collectFood(s,f,2);log(s,foods[f].n+"を2個入手")}}
  // Keep this predicate aligned with the deterministic boss gates in forward / regalForward.
  function nextStepHasBoss(s){if(s.phase!=="explore"||s.dialogue||s.victory)return false;const st=stages[s.stage];if(!st)return false;if(s.retryEncounter)return true;
+ if(s.portRun)return s.stage==="shionariIsland"&&!s.portRun.bossDone&&s.step>=7;
  if(s.special)return s.step>=s.special.distance&&s.special.type!=="specialFood";
  if(isFreeExplore(s))return !!freeBossId(s.stage)&&!s.freeRun?.bossDone&&s.step+1>=(st.bossStep||st.steps);
  if(s.story){
@@ -572,6 +1487,7 @@ const G=(function core(){
  }
  function forward(s,r=Math.random){
  if(s.phase!=="explore"||s.dialogue||s.victory)return;
+ if(s.portRun&&!s.retryEncounter){portForward(s,r);return}
  const before=s.story&&!s.special?snapshot(s):null,route=s.retryEncounter;
  forwardStep(s,r);
  if(before&&s.phase==="battle"&&s.battle?.localRetry&&before.stage===s.stage){
@@ -593,7 +1509,7 @@ const G=(function core(){
   function victoryResult(s,b,total){const captured={};for(const e of b.foes)if(e.captured){const n=foeData(e).n;captured[n]=(captured[n]||0)+1}return {version:1,battleExp:total,actors:allJoined(s).map(a=>({id:a.id,lvBefore:s._roundGrowth?.[a.id]?.from??a.lv,battleExp:total,mealExp:s._roundMealExp?.[a.id]||0,adapted:[]})),food:[],captured:Object.entries(captured).map(([name,n])=>({name,n})),goldBefore:s.gold,gold:0,sales:[],noRecovery:false,nextLabel:"次へ"}}
  function saveVictoryResult(s,result){for(const row of result.actors){const a=allJoined(s).find(x=>x.id===row.id);row.lvAfter=a.lv;row.xp=a.xp;row.need=need(a.lv);row.levelGain=row.levelGain||s._roundGrowth?.[a.id]||null;row.intake=row.intake||s._roundIntake?.[a.id]||[]}result.gold=s.gold-result.goldBefore;delete result.goldBefore;result.nextLabel=s.dialogue?"次の会話へ":s.phase==="battle"?"次の戦闘へ":s.phase==="town"?"町へ戻る":"探索へ戻る";s.victory=result}
  function dismissVictory(s){if(!s.victory)return false;delete s.victory;return true}
- function win(s,r=Math.random){const b=s.battle;if(s.story&&s.stage==="wooJungle"&&b.foes[0]?.id==="goblinplant"){s.battle=null;s.phase="explore";openDialogue(s,"c5GoblinFinish");return}if(s.stage?.startsWith("regal")&&!s.special){regalWin(s,r);return}if(s.story&&s.stage==="colosseum"&&b.boss){const gt=b.foes[0].id==="regalGT",total=b.foes.reduce((v,e)=>v+foeData(e).xp,0),result=victoryResult(s,b,total);result.noRecovery=true;for(const a of allJoined(s)){const hp=a.hp,cal=a.cal;xp(s,a,total);a.hp=hp;a.cal=cal}for(const e of b.foes)s.kills[e.id]=(s.kills[e.id]||0)+1;s.battle=null;s.phase="explore";result.note="食材獲得なし／連戦回復なし";if(gt)endStoryChain(s,"colosseum");openDialogue(s,gt?"regalFinish":"regalBirth");log(s,"戦闘EXP "+total+"／連戦回復なし");saveVictoryResult(s,result);return}if(s.stage==="biotope8"&&s.story&&s.chapter===3&&b.boss){const silver=b.foes[0].id==="silverback",reward=b.foes.reduce((v,e)=>v+foeData(e).xp,0),result=victoryResult(s,b,reward);result.noRecovery=true;for(const a of allJoined(s)){const hp=a.hp,cal=a.cal;xp(s,a,reward);a.hp=hp;a.cal=cal}for(const e of b.foes)s.kills[e.id]=(s.kills[e.id]||0)+1;log(s,"勝利！ 戦闘EXP "+reward+"／殺さず決着・連戦回復なし");if(!silver){s.step=8;battle(s,["silverback"],true)}else{endStoryChain(s,"rainbow");s.battle=null;s.phase="explore";openDialogue(s,"rainbowVictory")}saveVictoryResult(s,result);return}
+ function win(s,r=Math.random){const b=s.battle;if(s.portRun&&b.foes[0]?.id==="shionariClam")return portClamWin(s,b,r);if(s.story&&s.stage==="wooJungle"&&b.foes[0]?.id==="goblinplant"){s.battle=null;s.phase="explore";openDialogue(s,"c5GoblinFinish");return}if(s.stage?.startsWith("regal")&&!s.special){regalWin(s,r);return}if(s.story&&s.stage==="colosseum"&&b.boss){const gt=b.foes[0].id==="regalGT",total=b.foes.reduce((v,e)=>v+foeData(e).xp,0),result=victoryResult(s,b,total);result.noRecovery=true;for(const a of allJoined(s)){const hp=a.hp,cal=a.cal;xp(s,a,total);a.hp=hp;a.cal=cal}for(const e of b.foes)s.kills[e.id]=(s.kills[e.id]||0)+1;s.battle=null;s.phase="explore";result.note="食材獲得なし／連戦回復なし";if(gt)endStoryChain(s,"colosseum");openDialogue(s,gt?"regalFinish":"regalBirth");log(s,"戦闘EXP "+total+"／連戦回復なし");saveVictoryResult(s,result);return}if(s.stage==="biotope8"&&s.story&&s.chapter===3&&b.boss){const silver=b.foes[0].id==="silverback",reward=b.foes.reduce((v,e)=>v+foeData(e).xp,0),result=victoryResult(s,b,reward);result.noRecovery=true;for(const a of allJoined(s)){const hp=a.hp,cal=a.cal;xp(s,a,reward);a.hp=hp;a.cal=cal}for(const e of b.foes)s.kills[e.id]=(s.kills[e.id]||0)+1;log(s,"勝利！ 戦闘EXP "+reward+"／殺さず決着・連戦回復なし");if(!silver){s.step=8;battle(s,["silverback"],true)}else{endStoryChain(s,"rainbow");s.battle=null;s.phase="explore";openDialogue(s,"rainbowVictory")}saveVictoryResult(s,result);return}
  const chain=!!(s.special&&b.questFinal&&s.special.type==="group"),before=chain?s.party.map(a=>[a.hp,a.cal]):null,total=b.foes.reduce((v,e)=>v+foeData(e).xp,0),result=victoryResult(s,b,total);result.noRecovery=chain;for(const a of allJoined(s))xp(s,a,total);const quantities={};for(const e of b.foes){if(e.captured)continue;const previous=s.kills[e.id]||0;s.kills[e.id]=previous+1;allocate(s,"kill",e.id,1);if(e.id==="nutArmadillo"&&r()<.2){quantities.nutFat=(quantities.nutFat||0)+1}const f=enemies[e.id].food;if(f){const n=harvest(e.id,!!e.freeBoss,r);quantities[f]=(quantities[f]||0)+n}}
  for(const [f,n] of Object.entries(quantities)){fieldFood(s,f,n,result)}
  if(chain){s.party.forEach((a,i)=>{a.hp=before[i][0];a.cal=before[i][1]})}else recover(s);log(s,"勝利！ 戦闘EXP "+total+(chain?"／連戦回復なし":"／食事・小休憩で回復"));s.battle=null;
@@ -618,15 +1534,15 @@ function resolve(s,r=Math.random){const b=s.battle;if(!b||s.phase!=="battle"||s.
  if(!won())for(const a of s.party){if(alive(a)&&(b.ch5Poison?.[a.id]||0)>=b.round){hit(a,Math.max(1,Math.floor(stats(a).hp*(a.id==="coco"?.025:.05))),"毒のダメージ","ally");}} 
  // Victory on the last active round takes precedence over autophagy expiry.
  if(!won()&&s.party.some(alive)){for(const e of b.foes.filter(e=>e.id==="devilSerpent"&&e.hp>0)){const max=foeData(e).hp,old=e.hp;e.hp=Math.min(max,e.hp+Math.floor(max*.05));if(e.hp>old){announce("デビル大蛇が再生！ +"+(e.hp-old));log(s,"デビル大蛇が"+(e.hp-old)+"回復");pops.push({type:"status",side:"enemy",key:e.key,hp:e.hp,maxHp:max})}}}if(!won()){for(const a of s.party){const z=b.auto?.[a.id];if(z&&b.round>=z.end&&alive(a)){a.cal=0;log(s,actors[a.id].n+"：オートファジー終了、戦闘不能")}}}
- if(s.story&&s.stage==="wooJungle"&&b.foes[0]?.id==="grinpatch"&&s.party.some(alive)&&b.round>=7){ch5FinishGrin(s,b);}else if(regalAfterRound(s,r)){/* scripted interruption */}else if(!s.party.some(alive)&&(retryStoryChain(s,b)||retryLocalBattle(s,b)||retrySunnyPreparation(s,b)||retryLegacySolo(s,b)||retryLegacyStory(s,b))){/* local retry; never restart the chapter */}else if(!s.party.some(alive)){const failedSpecial=!!s.special;const cp=s.checkpoint;if(cp){Object.assign(s,copy(cp));s.special=null;s.checkpoint=null;migrate(s);log(s,failedSpecial?"特別依頼失敗：全滅。出発時点へ戻った。":"全滅……出発時点へ戻った。");if(s.phase==="town")fullRecover(s)}else{Object.assign(s,fresh());s.special=null;s.checkpoint=null;log(s,"全滅……最初の町へ戻った。")}}else if(won())win(s,r);else{b.round++;b.orders={};if(s.story&&s.stage==="wooJungle"&&b.foes[0]?.id==="grinpatch"&&b.round===3&&!s.flags.ch5Flying)openDialogue(s,"c5Flying");if(b.nailCharge&&s.party.some(a=>a.id==="toriko"&&alive(a)))b.orders.toriko={skill:"nail5",target:b.nailCharge.target};if(s.story&&s.chapter===2&&s.stage==="baron2"&&b.boss&&b.round>=2&&!seenDialogue(s,"gararaLeech"))openDialogue(s,"gararaLeech");if(Object.keys(s._roundGrowth).length){const result={kind:"roundGrowth",version:1,battleExp:0,actors:allJoined(s).filter(a=>s._roundGrowth[a.id]).map(a=>({id:a.id,lvBefore:s._roundGrowth[a.id].from,battleExp:0,mealExp:s._roundMealExp[a.id]||0,adapted:[]})),food:[],captured:[],sales:[],goldBefore:s.gold,noRecovery:false};saveVictoryResult(s,result);result.nextLabel=s.dialogue?"次の会話へ":"戦闘を続ける"}}delete s._roundGrowth;delete s._roundMealExp;delete s._roundIntake;return pops}
+ if(s.story&&s.stage==="wooJungle"&&b.foes[0]?.id==="grinpatch"&&s.party.some(alive)&&b.round>=7){ch5FinishGrin(s,b);}else if(regalAfterRound(s,r)){/* scripted interruption */}else if(!s.party.some(alive)&&(retryStoryChain(s,b)||retryLocalBattle(s,b)||retrySunnyPreparation(s,b)||retryLegacySolo(s,b)||retryLegacyStory(s,b))){/* local retry; never restart the chapter */}else if(!s.party.some(alive)){const failedSpecial=!!s.special;const cp=s.checkpoint;if(cp){Object.assign(s,copy(cp));s.special=null;s.checkpoint=null;migrate(s);log(s,failedSpecial?"特別依頼失敗：全滅。出発時点へ戻った。":"全滅……出発時点へ戻った。");if(s.phase==="town")fullRecover(s)}else{Object.assign(s,fresh());s.special=null;s.checkpoint=null;log(s,"全滅……最初の町へ戻った。")}}else if(won())win(s,r);else{b.round++;for(const e of b.foes)if(e.id==="shionariClam"){e.shellOpen=b.round%3===0;log(s,e.shellOpen?"潮鳴貝：貝殻開放中！":"潮鳴貝：貝殻閉鎖中")}b.orders={};if(s.story&&s.stage==="wooJungle"&&b.foes[0]?.id==="grinpatch"&&b.round===3&&!s.flags.ch5Flying)openDialogue(s,"c5Flying");if(b.nailCharge&&s.party.some(a=>a.id==="toriko"&&alive(a)))b.orders.toriko={skill:"nail5",target:b.nailCharge.target};if(s.story&&s.chapter===2&&s.stage==="baron2"&&b.boss&&b.round>=2&&!seenDialogue(s,"gararaLeech"))openDialogue(s,"gararaLeech");if(Object.keys(s._roundGrowth).length){const result={kind:"roundGrowth",version:1,battleExp:0,actors:allJoined(s).filter(a=>s._roundGrowth[a.id]).map(a=>({id:a.id,lvBefore:s._roundGrowth[a.id].from,battleExp:0,mealExp:s._roundMealExp[a.id]||0,adapted:[]})),food:[],captured:[],sales:[],goldBefore:s.gold,noRecovery:false};saveVictoryResult(s,result);result.nextLabel=s.dialogue?"次の会話へ":"戦闘を続ける"}}delete s._roundGrowth;delete s._roundMealExp;delete s._roundIntake;return pops}
 
-  function retreat(s){if(s.dialogue||s.victory||s.story&&(s.stage?.startsWith("regal")||s.stage==="wooJungle")||s.story&&s.stage==="colosseum"||s.story&&s.stage==="fuguCave"&&s.flags.devilDefeated)return;if(s.phase==="battle"){if(s.battle.boss)return;s.battle=null;s.phase="explore";log(s,"逃走成功。戦闘報酬なし。消費したHP・カロリーは戻らない。")}else if(s.phase==="explore")returnTown(s,freeComplete(s))}
+  function retreat(s){if(s.dialogue||s.victory||s.story&&(s.stage?.startsWith("regal")||s.stage==="wooJungle")||s.story&&s.stage==="colosseum"||s.story&&s.stage==="fuguCave"&&s.flags.devilDefeated)return;if(s.phase==="battle"){if(s.battle.boss)return;s.battle=null;s.phase="explore";log(s,"逃走成功。戦闘報酬なし。消費したHP・カロリーは戻らない。")}else if(s.phase==="explore")returnTown(s,s.portRun?!!s.portRun.bossDone:freeComplete(s))}
  function seenDialogue(s,id){return !!s.flags?.["dialogue_"+id]}
  function openDialogue(s,id){if(!DIALOGUE[id])return false;s.dialogue={id,line:0};return true}
  function dialogueNext(s,skip=false){if(s.victory)return false;const d=s.dialogue,scene=d&&DIALOGUE[d.id];if(!scene)return false;
  if(d.id==="rainbowWall"&&(skip||d.line>=6)&&!s.flags.nail3){s.flags.nail3=true;for(const a of s.party)sync(s,a);log(s,"トリコが3連釘パンチを習得！")}if(!skip&&d.line+1<scene.lines.length){d.line++;return true}
  s.flags??={};s.flags["dialogue_"+d.id]=true;s.dialogue=null;
- if(/^c5/.test(d.id)){ch5DialogueNext(s,d.id);return true}if(/^r[A-Z]/.test(d.id)){regalDialogueNext(s,d.id);return true}
+ if(/^pShionari/.test(d.id)){portDialogueNext(s,d.id);return true}if(/^c5/.test(d.id)){ch5DialogueNext(s,d.id);return true}if(/^r[A-Z]/.test(d.id)){regalDialogueNext(s,d.id);return true}
  switch(d.id){
  case "intro":enter(s,"intro",true);break;
  case "boar":battle(s,["boar"],true);break;
@@ -676,10 +1592,10 @@ function resolve(s,r=Math.random){const b=s.battle;if(!b||s.phase!=="battle"||s.
  const variants={giant:["巨大",2,1.5,1.2,.9],wild:["狂暴",1.5,2,1,1.2],steel:["鋼殻",1.8,1.2,2,.8],fast:["高速",1.2,1.4,1,2],veteran:["歴戦の",1.7,1.7,1.7,1.7],mutant:["突然変異",3,2,2,1.5]};
  const variantPool={frog:["giant","fast","mutant"],zombieTaipan:["giant","fast","mutant"],tiger:["wild","fast","veteran","mutant"],boar:["giant","steel","wild","mutant"],snake:["giant","fast","veteran","mutant"],baconBoar:["giant","wild","veteran","mutant"],nutArmadillo:["steel","giant","veteran","mutant"],pepperRaptor:["fast","wild","veteran","mutant"],trollKong:["giant","wild","veteran","mutant"]};
  function freeBossId(id){return id==="biotope8"?"silverback":stages[id]?.boss||null}
- function isFreeExplore(s){return !!stages[s.stage]&&!s.story&&!s.special&&(s.phase==="explore"||s.phase==="battle")}
+ function isFreeExplore(s){return !!stages[s.stage]&&!s.story&&!s.special&&!s.portRun&&(s.phase==="explore"||s.phase==="battle")}
  function freeComplete(s){return isFreeExplore(s)&&s.step>=stages[s.stage].steps&&(!freeBossId(s.stage)||!!s.freeRun?.bossDone)}
  function freeProgress(s){return {boss:freeBossId(s.stage),minimum:stages[s.stage]?.steps||0,bossDone:!!s.freeRun?.bossDone,ready:freeComplete(s)}}
- function foeData(e){const base=enemies[e.id],d=e.id==="starjun"&&e.armCut?{...base,atk:560,ai:[["通常打撃",1,50],["ミートハンマー",2.2,30],["ビーム発射",2.8,20]]}:base,v=variants[e.variant];if(e.id==="devilKeeper"||e.id==="regalMammoth"||e.id==="goblinplant")return d;if(e.freeBoss){const rate=e.freeBoss==="fixed"?1:.8;return {...d,...Object.fromEntries(["hp","atk","def","spd"].map(k=>[k,Math.max(1,Math.round(d[k]*rate))])),xp:Math.round(d.xp*(d.food ? .5 : .75))}};if(!v)return d;return {...d,n:v[0]+d.n,hp:Math.round(d.hp*v[1]),atk:Math.round(d.atk*v[2]),def:Math.max(1,Math.round(d.def*v[3])),spd:Math.max(1,Math.round(d.spd*v[4])),xp:d.xp*(e.variant==="mutant"?5:3)}}
+ function foeData(e){const base=enemies[e.id];if(e.id==="shionariClam"){const rate=e.portRandom?.8:1;return {...base,hp:Math.round(base.hp*rate),atk:Math.round(base.atk*rate),spd:Math.round(base.spd*rate),def:e.shellOpen?25:150,xp:e.portRepeat?300:600,ai:e.shellOpen?[["貝殻プレス",1.4,60],["大潮噴射",.9,40,"all"]]:[["高圧潮水",1,100]]}}const d=e.id==="starjun"&&e.armCut?{...base,atk:560,ai:[["通常打撃",1,50],["ミートハンマー",2.2,30],["ビーム発射",2.8,20]]}:base,v=variants[e.variant];if(e.id==="devilKeeper"||e.id==="regalMammoth"||e.id==="goblinplant")return d;if(e.freeBoss){const rate=e.freeBoss==="fixed"?1:.8;return {...d,...Object.fromEntries(["hp","atk","def","spd"].map(k=>[k,Math.max(1,Math.round(d[k]*rate))])),xp:Math.round(d.xp*(d.food ? .5 : .75))}};if(!v)return d;return {...d,n:v[0]+d.n,hp:Math.round(d.hp*v[1]),atk:Math.round(d.atk*v[2]),def:Math.max(1,Math.round(d.def*v[3])),spd:Math.max(1,Math.round(d.spd*v[4])),xp:d.xp*(e.variant==="mutant"?5:3)}}
  function power(d){return Math.sqrt(d.hp*d.atk)*(1+d.def/20)**.25*(1+d.spd/30)**.15}
  function chooseTarget(s,a,k){const foes=(s.battle?.foes||[]).filter(e=>e.hp>0&&!e.captured);if(k==="knock")return foes.filter(e=>knockChance(s,a,e)>0).sort((x,y)=>knockChance(s,a,y)-knockChance(s,a,x)||x.hp-y.hp||x.key-y.key)[0];return foes.sort((x,y)=>x.hp-y.hp||x.key-y.key)[0]}
  function knockAllowed(s,e){return !!e&&!e.captured&&e.hp>0&&!!salePrices[e.id]&&!(s.story&&s.battle?.boss)&&!(s.battle?.questFinal&&s.special?.type!=="specialCapture")}
@@ -689,9 +1605,9 @@ function resolve(s,r=Math.random){const b=s.battle;if(!b||s.phase!=="battle"||s.
  const rationSkills={eat:"ration",eatHigh:"rationHigh",eatPremium:"rationPremium",eatMax:"rationMax"};
  for(const [k,id] of Object.entries(rationSkills)){if(k==="eat")continue;foods[id]={n:{eatHigh:"高級携帯食",eatPremium:"特上携帯食",eatMax:"最高級携帯食"}[k],xp:8,exactXp:true,desc:"HP・カロリーを"+Math.round(rationInfo[id].rate*100)+"%回復する携帯食。"};skills[k]={n:foods[id].n,cost:0}}
  foods.ration.desc="HP・カロリーを10%回復する携帯食。";
- const gatherPool=id=>id==="wooJungle"?CH5.gather:REGAL_CHAPTER.gather[id]||(id==="fuguCave"?[["pokiMushroom",40],["squidTuna",20],["milkStalactite",20],["caveMelon",20]]:id==="biotope8"?[["butterMush",12],["potatoRoot",12],["consommeGrass",13],["honeyAlmond",13],["baconLeaf",25],["bananaCucumber",25]]:[["herb",35],["fish",20],["fruit",20],["water",15],["broth",10]]);
- const rarePool=id=>id==="wooJungle"?CH5.rare:id==="regalFree"||id==="regalPlateau"||id==="regalBlack"||id==="regalWhite"?["silver_melon"]:id==="regalInside"||id==="regalDeep"?[]:id==="fuguCave"?["diamondSalt"]:id==="biotope8"?["goldenTruffle"]:id.startsWith("baron")?["goldenMango"]:["rare","spice","amber"];
- const rareIds=new Set(["rare","spice","amber","goldenMango","goldenTruffle","diamondSalt","silver_melon",...CH5.rare]);
+ const gatherPool=id=>SHIONARI.gather[id]|| (id==="wooJungle"?CH5.gather:REGAL_CHAPTER.gather[id]||(id==="fuguCave"?[["pokiMushroom",40],["squidTuna",20],["milkStalactite",20],["caveMelon",20]]:id==="biotope8"?[["butterMush",12],["potatoRoot",12],["consommeGrass",13],["honeyAlmond",13],["baconLeaf",25],["bananaCucumber",25]]:[["herb",35],["fish",20],["fruit",20],["water",15],["broth",10]]));
+ const rarePool=id=>SHIONARI.rare[id]|| (id==="wooJungle"?CH5.rare:id==="regalFree"||id==="regalPlateau"||id==="regalBlack"||id==="regalWhite"?["silver_melon"]:id==="regalInside"||id==="regalDeep"?[]:id==="fuguCave"?["diamondSalt"]:id==="biotope8"?["goldenTruffle"]:id.startsWith("baron")?["goldenMango"]:["rare","spice","amber"]);
+ const rareIds=new Set(["rare","spice","amber","goldenMango","goldenTruffle","diamondSalt","silver_melon",...CH5.rare,"pearlSeaweed"]);
  const regalFreeAreas=["regalBlack","regalWhite","regalPlateau","regalInside","regalDeep","regalFree"];
  function freeStages(s){return ["intro",...(s.chapter>=2?["baron1"]:[]),...(s.chapter>=3?["baron2"]:[]),...(s.chapter>=4?["biotope8"]:[]),...(s.chapter>=5?["fuguCave"]:[]),...(s.flags?.regalClear?regalFreeAreas:[]),...(s.flags?.ch5Clear?["wooJungle"]:[])]}
  function freeChapterGroups(s){const unlocked=new Set(freeStages(s));return [{id:"0",label:"序章｜狩りの前に",areas:["intro"]},{id:"1",label:"第1章｜ガララワニ",areas:["baron1","baron2"]},{id:"2",label:"第2章｜虹の実",areas:["biotope8"]},{id:"3",label:"第3章｜フグ鯨（洞窟の砂浜）",areas:["fuguCave"]},{id:"4",label:"第4章｜ジュエルミート",areas:regalFreeAreas},{id:"5",label:"第5章｜BBコーン",areas:["wooJungle"]}].map(g=>({...g,areas:g.areas.filter(id=>unlocked.has(id))})).filter(g=>g.areas.length)}
@@ -754,7 +1670,7 @@ function resolve(s,r=Math.random){const b=s.battle;if(!b||s.phase!=="battle"||s.
  function collectFood(s,id,n,rare=false){s._roundGrowth={};s._roundIntake={};const result=victoryResult(s,{foes:[]},0);result.kind="fieldFind";result.rare=rare;const found=fieldFood(s,id,n,result);saveVictoryResult(s,result);delete s._roundGrowth;delete s._roundIntake;return found}
  function recordCapture(s,e){const ec=s.economy;ec.caught[e.id]=(ec.caught[e.id]||0)+1;if(s.special)return;const used=allocate(s,"capture",e.id,1);if(!used&&!s.story)s.economy.captures[e.id]=(s.economy.captures[e.id]||0)+1}
  function settleCaptures(s){const ec=s.economy;ec.lastSale=Object.entries(ec.captures).filter(([id,n])=>salePrices[id]&&n>0).map(([id,n])=>({id,n,total:n*salePrices[id]}));const total=ec.lastSale.reduce((v,x)=>v+x.total,0);ec.captures={};s.gold+=total;if(total)log(s,"生け捕り自動売却："+ec.lastSale.map(x=>enemies[x.id].n+"×"+x.n+" "+x.total.toLocaleString()+"G").join("／")+"　合計 "+total.toLocaleString()+"G")}
- function returnTown(s,complete){delete s.chainRetry;delete s.retryEncounter;s.huntMode=false;const special=s.special;if(special&&!complete)log(s,"特別依頼失敗。罰金なし・再挑戦可能。");s.special=null;s.freeRun=null;s.rareFound=null;s.lastFind=null;s.phase="town";s.stage=null;s.battle=null;s.checkpoint=null;s.story=false;settleCaptures(s);fullRecover(s);if(complete)refreshTown(s);else log(s,"途中帰還：施設の更新なし。")}
+ function returnTown(s,complete){if(s.portRun){restorePortParty(s);s.portRun=null;}delete s.chainRetry;delete s.retryEncounter;s.huntMode=false;const special=s.special;if(special&&!complete)log(s,"特別依頼失敗。罰金なし・再挑戦可能。");s.special=null;s.freeRun=null;s.rareFound=null;s.lastFind=null;s.phase="town";s.stage=null;s.battle=null;s.checkpoint=null;s.story=false;settleCaptures(s);fullRecover(s);if(complete)refreshTown(s);else log(s,"途中帰還：施設の更新なし。")}
  function storyReturn(s){delete s.chainRetry;s.story=false;s.freeRun=null;settleCaptures(s);fullRecover(s);refreshTown(s)}
  function acceptQuest(s,id){if(s.phase!=="town"||s.dialogue)return false;const ec=s.economy,q=ec.board.find(x=>x.id===id);if(!q)return false;if(q.special){if(s.special||!freeStages(s).includes(q.stage))return false;enter(s,q.stage,false);if(s.phase!=="explore")return false;s.freeRun=null;s.special={...copy(q),remaining:q.need};log(s,"特別依頼："+questName(q));return true}if(ec.active.length>=3)return false;ec.board=ec.board.filter(x=>x.id!==id);ec.active.push(q);log(s,"依頼受注："+questName(q));return true}
  function reportQuest(s,id){if(s.phase!=="town")return false;const ec=s.economy,q=ec.active.find(x=>x.id===id);if(!q||q.progress<q.need)return false;s.gold+=q.reward;ec.done++;ec.active=ec.active.filter(x=>x.id!==id);log(s,"依頼達成："+questName(q)+" ＋"+q.reward.toLocaleString()+"G");return true}
@@ -782,6 +1698,53 @@ function resolve(s,r=Math.random){const b=s.battle;if(!b||s.phase!=="battle"||s.
  if(id==="c5Flying"){s.flags.ch5Flying=true;for(const a of s.party)sync(s,a);return;}
  if(/^c5End[DCBAS]$/.test(id)){const q=s.ch5GrinResult;if(!q||s.flags.ch5Clear)return;ch5Party(s,["basil","toriko","terry"]);s._roundGrowth={};const result=victoryResult(s,{foes:[]},q.xp);result.kind="ch5Clear";s.flags.ch5Clear=true;for(const a of allJoined(s)){xp(s,a,q.xp);sync(s,a);}result.note="第5章クリア！ 評価 "+q.grade+"／累計与ダメージ "+q.damage.toLocaleString()+"／全加入者 EXP+"+q.xp.toLocaleString();s.phase="town";s.stage=null;s.step=0;s.checkpoint=null;s.battle=null;storyReturn(s);saveVictoryResult(s,result);delete s._roundGrowth;delete s.ch5GrinResult;return;}
  }
+
+ function canStartPort(s){return s.phase==="town"&&!s.dialogue&&!s.victory&&s.chapter>=3&&allJoined(s).some(a=>a.id==="toriko")}
+ function startPort(s){
+  if(!canStartPort(s)||s.gold<SHIONARI.fee)return false;
+  s.checkpoint=snapshot(s);s.gold-=SHIONARI.fee;
+  const people=allJoined(s),original={party:s.party.map(a=>a.id),reserve:(s.reserve||[]).map(a=>({id:a.id,away:a.away!==false}))};
+  const ids=original.party.includes("basil")&&original.party.includes("toriko")?original.party:[...new Set(["basil","toriko",...original.party])].filter(id=>people.some(a=>a.id===id)).slice(0,4);
+  s.party=ids.map(id=>people.find(a=>a.id===id));s.reserve=people.filter(a=>!ids.includes(a.id));for(const a of s.party)delete a.away;for(const a of s.reserve)a.away=original.party.includes(a.id)?true:original.reserve.find(p=>p.id===a.id)?.away!==false;
+  s.portRun={first:!s.flags.shionariClear,bossDone:false,original};s.stage="shionariSea";s.step=0;s.story=false;s.freeRun=null;s.huntMode=false;s.rareFound=null;s.lastFind=null;s.phase="explore";delete s.retryEncounter;
+  log(s,"潮鳴島へ出航。船代 "+SHIONARI.fee+"G");if(s.portRun.first)openDialogue(s,"pShionariIntro");return true
+ }
+ function restorePortParty(s){const original=s.portRun?.original;if(!original)return;const people=allJoined(s),oldParty=original.party.map(id=>people.find(a=>a.id===id)).filter(Boolean);s.party=oldParty;s.reserve=people.filter(a=>!oldParty.includes(a));for(const a of oldParty)delete a.away;for(const a of s.reserve)a.away=original.reserve.find(p=>p.id===a.id)?.away!==false;}
+ function portRandom(s,r=Math.random,nearby=false){
+  const sea=s.stage==="shionariSea",p=r(),state=snapshot(s),battleRate=sea?.8:.65;
+  if(!sea&&s.portRun.bossDone&&!nearby&&p>=.63&&p<.65){battle(s,["shionariClam"],true,{portRepeat:true,portRandom:true});s.battle.localRetry={state,route:null};return}
+  if(p<battleRate){battle(s,encounter(s.stage,r,nearby?nearbyHuntPool(s):stages[s.stage].pool));s.battle.localRetry={state,route:null};return}
+  if(sea&&p>=.99){s.lastFind=collectFood(s,"pearlSeaweed",1,true);s.rareFound="pearlSeaweed";return}
+  s.lastFind=collectFood(s,weighted(SHIONARI.gather[s.stage],r),randomInt(2,3,r));
+ }
+ function portForward(s,r=Math.random){
+  const state=snapshot(s);s.rareFound=null;s.lastFind=null;
+  if(s.stage==="shionariSea"&&s.step>=3){s.stage="shionariIsland";s.step=0;s.huntMode=false;if(s.portRun.first)openDialogue(s,"pShionariLanding");else log(s,"潮鳴島に上陸した。");return}
+  if(s.stage==="shionariIsland"&&!s.portRun.bossDone&&s.step>=7){s.step=8;if(s.portRun.first)openDialogue(s,"pShionariBoss");else portBoss(s);return}
+  s.step=Math.min(stages[s.stage].steps,s.step+1);portRandom(s,r);if(s.battle?.localRetry)s.battle.localRetry.state=state;
+ }
+ function portBoss(s){
+  const retry=snapshot(s);retry.step=7;s.step=8;
+  battle(s,["shionariClam"],true,{portRepeat:!s.portRun.first,localRetry:true,retryState:retry,retryScene:s.portRun.first?"pShionariBoss":null});
+  if(s.battle.localRetry?.route&&!s.portRun.first)s.battle.localRetry.route.step=8;
+  log(s,"潮鳴貝：貝殻閉鎖中");
+ }
+ function portDialogueNext(s,id){
+  if(id==="pShionariBoss")portBoss(s);
+  if(id==="pShionariFeast"&&s.portRun?.firstVictory)finishPortFeast(s);
+ }
+ function portClamWin(s,b,r){
+  const e=b.foes[0],total=foeData(e).xp,quantity=e.portRepeat?randomInt(4,6,r):randomInt(8,12,r);
+  s.battle=null;s.phase="explore";s.portRun.bossDone=true;
+  if(s.portRun.first){s.portRun.firstVictory={total,quantity};openDialogue(s,"pShionariFeast");return}
+  const result=victoryResult(s,b,total);for(const a of allJoined(s))xp(s,a,total);s.kills.shionariClam=(s.kills.shionariClam||0)+1;allocate(s,"kill","shionariClam",1);fieldFood(s,"shionariClamMeat",quantity,result);recover(s);result.note="潮鳴貝を捕獲！ このまま探索を続けられる。";saveVictoryResult(s,result)
+ }
+ function finishPortFeast(s){
+  const v=s.portRun.firstVictory;s._roundGrowth={};s._roundIntake={};const result=victoryResult(s,{foes:[]},v.total);result.kind="shionariFeast";
+  for(const a of allJoined(s))xp(s,a,v.total);s.kills.shionariClam=(s.kills.shionariClam||0)+1;allocate(s,"kill","shionariClam",1);fieldFood(s,"shionariClamMeat",v.quantity,result);s.flags.shionariClear=true;
+  result.note="潮鳴島の初回遠征完了！ 潮鳴貝を実食して帰港。";returnTown(s,true);result.sales=copy(s.economy.lastSale);saveVictoryResult(s,result);delete s._roundGrowth;delete s._roundIntake;
+ }
+
  const {combatStats,autoBuffText,autoRemaining,regalFloor,regalInterruption,regalAfterRound,regalRandom,regalForward,regalWin,regalDialogueNext}=createRegalRuntime({allJoined,actor,sync,log,stages,openDialogue,battle,stats,foeData,alive,unlockAuto,weighted,rnd,collectFood,victoryResult,xp,allocate,enemies,repeatYields,yields,randomInt,harvest,fieldFood,recover,saveVictoryResult,need,markFood,taste,growth,adaptationGain,fullRecover,storyReturn,enter,damage,snapshot,encounter,nearbyHuntPool,beginStoryChain,endStoryChain,resetPrematureJewel});
- return {freeChapterGroups,regalFreeAreas,combatStats,autoBuffText,autoRemaining,nextStepHasBoss,canNearbyHunt,nearbyHunt,chooseTarget,companions,bench,revealedAdaptation,firstFoodXp,repeatFoodXp,eligibleRareAuction,isRareFood,isRareMenu,marketAlerts,allJoined,leave,freeProgress,isFreeExplore,freeBossId,areaFoodIds,foodDiscovered,dismissVictory,salePrices,variants,foeData,knockAllowed,knockChance,rationInfo,rationSkills,freeStages,clearedStages,storeOpen,ensureOpenMarket,questTypes,questName,acceptQuest,reportQuest,discardQuest,recipeExp,recipePrice,buyFood,orderMeal,adaptationType,adaptationGain,dialogueNext,seenDialogue,foods,recipes,yields,repeatYields,harvest,maxMeals,mealXp,eatMeals,komatsuGrowth,komatsuFactor,komatsuRecipeUnlocked,enemies,actors,skills,stages,need,stats,fresh,actor,alive,available,log,add,meal,enter,encounter,battle,forward,resolve,retreat,story,damage,slots,courseData,courseBonus,cost,learned,sync,selectRank,setCourse,migrate,unlockAuto,unlockGrowth,join,ranks,family,combo};
+ return {canStartPort,startPort,freeChapterGroups,regalFreeAreas,combatStats,autoBuffText,autoRemaining,nextStepHasBoss,canNearbyHunt,nearbyHunt,chooseTarget,companions,bench,revealedAdaptation,firstFoodXp,repeatFoodXp,eligibleRareAuction,isRareFood,isRareMenu,marketAlerts,allJoined,leave,freeProgress,isFreeExplore,freeBossId,areaFoodIds,foodDiscovered,dismissVictory,salePrices,variants,foeData,knockAllowed,knockChance,rationInfo,rationSkills,freeStages,clearedStages,storeOpen,ensureOpenMarket,questTypes,questName,acceptQuest,reportQuest,discardQuest,recipeExp,recipePrice,buyFood,orderMeal,adaptationType,adaptationGain,dialogueNext,seenDialogue,foods,recipes,yields,repeatYields,harvest,maxMeals,mealXp,eatMeals,komatsuGrowth,komatsuFactor,komatsuRecipeUnlocked,enemies,actors,skills,stages,need,stats,fresh,actor,alive,available,log,add,meal,enter,encounter,battle,forward,resolve,retreat,story,damage,slots,courseData,courseBonus,cost,learned,sync,selectRank,setCourse,migrate,unlockAuto,unlockGrowth,join,ranks,family,combo};
 })();
