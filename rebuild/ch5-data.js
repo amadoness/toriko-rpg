@@ -576,106 +576,120 @@ const CH5={
     "seedropSeed": {
       "slot": "前菜",
       "bonus": {
-        "spd": 0.03
+        "spd": 0.08,
+        "normalPower": 0.03
       }
     },
     "hookbirdMeat": {
       "slot": "肉料理",
       "bonus": {
-        "atk": 0.08
+        "atk": 0.08,
+        "multiPower": 0.04
       }
     },
     "strawMeat": {
       "slot": "肉料理",
       "bonus": {
-        "atk": 0.05,
-        "spd": 0.05
+        "atk": 0.08,
+        "spd": 0.08,
+        "singlePower": 0.04
       }
     },
     "aloeFrill": {
       "slot": "サラダ",
       "bonus": {
-        "hp": 0.1
+        "hp": 0.14,
+        "def": 0.05
       }
     },
     "bambooShoot": {
       "slot": "サラダ",
       "bonus": {
-        "def": 0.15
+        "def": 0.16,
+        "normalPower": 0.05
       }
     },
     "mantisMeat": {
       "slot": "肉料理",
       "bonus": {
-        "atk": 0.18
+        "atk": 0.18,
+        "singlePower": 0.06
       }
     },
     "pantherMeat": {
       "slot": "肉料理",
       "bonus": {
-        "atk": 0.12,
-        "spd": 0.08
+        "atk": 0.14,
+        "spd": 0.14,
+        "multiPower": 0.05
       }
     },
     "flowerNectar": {
       "slot": "ドリンク",
       "bonus": {
-        "refuel": 0.12
+        "refuel": 0.12,
+        "cal": 0.07
       }
     },
     "butterSap": {
       "slot": "スープ",
       "bonus": {
-        "cal": 0.1
+        "cal": 0.14,
+        "skillPower": 0.04
       }
     },
     "honeyBanana": {
       "slot": "デザート",
       "bonus": {
-        "heal": 0.08
+        "heal": 0.12,
+        "hp": 0.06
       }
     },
     "fireChili": {
       "slot": "前菜",
       "bonus": {
         "atk": 0.1,
-        "spd": 0.05
+        "spd": 0.12,
+        "allPower": 0.05
       }
     },
     "giantAvocado": {
       "slot": "サラダ",
       "bonus": {
-        "hp": 0.08,
-        "cal": 0.08
+        "hp": 0.15,
+        "cal": 0.13
       }
     },
     "crystalPine": {
       "slot": "デザート",
       "bonus": {
-        "def": 0.1,
-        "hp": 0.05
+        "def": 0.14,
+        "hp": 0.1
       }
     },
     "goldenCacao": {
       "slot": "デザート",
       "bonus": {
         "atk": 0.15,
-        "cal": 0.15
+        "cal": 0.16,
+        "skillPower": 0.06
       }
     },
     "rainbowMangosteen": {
       "slot": "デザート",
       "bonus": {
-        "hp": 0.12,
-        "def": 0.18
+        "hp": 0.14,
+        "def": 0.18,
+        "allPower": 0.07
       }
     },
     "bbCorn": {
       "slot": "前菜",
       "bonus": {
-        "cal": 0.1,
-        "refuel": 0.1,
-        "discount": 0.1
+        "cal": 0.16,
+        "refuel": 0.13,
+        "discount": 0.11,
+        "normalPower": 0.08
       }
     }
   },
