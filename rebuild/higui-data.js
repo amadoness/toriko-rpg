@@ -613,11 +613,8 @@ const HIGUI={
     "sunFruit": {
       "slot": "デザート",
       "bonus": {
-        "hp": 0.08,
-        "atk": 0.08,
-        "def": 0.08,
-        "spd": 0.08,
-        "cal": 0.08
+        "atk": 0.10,
+        "cal": 0.12
       }
     }
   },
