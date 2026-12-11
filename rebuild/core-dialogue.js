@@ -952,7 +952,7 @@ const G=(function core(){
  gauchi:{n:"ガウチ",cl:13,hp:1100,atk:125,def:30,spd:55,xp:300,ai:[["牙の一撃",1.15,60],["体当たり",1.3,40]]},
  gerold:{n:"怪鳥ゲロルド",cl:15,hp:1050,atk:135,def:24,spd:100,xp:330,ai:[["五つ首の連撃",.55,60,"multi",3],["翼のなぎ払い",.75,40,"all"]]},
  elephantSaurus:{n:"エレファントサウルス",cl:17,hp:1450,atk:155,def:40,spd:50,xp:400,ai:[["長い首の打撃",1.2,65],["踏みつけ",.8,35,"all"]]},
- regalGT:{n:"GTロボ",machine:true,hp:4800,atk:205,def:65,spd:105,xp:1200,ai:[["打撃",1.05,50],["光線",1.4,30],["連続攻撃",.55,20,"multi",3]]}});
+ regalGT:{n:"GTロボ",machine:true,hp:6000,atk:250,def:85,spd:125,xp:1200,ai:[["打撃",1.05,50],["光線",1.4,30],["連続攻撃",.55,20,"multi",3]]}});
  Object.assign(enemies,REGAL_CHAPTER.enemies);Object.assign(foods,REGAL_CHAPTER.foods);Object.assign(yields,REGAL_CHAPTER.yields);Object.assign(repeatYields,REGAL_CHAPTER.repeatYields);
  Object.assign(enemies,CH5.enemies);Object.assign(foods,CH5.foods);Object.assign(yields,CH5.yields);Object.assign(courseData,CH5.courses);Object.assign(recipes,CH5.recipes);
  Object.assign(enemies,SHIONARI.enemies);Object.assign(foods,SHIONARI.foods);Object.assign(yields,SHIONARI.yields);Object.assign(courseData,SHIONARI.courses);Object.assign(recipes,SHIONARI.recipes);

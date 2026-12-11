@@ -118,9 +118,9 @@ const REGAL_CHAPTER={
     "megaOctopus": {
       "n": "メガオクトパス",
       "cl": "不明",
-      "hp": 3000,
-      "atk": 175,
-      "def": 50,
+      "hp": 3800,
+      "atk": 200,
+      "def": 60,
       "spd": 85,
       "xp": 750,
       "ai": [
@@ -148,9 +148,9 @@ const REGAL_CHAPTER={
     "rockDrum": {
       "n": "ロックドラム",
       "cl": 27,
-      "hp": 3500,
-      "atk": 180,
-      "def": 90,
+      "hp": 4500,
+      "atk": 220,
+      "def": 110,
       "spd": 45,
       "xp": 850,
       "ai": [
@@ -170,9 +170,9 @@ const REGAL_CHAPTER={
     "crocShark": {
       "n": "鰐鮫",
       "cl": 27,
-      "hp": 3300,
-      "atk": 190,
-      "def": 60,
+      "hp": 4200,
+      "atk": 215,
+      "def": 75,
       "spd": 95,
       "xp": 850,
       "ai": [
@@ -215,10 +215,10 @@ const REGAL_CHAPTER={
     "rubanda": {
       "n": "怪鳥ルバンダ",
       "cl": 30,
-      "hp": 3200,
-      "atk": 200,
-      "def": 50,
-      "spd": 150,
+      "hp": 5000,
+      "atk": 240,
+      "def": 65,
+      "spd": 180,
       "xp": 950,
       "ai": [
         [
@@ -238,9 +238,9 @@ const REGAL_CHAPTER={
     "heavycliff": {
       "n": "ヘビークリフ",
       "cl": 30,
-      "hp": 3800,
-      "atk": 210,
-      "def": 70,
+      "hp": 5500,
+      "atk": 250,
+      "def": 95,
       "spd": 80,
       "xp": 1000,
       "ai": [
