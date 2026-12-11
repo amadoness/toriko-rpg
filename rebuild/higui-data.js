@@ -192,7 +192,7 @@ const HIGUI={
     "gurenBull": {
       "n": "紅蓮牛",
       "cl": 15,
-      "hp": 5500,
+      "hp": 7500,
       "atk": 180,
       "def": 60,
       "spd": 45,
