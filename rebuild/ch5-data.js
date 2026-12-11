@@ -577,7 +577,7 @@ const CH5={
       "slot": "前菜",
       "bonus": {
         "spd": 0.08,
-        "normalPower": 0.03
+        "normalPower": 0.08
       }
     },
     "hookbirdMeat": {
@@ -606,7 +606,7 @@ const CH5={
       "slot": "サラダ",
       "bonus": {
         "def": 0.16,
-        "normalPower": 0.05
+        "normalPower": 0.1
       }
     },
     "mantisMeat": {
@@ -689,7 +689,7 @@ const CH5={
         "cal": 0.16,
         "refuel": 0.13,
         "discount": 0.11,
-        "normalPower": 0.08
+        "normalPower": 0.12
       }
     }
   },
