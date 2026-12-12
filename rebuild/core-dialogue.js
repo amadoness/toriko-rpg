@@ -911,29 +911,25 @@ const SHIONARI={
   }
 };
 Object.assign(DIALOGUE,SHIONARI.dialogues,HIGUI.dialogues,GREENWIND.dialogues,SHOSEKI.dialogues,KYObAKU.dialogues);
-// Post-boss meals: only spoken dialogue; retain original line positions for scene art and legacy saves.
+// Hide only the standalone "実食。" narration. Preserve all other original dialogue.
 const FEAST_DIALOGUE_IDS=new Set(["feast","rainbowFeast","fuguFeast","rFeast","c5Feast","pShionariFeast","pHiguiFeast","pGreenwindFeast","pShosekiFeast","pKyobakuFeast"]);
+const oldFeastSourceLines={};
 for(const id of FEAST_DIALOGUE_IDS){
- const scene=DIALOGUE[id],lines=[],sourceLines=[];
- for(const [i,line] of scene.lines.entries()){
-  let spoken=line;
-  if(!line[0]){
-   const group=/^一同「([^」]+)」$/.exec(line[1]);
-   if(!group)continue;
-   spoken=["toriko",group[1],"一同"];
-  }
-  sourceLines.push(i);lines.push(spoken);
- }
- DIALOGUE[id]={...scene,lines,sourceLines};
+ const scene=DIALOGUE[id];
+ oldFeastSourceLines[id]=scene.lines.map((line,i)=>line[0]||/^一同「[^」]+」$/.test(line[1])?i:-1).filter(i=>i>=0);
+ const sourceLines=scene.lines.map((line,i)=>!line[0]&&line[1]==="実食。"?-1:i).filter(i=>i>=0);
+ if(sourceLines.length!==scene.lines.length)DIALOGUE[id]={...scene,lines:sourceLines.map(i=>scene.lines[i]),sourceLines};
 }
 function migrateFeastDialogue(s){
  const d=s.dialogue,scene=d&&DIALOGUE[d.id];
- if(!scene?.sourceLines||d.noFeastNarration===1||!Number.isInteger(d.line)||d.line<0)return;
- const next=scene.sourceLines.findIndex(i=>i>=d.line);
- d.line=next<0?scene.lines.length-1:next;
- d.noFeastNarration=1;
+ if(!scene||!FEAST_DIALOGUE_IDS.has(d.id)||d.noFeastNarration===2||!Number.isInteger(d.line)||d.line<0)return;
+ const original=d.noFeastNarration===1?(oldFeastSourceLines[d.id][d.line]??d.line):d.line;
+ if(scene.sourceLines){
+  const next=scene.sourceLines.findIndex(i=>i>=original);
+  d.line=next<0?scene.lines.length-1:next;
+ }else d.line=Math.min(original,scene.lines.length-1);
+ d.noFeastNarration=2;
 }
-
 for(const key of ["enemies","foods","yields","courses","recipes","stages","gather","rare"])Object.assign(SHIONARI[key],HIGUI[key],GREENWIND[key],SHOSEKI[key],KYObAKU[key]);
 const G=(function core(){
  const foods={boar:{n:"岩殻肉",xp:65,price:65,desc:"脂の香りが強く、噛むほどに赤身の甘みが広がる。"},frog:{n:"ヘビガエルの肉",xp:25,price:18,desc:"淡白で弾力があり、焼くと香ばしい。"},tiger:{n:"バロンタイガーの肉",xp:50,price:55,desc:"繊維が太く、濃厚な肉汁があふれる。"},snake:{n:"沼蛇の肉",xp:90,price:75,desc:"白く締まった身は、火を通すとほろりと崩れる。"},herb:{n:"蜜香草",xp:45,price:30,desc:"青い葉から蜜のような香りが立ち、後味は爽やか。"},rare:{n:"灼蜜根",xp:180,price:180,desc:"赤褐色の根。外は硬いが加熱すると柔らかくなり、辛味のあとに濃い甘みが残る。",compatible:{basil:{atk:.12,cal:.15}}},garara:{n:"ガララワニの肉",xp:250,price:550,desc:"厚い肉から芳醇な脂が溶け、力強い旨味が長く残る。"},ration:{n:"携帯食",xp:8,price:12,desc:"干し肉と穀物を固めた保存食。"}};
@@ -1573,7 +1569,7 @@ function resolve(s,r=Math.random){const b=s.battle;if(!b||s.phase!=="battle"||s.
  function resumeStory(s){const p=s.storyPause;if(!p||!stages[p.stage]||p.chapter!==s.chapter)return false;const people=allJoined(s),party=p.party.map(id=>people.find(a=>a.id===id)).filter(Boolean);if(!party.length)return false;s.party=party;s.reserve=people.filter(a=>!party.includes(a));for(const a of party)delete a.away;for(const a of s.reserve)a.away=p.reserve.find(x=>x.id===a.id)?.away!==false;delete s.storyPause;enter(s,p.stage,true);s.step=1;s.storyReplay={stage:p.stage,passed:p.passed,route:p.route,target:p.target};log(s,stages[p.stage].n+"の1マス目から物語を再開。");return true}
  function retreat(s){if(s.dialogue||s.victory)return;if(s.phase==="battle"){if(s.battle.boss)return;s.battle=null;s.phase="explore";log(s,"逃走成功。戦闘報酬なし。消費したHP・カロリーは戻らない。")}else if(canStoryReturn(s))suspendStory(s);else if(s.phase==="explore"&&!s.story)returnTown(s,s.portRun?!!s.portRun.bossDone:freeComplete(s))}
  function seenDialogue(s,id){return !!s.flags?.["dialogue_"+id]}
- function openDialogue(s,id){if(!DIALOGUE[id])return false;s.dialogue={id,line:0,feastVersion:1,...(FEAST_DIALOGUE_IDS.has(id)?{noFeastNarration:1}:{}),...(id==="rSunny"?{sunnyIntroVersion:1}:{})};return true}
+ function openDialogue(s,id){if(!DIALOGUE[id])return false;s.dialogue={id,line:0,feastVersion:1,...(FEAST_DIALOGUE_IDS.has(id)?{noFeastNarration:2}:{}),...(id==="rSunny"?{sunnyIntroVersion:1}:{})};return true}
  function dialogueNext(s,skip=false){if(s.victory)return false;const d=s.dialogue,scene=d&&DIALOGUE[d.id];if(!scene)return false;
  if(d.id==="rainbowWall"&&(skip||d.line>=6)&&!s.flags.nail3){s.flags.nail3=true;for(const a of s.party)sync(s,a);log(s,"トリコが3連釘パンチを習得！")}if(!skip&&d.line+1<scene.lines.length){d.line++;return true}
  s.flags??={};s.flags["dialogue_"+d.id]=true;s.dialogue=null;
