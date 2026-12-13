@@ -1,4 +1,4 @@
-/* Chapter 6 approved encounter data. Staging schema; runtime integration pending. */
+/* Chapter 6 approved data; runtime integration in staging branch. */
 const CH6_APPROVED = {
   "enemies": {
     "greatLeg": {
@@ -20,7 +20,8 @@ const CH6_APPROVED = {
           "m": 1.4,
           "w": 40
         }
-      ]
+      ],
+      "food": "greatLegMeat"
     },
     "freezerBison": {
       "n": "フリーザバイソン",
@@ -41,7 +42,8 @@ const CH6_APPROVED = {
           "m": 1.6,
           "w": 40
         }
-      ]
+      ],
+      "food": "freezerBisonMeat"
     },
     "iceGauchi": {
       "n": "ガウチ",
@@ -63,7 +65,8 @@ const CH6_APPROVED = {
           "w": 50,
           "hits": 2
         }
-      ]
+      ],
+      "food": "iceGauchiMeat"
     },
     "iceJaguar": {
       "n": "アイスジャガー",
@@ -90,7 +93,8 @@ const CH6_APPROVED = {
           "m": 1.8,
           "w": 20
         }
-      ]
+      ],
+      "food": "iceJaguarMeat"
     },
     "silverGrizzly": {
       "n": "白銀グリズリー",
@@ -117,7 +121,8 @@ const CH6_APPROVED = {
           "m": 2.2,
           "w": 20
         }
-      ]
+      ],
+      "food": "silverGrizzlyMeat"
     },
     "sherbetCrab": {
       "n": "シャーベットクラブ",
@@ -144,7 +149,8 @@ const CH6_APPROVED = {
           "w": 25,
           "guard": true
         }
-      ]
+      ],
+      "food": "sherbetCrabMeat"
     },
     "softcreamSnake": {
       "n": "ソフトクリームヘビー",
@@ -171,7 +177,8 @@ const CH6_APPROVED = {
           "w": 25,
           "all": true
         }
-      ]
+      ],
+      "food": "softcreamSnakeMeat"
     },
     "sirloinWolf": {
       "n": "サーロインウルフ",
@@ -198,7 +205,8 @@ const CH6_APPROVED = {
           "m": 2.2,
           "w": 20
         }
-      ]
+      ],
+      "food": "sirloinWolfMeat"
     },
     "toroMammoth": {
       "n": "トロマンモス",
@@ -230,7 +238,8 @@ const CH6_APPROVED = {
           "m": 3.2,
           "w": 10
         }
-      ]
+      ],
+      "food": "toroMammothMeat"
     },
     "tundraDragon": {
       "n": "ツンドラドラゴン",
@@ -263,7 +272,8 @@ const CH6_APPROVED = {
           "m": 3.5,
           "w": 15
         }
-      ]
+      ],
+      "food": "tundraDragonMeat"
     },
     "jamGrasshopper": {
       "n": "ジャムグラスホッパー",
@@ -444,7 +454,8 @@ const CH6_APPROVED = {
           "all": true,
           "charge": 1
         }
-      ]
+      ],
+      "food": "helborosMeat"
     },
     "tommyRod": {
       "n": "トミーロッド",
@@ -784,6 +795,1007 @@ const CH6_APPROVED = {
       "penetrate": 0.5,
       "endM": 12,
       "endCost": 120
+    },
+    "chapterEnd": {
+      "knife": [
+        8.5,
+        35,
+        1
+      ],
+      "fork": [
+        9,
+        30,
+        1
+      ],
+      "flyingKnife": [
+        6,
+        45,
+        1
+      ],
+      "flyingFork": [
+        8.5,
+        35,
+        1
+      ],
+      "nail": [
+        1.5,
+        180,
+        13
+      ],
+      "legKnife": [
+        14.5,
+        200,
+        1
+      ],
+      "legFork": [
+        24,
+        240,
+        1
+      ],
+      "heat": [
+        4.5,
+        30,
+        1
+      ],
+      "kick": [
+        5,
+        45,
+        1
+      ],
+      "freeze": [
+        5.5,
+        50,
+        1
+      ],
+      "heatWave": [
+        4,
+        100,
+        1
+      ],
+      "heatFreeze": [
+        8.5,
+        115,
+        1
+      ],
+      "heatShot": [
+        3,
+        100,
+        3
+      ],
+      "heatImpactFist": [
+        12,
+        120,
+        1
+      ]
+    },
+    "cocoSunny": {
+      "poisonDress": [
+        2.8,
+        35,
+        3.5,
+        40
+      ],
+      "poisonShot": [
+        3.8,
+        25,
+        4.5,
+        30
+      ],
+      "poisonRifle": [
+        6,
+        55,
+        7,
+        65
+      ],
+      "poisonSword": [
+        5,
+        35,
+        6,
+        40
+      ],
+      "hellPoison": [
+        4.5,
+        60,
+        5.5,
+        70
+      ],
+      "hairPunch": [
+        8,
+        65,
+        9.5,
+        80
+      ],
+      "flyReturn": [
+        0,
+        25,
+        0,
+        30
+      ],
+      "hairNet": [
+        0,
+        35,
+        0,
+        40
+      ]
+    }
+  },
+  "foods": {
+    "greatLegMeat": {
+      "n": "グレイトレッグの脚肉",
+      "xp": 100,
+      "exactXp": true,
+      "desc": "グレイトレッグの脚肉",
+      "compatible": {},
+      "adaptType": {}
+    },
+    "freezerBisonMeat": {
+      "n": "フリーザバイソンの肉",
+      "xp": 250,
+      "exactXp": true,
+      "desc": "フリーザバイソンの肉",
+      "compatible": {
+        "toriko": {
+          "hp": 0.15
+        }
+      },
+      "adaptType": {
+        "toriko": "一般適合"
+      }
+    },
+    "iceGauchiMeat": {
+      "n": "ガウチの肉",
+      "xp": 300,
+      "exactXp": true,
+      "desc": "ガウチの肉",
+      "compatible": {},
+      "adaptType": {}
+    },
+    "iceJaguarMeat": {
+      "n": "アイスジャガーの肉",
+      "xp": 400,
+      "exactXp": true,
+      "desc": "アイスジャガーの肉",
+      "compatible": {
+        "basil": {
+          "spd": 0.15
+        }
+      },
+      "adaptType": {
+        "basil": "一般適合"
+      }
+    },
+    "silverGrizzlyMeat": {
+      "n": "白銀グリズリーの肉",
+      "xp": 600,
+      "exactXp": true,
+      "desc": "白銀グリズリーの肉",
+      "compatible": {
+        "sunny": {
+          "def": 0.18
+        }
+      },
+      "adaptType": {
+        "sunny": "一般適合"
+      }
+    },
+    "sherbetCrabMeat": {
+      "n": "シャーベットクラブの身",
+      "xp": 800,
+      "exactXp": true,
+      "desc": "シャーベットクラブの身",
+      "compatible": {},
+      "adaptType": {}
+    },
+    "fruitIce": {
+      "n": "果汁氷",
+      "xp": 500,
+      "exactXp": true,
+      "desc": "果汁氷",
+      "compatible": {
+        "basil": {
+          "cal": 0.15
+        }
+      },
+      "adaptType": {
+        "basil": "一般適合"
+      }
+    },
+    "softcreamSnakeMeat": {
+      "n": "ソフトクリームヘビーの肉",
+      "xp": 1000,
+      "exactXp": true,
+      "desc": "ソフトクリームヘビーの肉",
+      "compatible": {
+        "coco": {
+          "atk": 0.15
+        }
+      },
+      "adaptType": {
+        "coco": "一般適合"
+      }
+    },
+    "sirloinWolfMeat": {
+      "n": "サーロインウルフの肉",
+      "xp": 1200,
+      "exactXp": true,
+      "desc": "サーロインウルフの肉",
+      "compatible": {},
+      "adaptType": {}
+    },
+    "toroMammothMeat": {
+      "n": "トロマンモスの大トロ",
+      "xp": 1500,
+      "exactXp": true,
+      "desc": "トロマンモスの大トロ",
+      "compatible": {
+        "toriko": {
+          "atk": 0.18
+        }
+      },
+      "adaptType": {
+        "toriko": "一般適合"
+      }
+    },
+    "snowLettuce": {
+      "n": "スノーレタス",
+      "xp": 300,
+      "exactXp": true,
+      "desc": "雪の中に育つ甘いレタス。",
+      "compatible": {
+        "coco": {
+          "def": 0.15
+        }
+      },
+      "adaptType": {
+        "coco": "一般適合"
+      }
+    },
+    "iceHoneyApple": {
+      "n": "氷蜜リンゴ",
+      "xp": 400,
+      "exactXp": true,
+      "desc": "凍っても蜜がとろけるリンゴ。",
+      "compatible": {
+        "sunny": {
+          "hp": 0.15
+        }
+      },
+      "adaptType": {
+        "sunny": "一般適合"
+      }
+    },
+    "hotGinger": {
+      "n": "ホットジンジャー",
+      "xp": 500,
+      "exactXp": true,
+      "desc": "極寒でも温かいショウガ。",
+      "compatible": {
+        "basil": {
+          "atk": 0.15
+        }
+      },
+      "adaptType": {
+        "basil": "一般適合"
+      }
+    },
+    "creamSnowMushroom": {
+      "n": "クリーム雪茸",
+      "xp": 600,
+      "exactXp": true,
+      "desc": "煮込むと濃厚なクリーム状になるキノコ。",
+      "compatible": {
+        "toriko": {
+          "cal": 0.15
+        }
+      },
+      "adaptType": {
+        "toriko": "一般適合"
+      }
+    },
+    "auroraBerry": {
+      "n": "オーロラベリー",
+      "xp": 1200,
+      "exactXp": true,
+      "desc": "七色に輝く希少な果実。",
+      "compatible": {
+        "coco": {
+          "cal": 0.1,
+          "spd": 0.1
+        }
+      },
+      "adaptType": {
+        "coco": "一般適合"
+      }
+    },
+    "iceCrystalMelon": {
+      "n": "氷晶メロン",
+      "xp": 1500,
+      "exactXp": true,
+      "desc": "透明な果肉を持つ希少なメロン。",
+      "compatible": {
+        "sunny": {
+          "cal": 0.1,
+          "atk": 0.1
+        }
+      },
+      "adaptType": {
+        "sunny": "一般適合"
+      }
+    },
+    "tundraDragonMeat": {
+      "n": "ツンドラドラゴンの肉",
+      "xp": 5000,
+      "exactXp": true,
+      "desc": "ツンドラドラゴンの肉",
+      "compatible": {},
+      "adaptType": {}
+    },
+    "helborosMeat": {
+      "n": "ヘルボロスの肉",
+      "xp": 15000,
+      "exactXp": true,
+      "desc": "ヘルボロスの肉",
+      "compatible": {},
+      "adaptType": {}
+    }
+  },
+  "courses": {
+    "greatLegMeat": {
+      "slot": "肉料理",
+      "bonus": {
+        "atk": 0.06
+      }
+    },
+    "freezerBisonMeat": {
+      "slot": "肉料理",
+      "bonus": {
+        "hp": 0.1,
+        "def": 0.06
+      }
+    },
+    "iceGauchiMeat": {
+      "slot": "肉料理",
+      "bonus": {
+        "atk": 0.1,
+        "normalPower": 0.08
+      }
+    },
+    "iceJaguarMeat": {
+      "slot": "肉料理",
+      "bonus": {
+        "spd": 0.15,
+        "singlePower": 0.05
+      }
+    },
+    "silverGrizzlyMeat": {
+      "slot": "肉料理",
+      "bonus": {
+        "def": 0.18,
+        "hp": 0.08
+      }
+    },
+    "sherbetCrabMeat": {
+      "slot": "魚料理",
+      "bonus": {
+        "def": 0.18,
+        "cal": 0.1
+      }
+    },
+    "fruitIce": {
+      "slot": "デザート",
+      "bonus": {
+        "cal": 0.15,
+        "refuel": 0.08
+      }
+    },
+    "softcreamSnakeMeat": {
+      "slot": "肉料理",
+      "bonus": {
+        "atk": 0.14,
+        "skillPower": 0.05
+      }
+    },
+    "sirloinWolfMeat": {
+      "slot": "肉料理",
+      "bonus": {
+        "atk": 0.15,
+        "spd": 0.1,
+        "multiPower": 0.07
+      }
+    },
+    "toroMammothMeat": {
+      "slot": "肉料理",
+      "bonus": {
+        "hp": 0.18,
+        "atk": 0.18,
+        "normalPower": 0.12
+      }
+    },
+    "snowLettuce": {
+      "slot": "サラダ",
+      "bonus": {
+        "def": 0.15,
+        "hp": 0.08
+      }
+    },
+    "iceHoneyApple": {
+      "slot": "デザート",
+      "bonus": {
+        "hp": 0.12,
+        "heal": 0.1
+      }
+    },
+    "hotGinger": {
+      "slot": "前菜",
+      "bonus": {
+        "atk": 0.12,
+        "singlePower": 0.06
+      }
+    },
+    "creamSnowMushroom": {
+      "slot": "スープ",
+      "bonus": {
+        "cal": 0.18,
+        "discount": 0.08
+      }
+    },
+    "auroraBerry": {
+      "slot": "デザート",
+      "bonus": {
+        "cal": 0.18,
+        "spd": 0.18,
+        "allPower": 0.08
+      }
+    },
+    "iceCrystalMelon": {
+      "slot": "デザート",
+      "bonus": {
+        "atk": 0.18,
+        "cal": 0.18,
+        "skillPower": 0.07
+      }
+    },
+    "tundraDragonMeat": {
+      "slot": "肉料理",
+      "bonus": {
+        "hp": 0.12,
+        "atk": 0.1,
+        "def": 0.1,
+        "damageReduction": 0.05
+      }
+    },
+    "helborosMeat": {
+      "slot": "肉料理",
+      "bonus": {
+        "hp": 0.2,
+        "skillPower": 0.15,
+        "allPower": 0.2,
+        "damageReduction": 0.1
+      }
+    }
+  },
+  "foodYields": {
+    "greatLegMeat": [
+      2,
+      3
+    ],
+    "freezerBisonMeat": [
+      3,
+      5
+    ],
+    "iceGauchiMeat": [
+      2,
+      4
+    ],
+    "iceJaguarMeat": [
+      2,
+      4
+    ],
+    "silverGrizzlyMeat": [
+      3,
+      5
+    ],
+    "sherbetCrabMeat": [
+      3,
+      5
+    ],
+    "fruitIce": [
+      2,
+      3
+    ],
+    "softcreamSnakeMeat": [
+      3,
+      5
+    ],
+    "sirloinWolfMeat": [
+      3,
+      5
+    ],
+    "toroMammothMeat": [
+      6,
+      10
+    ],
+    "snowLettuce": [
+      3,
+      5
+    ],
+    "iceHoneyApple": [
+      2,
+      4
+    ],
+    "hotGinger": [
+      2,
+      4
+    ],
+    "creamSnowMushroom": [
+      2,
+      4
+    ],
+    "auroraBerry": [
+      1,
+      3
+    ],
+    "iceCrystalMelon": [
+      1,
+      3
+    ],
+    "tundraDragonMeat": [
+      8,
+      12
+    ],
+    "helborosMeat": [
+      8,
+      12
+    ]
+  },
+  "yields": {
+    "greatLeg": [
+      2,
+      3
+    ],
+    "freezerBison": [
+      3,
+      5
+    ],
+    "iceGauchi": [
+      2,
+      4
+    ],
+    "iceJaguar": [
+      2,
+      4
+    ],
+    "silverGrizzly": [
+      3,
+      5
+    ],
+    "sherbetCrab": [
+      3,
+      5
+    ],
+    "softcreamSnake": [
+      3,
+      5
+    ],
+    "sirloinWolf": [
+      3,
+      5
+    ],
+    "toroMammoth": [
+      6,
+      10
+    ],
+    "tundraDragon": [
+      8,
+      12
+    ],
+    "helboros": [
+      8,
+      12
+    ]
+  },
+  "extraDrops": {
+    "sherbetCrab": [
+      [
+        "fruitIce",
+        2,
+        3
+      ]
+    ]
+  },
+  "gather": {
+    "iceField": [
+      [
+        "snowLettuce",
+        30
+      ],
+      [
+        "iceHoneyApple",
+        30
+      ],
+      [
+        "hotGinger",
+        20
+      ],
+      [
+        "creamSnowMushroom",
+        20
+      ]
+    ],
+    "iceMountain": [
+      [
+        "hotGinger",
+        50
+      ],
+      [
+        "creamSnowMushroom",
+        50
+      ]
+    ],
+    "iceParasite": [],
+    "iceHelboros": [],
+    "iceShip": []
+  },
+  "rare": {
+    "iceField": [
+      [
+        "auroraBerry",
+        70
+      ],
+      [
+        "iceCrystalMelon",
+        30
+      ]
+    ],
+    "iceMountain": [
+      [
+        "auroraBerry",
+        30
+      ],
+      [
+        "iceCrystalMelon",
+        70
+      ]
+    ],
+    "iceParasite": [],
+    "iceHelboros": [],
+    "iceShip": []
+  },
+  "recipes": {
+    "iceBisonGinger": {
+      "n": "バイソンの生姜焼き",
+      "factor": 1.4,
+      "ingredients": {
+        "freezerBisonMeat": 1,
+        "hotGinger": 1
+      },
+      "unlockClear": 6,
+      "rareIngredient": false,
+      "desc": "アイスヘルの食材を使った小松の料理。"
+    },
+    "iceGauchiSalad": {
+      "n": "ガウチの雪原サラダ",
+      "factor": 1.4,
+      "ingredients": {
+        "iceGauchiMeat": 1,
+        "snowLettuce": 1
+      },
+      "unlockClear": 6,
+      "rareIngredient": false,
+      "desc": "アイスヘルの食材を使った小松の料理。"
+    },
+    "iceJaguarRoast": {
+      "n": "アイスジャガーのロースト",
+      "factor": 1.5,
+      "ingredients": {
+        "iceJaguarMeat": 1,
+        "iceHoneyApple": 1
+      },
+      "unlockClear": 6,
+      "rareIngredient": false,
+      "desc": "アイスヘルの食材を使った小松の料理。"
+    },
+    "iceGrizzlyCream": {
+      "n": "白銀グリズリーのクリーム煮",
+      "factor": 1.5,
+      "ingredients": {
+        "silverGrizzlyMeat": 1,
+        "creamSnowMushroom": 1
+      },
+      "unlockClear": 6,
+      "rareIngredient": false,
+      "desc": "アイスヘルの食材を使った小松の料理。"
+    },
+    "iceCrabSoup": {
+      "n": "シャーベットクラブの濃厚スープ",
+      "factor": 1.5,
+      "ingredients": {
+        "sherbetCrabMeat": 1,
+        "creamSnowMushroom": 1
+      },
+      "unlockClear": 6,
+      "rareIngredient": false,
+      "desc": "アイスヘルの食材を使った小松の料理。"
+    },
+    "iceSnakeSteak": {
+      "n": "ソフトクリームヘビーのクリームステーキ",
+      "factor": 1.5,
+      "ingredients": {
+        "softcreamSnakeMeat": 1,
+        "creamSnowMushroom": 1
+      },
+      "unlockClear": 6,
+      "rareIngredient": false,
+      "desc": "アイスヘルの食材を使った小松の料理。"
+    },
+    "iceWolfSteak": {
+      "n": "サーロインウルフの極上ステーキ",
+      "factor": 1.5,
+      "ingredients": {
+        "sirloinWolfMeat": 1,
+        "hotGinger": 1
+      },
+      "unlockClear": 6,
+      "rareIngredient": false,
+      "desc": "アイスヘルの食材を使った小松の料理。"
+    },
+    "iceMammothRoast": {
+      "n": "トロマンモスの大トロ炙り",
+      "factor": 1.5,
+      "ingredients": {
+        "toroMammothMeat": 1,
+        "snowLettuce": 1
+      },
+      "unlockClear": 6,
+      "rareIngredient": false,
+      "desc": "アイスヘルの食材を使った小松の料理。"
+    },
+    "iceAuroraParfait": {
+      "n": "七色オーロラパフェ",
+      "factor": 1.6,
+      "ingredients": {
+        "auroraBerry": 1,
+        "fruitIce": 1
+      },
+      "unlockClear": 6,
+      "rareIngredient": true,
+      "desc": "アイスヘルの食材を使った小松の料理。"
+    },
+    "iceMelonSherbet": {
+      "n": "氷晶メロンのシャーベット",
+      "factor": 1.6,
+      "ingredients": {
+        "iceCrystalMelon": 1,
+        "iceHoneyApple": 1
+      },
+      "unlockClear": 6,
+      "rareIngredient": true,
+      "desc": "アイスヘルの食材を使った小松の料理。"
+    }
+  },
+  "quests": [
+    [
+      "greatLegMeat",
+      5,
+      1200,
+      "food",
+      "iceShip"
+    ],
+    [
+      "freezerBisonMeat",
+      5,
+      1800,
+      "food",
+      "iceField"
+    ],
+    [
+      "iceGauchiMeat",
+      5,
+      2200,
+      "food",
+      "iceField"
+    ],
+    [
+      "iceJaguarMeat",
+      5,
+      2500,
+      "food",
+      "iceField"
+    ],
+    [
+      "silverGrizzlyMeat",
+      5,
+      3000,
+      "food",
+      "iceField"
+    ],
+    [
+      "sherbetCrabMeat",
+      5,
+      3500,
+      "food",
+      "iceMountain"
+    ],
+    [
+      "fruitIce",
+      5,
+      2500,
+      "food",
+      "iceMountain"
+    ],
+    [
+      "softcreamSnakeMeat",
+      5,
+      4000,
+      "food",
+      "iceMountain"
+    ],
+    [
+      "sirloinWolfMeat",
+      5,
+      4500,
+      "food",
+      "iceField"
+    ],
+    [
+      "toroMammothMeat",
+      5,
+      5000,
+      "food",
+      "iceMountain"
+    ],
+    [
+      "snowLettuce",
+      5,
+      1800,
+      "gather",
+      "iceField"
+    ],
+    [
+      "iceHoneyApple",
+      5,
+      2000,
+      "gather",
+      "iceField"
+    ],
+    [
+      "hotGinger",
+      5,
+      2500,
+      "gather",
+      "iceField"
+    ],
+    [
+      "creamSnowMushroom",
+      5,
+      3000,
+      "gather",
+      "iceMountain"
+    ],
+    [
+      "auroraBerry",
+      1,
+      8000,
+      "rare",
+      "iceField"
+    ],
+    [
+      "iceCrystalMelon",
+      1,
+      10000,
+      "rare",
+      "iceMountain"
+    ],
+    [
+      "tundraDragonMeat",
+      3,
+      15000,
+      "food",
+      "iceField"
+    ],
+    [
+      "helborosMeat",
+      3,
+      50000,
+      "food",
+      "iceHelboros"
+    ]
+  ],
+  "specialQuests": [
+    [
+      "tundraDragon",
+      30000,
+      "specialCapture",
+      "iceField"
+    ],
+    [
+      "parasiteEmperor",
+      150000,
+      "specialKill",
+      "iceParasite"
+    ],
+    [
+      "helboros",
+      120000,
+      "specialCapture",
+      "iceHelboros"
+    ]
+  ],
+  "stages": {
+    "iceShip": {
+      "n": "砕氷船",
+      "steps": 1,
+      "pool": [
+        [
+          "greatLeg",
+          100
+        ]
+      ],
+      "recommended": 75
+    },
+    "iceField": {
+      "n": "アイスヘル・氷原",
+      "steps": 12,
+      "pool": [
+        [
+          "freezerBison",
+          25
+        ],
+        [
+          "iceGauchi",
+          25
+        ],
+        [
+          "iceJaguar",
+          20
+        ],
+        [
+          "silverGrizzly",
+          20
+        ],
+        [
+          "sirloinWolf",
+          10
+        ]
+      ],
+      "boss": "tundraDragon",
+      "bossStep": 12,
+      "recommended": 80
+    },
+    "iceMountain": {
+      "n": "アイスヘル・氷山内部",
+      "steps": 10,
+      "pool": [
+        [
+          "sherbetCrab",
+          40
+        ],
+        [
+          "softcreamSnake",
+          40
+        ],
+        [
+          "toroMammoth",
+          20
+        ]
+      ],
+      "recommended": 85
+    },
+    "iceParasite": {
+      "n": "パラサイトエンペラー",
+      "steps": 1,
+      "pool": [],
+      "boss": "parasiteEmperor",
+      "bossStep": 1,
+      "recommended": 100
+    },
+    "iceHelboros": {
+      "n": "ヘルボロス",
+      "steps": 1,
+      "pool": [],
+      "boss": "helboros",
+      "bossStep": 1,
+      "recommended": 100
     }
   }
 };
