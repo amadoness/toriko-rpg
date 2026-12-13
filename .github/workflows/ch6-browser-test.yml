@@ -1,0 +1,77 @@
+name: Chapter 6 browser smoke test
+on:
+  push:
+    branches: [ch6-browser-check]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --no-save playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Run game in mobile viewport
+        run: |
+          python3 -m http.server 8765 > /tmp/toriko-http.log 2>&1 &
+          node <<'NODE'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+            const errors=[];
+            page.on('pageerror',e=>errors.push(String(e)));
+            const url='http://127.0.0.1:8765/rebuild/';
+            await page.goto(url,{waitUntil:'networkidle'});
+            await page.locator('#app h1').first().waitFor();
+            assert.match(await page.locator('#app').innerText(),/狩りの前に/);
+            const key='kari-rebuild-stage1-v1';
+            const cases=await page.evaluate(()=>{
+              const s=G.fresh();s.chapter=6;s.phase='town';
+              s.flags={regalClear:true,ch5Clear:true,bbCornEaten:true,ch5Flying:true,devilSkills:true,jewelToriko:true,jewelFeast:true,auto_toriko:true,shionariClear:true,higuiClear:true,greenwindClear:true,shosekiClear:true,kyobakuClear:true};
+              s.party=['basil','toriko'].map(id=>G.actor(id,180));
+              s.reserve=['coco','sunny','terry'].map(id=>({...G.actor(id,180),away:true}));
+              for(const a of G.allJoined(s)){a.bonus={hp:20,atk:25,def:20,spd:4,cal:20};const st=G.stats(a);a.hp=st.hp;a.cal=st.cal;G.sync(s,a);}
+              s.gold=9000000;s.bag={};const out=[{name:'previous chapter town',save:JSON.stringify(s)}];
+              G.story(s);const seen=new Set();let rounds=0,events=0,n=12345;
+              const rng=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};
+              for(let j=0;j<800&&!s.flags.centurySoupClear;j++){
+                if(s.ch6RetryChoice||s.retryEncounter)throw Error('unexpected defeat');
+                if(s.victory){G.dismissVictory(s);continue}
+                if(s.dialogue){const id=s.dialogue.id;if(!seen.has(id)){seen.add(id);out.push({name:id,save:JSON.stringify(s)})}G.dialogueNext(s,true);continue}
+                if(s.phase==='explore'){G.forward(s,rng);events++;continue}
+                if(s.phase==='battle'){
+                  const name=s.ch6Fight||s.battle.foes[0].id;if(!seen.has('battle:'+name)){seen.add('battle:'+name);out.push({name:'battle:'+name,save:JSON.stringify(s)})}
+                  const e=s.battle.foes.find(x=>x.hp>0);for(const a of s.party.filter(G.alive)){const av=G.available(s,a).filter(k=>G.cost(a,k)<=a.cal);const sk=s.ch6Fight==='tommy3'?'guard':av.includes('autophagy')?'autophagy':av.filter(k=>G.skills[k]?.m>0).sort((x,y)=>G.skills[y].m*(G.skills[y].h||1)-G.skills[x].m*(G.skills[x].h||1))[0]||'guard';s.battle.orders[a.id]={skill:sk,target:e.key}}G.resolve(s,rng);rounds++;continue
+                }throw Error('Unexpected phase '+s.phase)
+              }
+              if(!s.flags.centurySoupClear)throw Error('Chapter 6 did not finish');if(s.party.map(a=>a.id).join(',')!=='basil,toriko')throw Error('Wrong party');
+              out.push({name:'chapter clear',save:JSON.stringify(s)});if(s.victory)G.dismissVictory(s);out.push({name:'clear town',save:JSON.stringify(s)});return {out,rounds,events};
+            });
+            for(const c of cases.out){
+              await page.evaluate(([k,v])=>localStorage.setItem(k,v),[key,c.save]);
+              await page.reload({waitUntil:'domcontentloaded'});
+              await page.locator('#app').waitFor();
+              const body=await page.locator('#app').innerText();
+              assert.ok(body.length>10,c.name+' empty');
+              assert.ok(!body.includes('undefined'),c.name+' undefined');
+              const state=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+              assert.ok(state.party.length>0,c.name+' invalid save');
+              const broken=await page.locator('#app img').evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>i.decode().catch(()=>{})));return imgs.filter(i=>i.complete&&!i.naturalWidth).map(i=>i.getAttribute('src')).filter(x=>x&&x.includes('/ch6/'));});
+              assert.deepEqual(broken,[],c.name+' images');
+            }
+            const svgs=['setsuno_exterior','setsuno_interior','setsuno_kitchen','heavy_lodge','icebreaker','limousine_jellyfish','life_city','regeneration_room','hotel_kitchen','hotel_restaurant','ice_mountain_sky'];
+            const loaded=await page.evaluate(async names=>Promise.all(names.map(async name=>{const i=new Image();i.src='assets/ch6/backgrounds/'+name+'.svg';await i.decode();return [name,i.naturalWidth,i.naturalHeight]})),svgs);
+            assert.ok(loaded.every(x=>x[1]===960&&x[2]===640));
+            assert.deepEqual(errors,[]);
+            console.log(JSON.stringify({snapshots:cases.out.length,rounds:cases.rounds,events:cases.events,svgAssets:loaded.length,pageErrors:errors}));
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
