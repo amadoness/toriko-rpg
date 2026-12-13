@@ -16,7 +16,13 @@ jobs:
       - name: Install browser
         run: |
           npm install --no-save playwright@1.51.1
-          npx playwright install --with-deps chromium
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          elif command -v chromium >/dev/null; then
+            echo "CHROME_PATH=$(command -v chromium)" >> "$GITHUB_ENV"
+          else
+            npx playwright install chromium
+          fi
       - name: Run game in mobile viewport
         run: |
           python3 -m http.server 8765 > /tmp/toriko-http.log 2>&1 &
@@ -24,7 +30,7 @@ jobs:
           const {chromium}=require('playwright');
           const assert=require('node:assert/strict');
           (async()=>{
-            const browser=await chromium.launch({headless:true});
+            const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||undefined,args:['--no-sandbox']});
             const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
             const errors=[];
             page.on('pageerror',e=>errors.push(String(e)));
