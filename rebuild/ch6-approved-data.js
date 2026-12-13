@@ -1705,7 +1705,7 @@ const CH6_APPROVED = {
     [
       "tundraDragon",
       30000,
-      "specialCapture",
+      "specialKill",
       "iceField"
     ],
     [
@@ -1717,7 +1717,7 @@ const CH6_APPROVED = {
     [
       "helboros",
       120000,
-      "specialCapture",
+      "specialKill",
       "iceHelboros"
     ]
   ],
