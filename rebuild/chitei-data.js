@@ -546,7 +546,7 @@ const CHITEI={
       "slot": "前菜",
       "bonus": {
         "hp": 0.2,
-        "turnHp": 0.03
+        "turnHeal": 0.03
       }
     },
     "shieldPillbugMeat": {
@@ -632,7 +632,8 @@ const CHITEI={
         "swordSquidMeat": 1
       },
       "desc": "地底島の食材を使った小松の料理。",
-      "unlockClear": 6
+      "unlockClear": 6,
+      "komatsuOnly": true
     },
     "chiteiToro": {
       "n": "大トロの炙り焼き",
@@ -641,7 +642,8 @@ const CHITEI={
         "hammerMarlinToro": 1
       },
       "desc": "地底島の食材を使った小松の料理。",
-      "unlockClear": 6
+      "unlockClear": 6,
+      "komatsuOnly": true
     },
     "chiteiDeer": {
       "n": "根角シカのロースト",
@@ -651,7 +653,8 @@ const CHITEI={
         "glowingAsparagus": 1
       },
       "desc": "地底島の食材を使った小松の料理。",
-      "unlockClear": 6
+      "unlockClear": 6,
+      "komatsuOnly": true
     },
     "chiteiEgg": {
       "n": "ランタンバードの茶碗蒸し",
@@ -661,7 +664,8 @@ const CHITEI={
         "strataYuba": 1
       },
       "desc": "地底島の食材を使った小松の料理。",
-      "unlockClear": 6
+      "unlockClear": 6,
+      "komatsuOnly": true
     },
     "chiteiPillbug": {
       "n": "シールドダンゴムシの唐揚げ",
@@ -670,7 +674,8 @@ const CHITEI={
         "shieldPillbugMeat": 1
       },
       "desc": "地底島の食材を使った小松の料理。",
-      "unlockClear": 6
+      "unlockClear": 6,
+      "komatsuOnly": true
     },
     "chiteiPudding": {
       "n": "発光蜜のクリームプリン",
@@ -680,7 +685,8 @@ const CHITEI={
         "custardLotus": 1
       },
       "desc": "地底島の食材を使った小松の料理。",
-      "unlockClear": 6
+      "unlockClear": 6,
+      "komatsuOnly": true
     },
     "chiteiBison": {
       "n": "グランドバイソンのステーキ",
@@ -690,7 +696,8 @@ const CHITEI={
         "glowingAsparagus": 1
       },
       "desc": "地底島の食材を使った小松の料理。",
-      "unlockClear": 6
+      "unlockClear": 6,
+      "komatsuOnly": true
     },
     "chiteiDragon": {
       "n": "地穿龍の湯葉包み焼き",
@@ -700,7 +707,8 @@ const CHITEI={
         "strataYuba": 1
       },
       "desc": "地底島の食材を使った小松の料理。",
-      "unlockClear": 6
+      "unlockClear": 6,
+      "komatsuOnly": true
     },
     "chiteiJelly": {
       "n": "大地の琥珀の蜜ゼリー",
@@ -710,7 +718,8 @@ const CHITEI={
         "glowingHoney": 1
       },
       "desc": "地底島の食材を使った小松の料理。",
-      "unlockClear": 6
+      "unlockClear": 6,
+      "komatsuOnly": true
     },
     "chiteiRice": {
       "n": "白金タケノコの炊き込みご飯",
@@ -719,7 +728,8 @@ const CHITEI={
         "platinumBamboo": 1
       },
       "desc": "地底島の食材を使った小松の料理。",
-      "unlockClear": 6
+      "unlockClear": 6,
+      "komatsuOnly": true
     },
     "chiteiFeast": {
       "n": "ドリルモールと白金タケノコの旨煮",
@@ -729,7 +739,8 @@ const CHITEI={
         "platinumBamboo": 1
       },
       "desc": "地底島の食材を使った小松の料理。",
-      "unlockClear": 6
+      "unlockClear": 6,
+      "komatsuOnly": true
     }
   },
   "yields": {
@@ -1521,6 +1532,10 @@ const CHITEI={
       [
         "custardLotus",
         30
+      ],
+      [
+        "platinumBamboo",
+        0
       ]
     ]
   },
@@ -1686,35 +1701,35 @@ const CHITEI={
       "glowingAsparagus",
       5,
       1800,
-      "gather",
+      "food",
       "chiteiSurface"
     ],
     [
       "strataYuba",
       5,
       2200,
-      "gather",
+      "food",
       "chiteiDepths"
     ],
     [
       "earthAmber",
       4,
       3000,
-      "gather",
+      "food",
       "chiteiDepths"
     ],
     [
       "custardLotus",
       4,
       2500,
-      "gather",
+      "food",
       "chiteiDepths"
     ],
     [
       "platinumBamboo",
       3,
       6000,
-      "gather",
+      "food",
       "chiteiDepths"
     ],
     [
@@ -1754,7 +1769,8 @@ const CHITEI={
     "repeatYield": [
       4,
       6
-    ]
+    ],
+    "unlock": 7
   },
   "bambooYield": {
     "first": [
