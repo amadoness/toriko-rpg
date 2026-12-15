@@ -32,8 +32,9 @@ function createCh6Runtime(D){
    case "c6S09_1":stage(s,"iceMountain");return;
    case "c6S10_1":fight(s,"pairInsects",["jamGrasshopper","jongalStag","butterflyWorm"],["basil","toriko"],id);return;
    case "c6S12_1":party(s,["basil"]);beginStoryChain(s,"ch6Basil",{scene:id});fight(s,"basil1",Array(3).fill("jamGrasshopper"),null,id);return;
-   case "c6S13_1":fight(s,"razuro",["razuro"],["basil"],id);return;
-   case "c6S13_2":if(s.battle?.foes[0]?.hp<=0)win(s);return;
+   case "c6S13_1":fight(s,"razuro",["razuro"],["basil"],id);s.battle.foes[0].razuroPhase=1;s.battle.foes[0].razuroBalance20261215=true;return;
+   case "c6S13Full":if(!razuroTransition(s)&&s.battle?.foes[0]?.hp<=0)win(s);return;
+   case "c6S13_2":if(!razuroTransition(s)&&s.battle?.foes[0]?.hp<=0)win(s);return;
    case "c6S16_1":party(s,["toriko"]);beginStoryChain(s,"ch6Tommy",{scene:id});fight(s,"tommy1",["jamGrasshopper","jongalStag","butterflyWorm"],null,id);return;
    case "c6S16_2":fight(s,"tommy2",["tommyRod"],["toriko"],id);return;
    case "c6S16_3":{const a=s.party.find(a=>a.id==="toriko");a.hp=Math.max(a.hp,Math.ceil(stats(a).hp*.75));fight(s,"tommy3",["tommyRodFull"],["toriko"],id);s.battle.foes[0].hp=Math.max(0,700000-(s.ch6TommyDamage||0));if(s.battle.foes[0].hp===0)win(s);return;}
@@ -45,9 +46,16 @@ function createCh6Runtime(D){
   }
   next(s,id);
  }
+ function razuroTransition(s){
+  if(s.ch6Fight!=="razuro")return false;const b=s.battle,e=b?.foes[0];if(!e||e.id!=="razuro")return false;
+  const max=foeData(e).hp,phase=e.razuroPhase||1;
+  if(phase===1&&e.hp<=max*.7){e.razuroPhase=2;openDialogue(s,"c6S13Full");return true;}
+  if(phase===2&&e.hp<=max*.4){e.razuroPhase=3;if(!s.flags.ch6HeatImpact){s.flags.ch6HeatImpact=true;for(const a of s.party)sync(s,a);openDialogue(s,"c6S13_2");return true;}}
+  return false;
+ }
  function afterRound(s,r){
   if(!s.story||!s.ch6Fight||!s.party.some(alive))return false;const b=s.battle,e=b.foes[0];
-  if(s.ch6Fight==="razuro"&&!s.flags.ch6HeatImpact&&e.hp<=32000){s.flags.ch6HeatImpact=true;for(const a of s.party)sync(s,a);b.round++;b.orders={};openDialogue(s,"c6S13_2");return true;}
+  if(s.ch6Fight==="razuro"&&razuroTransition(s)){b.round++;b.orders={};return true;}
   if(s.ch6Fight==="tommy3"&&(b.round>=3||e.hp<=0)){win(s,r);return true;}
   return false;
  }
