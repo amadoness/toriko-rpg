@@ -547,7 +547,7 @@ const CH6_APPROVED = {
     },
     "razuro": {
       "n": "ラズロ",
-      "hp": 40000,
+      "hp": 120000,
       "atk": 900,
       "def": 260,
       "spd": 320,
@@ -555,7 +555,7 @@ const CH6_APPROVED = {
       "phases": [
         {
           "threshold": 1,
-          "reduction": 0.5,
+          "reduction": 0,
           "ai": [
             {
               "n": "振動拳",
@@ -577,9 +577,8 @@ const CH6_APPROVED = {
           ]
         },
         {
-          "threshold": 0.8,
-          "reduction": 0,
-          "unlock": "heatImpactFist",
+          "threshold": 0.7,
+          "reduction": 0.5,
           "ai": [
             {
               "n": "振動拳",
@@ -607,8 +606,8 @@ const CH6_APPROVED = {
           ]
         },
         {
-          "threshold": 0.5,
-          "reduction": 0,
+          "threshold": 0.4,
+          "reduction": 0.5,
           "ai": [
             {
               "n": "振動拳",
@@ -639,7 +638,8 @@ const CH6_APPROVED = {
               "w": 10,
               "charge": 1
             }
-          ]
+          ],
+          "unlock": "heatImpactFist"
         }
       ]
     }
