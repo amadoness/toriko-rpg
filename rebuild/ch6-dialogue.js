@@ -233,10 +233,6 @@ const CH6_DIALOGUE = {
         "setsuno",
         "さて、そろそろスープも仕上がる頃かねぇ",
         "節バア"
-      ],
-      [
-        "",
-        "次のシーンへ。"
       ]
     ],
     "sourceLines": [
@@ -256,8 +252,7 @@ const CH6_DIALOGUE = {
       173,
       175,
       177,
-      179,
-      180
+      179
     ],
     "chapterScene": 2,
     "part": 1
@@ -363,10 +358,6 @@ const CH6_DIALOGUE = {
         "setsuno",
         "ちょいと、わしの厨房を見ていくかね？",
         "節バア"
-      ],
-      [
-        "",
-        "次のシーンへ。"
       ]
     ],
     "sourceLines": [
@@ -388,8 +379,7 @@ const CH6_DIALOGUE = {
       246,
       248,
       250,
-      252,
-      253
+      252
     ],
     "chapterScene": 3,
     "part": 1
@@ -924,10 +914,6 @@ const CH6_DIALOGUE = {
         "toriko",
         "気を引き締めるぞ",
         "トリコ"
-      ],
-      [
-        "",
-        "探索開始。"
       ]
     ],
     "sourceLines": [
@@ -943,8 +929,7 @@ const CH6_DIALOGUE = {
       423,
       424,
       425,
-      426,
-      427
+      426
     ],
     "chapterScene": 7,
     "part": 2
@@ -1039,17 +1024,12 @@ const CH6_DIALOGUE = {
         "toriko",
         "よし！ 腹も満たされたし、先を急ぐぞ！",
         "トリコ"
-      ],
-      [
-        "",
-        "探索再開。"
       ]
     ],
     "sourceLines": [
       474,
       476,
-      478,
-      479
+      478
     ],
     "chapterScene": 8,
     "part": 2
@@ -2510,10 +2490,6 @@ const CH6_DIALOGUE = {
         "teppei",
         "……！？",
         "鉄平"
-      ],
-      [
-        "",
-        "次のシーンへ。"
       ]
     ],
     "sourceLines": [
@@ -2547,8 +2523,7 @@ const CH6_DIALOGUE = {
       1030,
       1032,
       1034,
-      1036,
-      1038
+      1036
     ],
     "chapterScene": 17,
     "part": 1
@@ -2791,10 +2766,6 @@ const CH6_DIALOGUE = {
         "teppei",
         "まだスープが残っているかもしれねぇ",
         "鉄平"
-      ],
-      [
-        "",
-        "次のシーンへ。"
       ]
     ],
     "sourceLines": [
@@ -2816,8 +2787,7 @@ const CH6_DIALOGUE = {
       1295,
       1298,
       1301,
-      1304,
-      1306
+      1304
     ],
     "chapterScene": 19,
     "part": 1
@@ -3094,10 +3064,6 @@ const CH6_DIALOGUE = {
       [
         "",
         "アルファロがトリコたちのもとへ向かう。"
-      ],
-      [
-        "",
-        "次のシーンへ。"
       ]
     ],
     "sourceLines": [
@@ -3111,8 +3077,7 @@ const CH6_DIALOGUE = {
       1427,
       1429,
       1432,
-      1434,
-      1436
+      1434
     ],
     "chapterScene": 21,
     "part": 2
@@ -3722,10 +3687,6 @@ const CH6_DIALOGUE = {
         "toriko",
         "へへ……悪いな、二人とも！",
         "トリコ"
-      ],
-      [
-        "",
-        "場面転換。"
       ]
     ],
     "sourceLines": [
@@ -3742,8 +3703,7 @@ const CH6_DIALOGUE = {
       1705,
       1708,
       1711,
-      1714,
-      1716
+      1714
     ],
     "chapterScene": 26,
     "part": 1
@@ -4174,7 +4134,7 @@ const CH6_DIALOGUE = {
       ],
       [
         "",
-        "【表示】トリコの人生のフルコース／スープ：センチュリースープ／登録完了"
+        "トリコのフルコースにセンチュリースープが登録された。"
       ]
     ],
     "sourceLines": [
