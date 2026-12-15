@@ -1503,7 +1503,7 @@ const G=(function core(){
  function ch6SoloRetryActor(route){
  if(!route)return null;
  if(["basil1","basil2","basil3","razuro"].includes(route.ch6Fight)||["c6S10_2","c6S12_1","c6S13_1"].includes(route.scene))return "basil";
- if(["tommy1","tommy2","tommy3"].includes(route.ch6Fight)||["c6S16_1","c6S16_2","c6S16_3"].includes(route.scene))return "toriko";
+ if(["tommy1","tommyInsects2","tommy2","tommy3"].includes(route.ch6Fight)||["c6S16_1","c6S16_2","c6S16_3"].includes(route.scene))return "toriko";
  return null;
  }
  function retryExploreRoster(stage,route,portRun){
@@ -1594,9 +1594,9 @@ const G=(function core(){
  if(b.nearbyHunt)return false;
  if(s.chainRetry?.state){
  const chain=s.chainRetry,key=s.ch6Fight,id=b.foes[0]?.id;
- const inChain=chain.id==="ch6Tommy"?["tommy1","tommy2","tommy3"].includes(key):chain.id==="ch6Basil"?["basil1","basil2","basil3","razuro"].includes(key):chain.id==="rainbow"?b.boss&&["trollKong","silverback"].includes(id):chain.id==="starjun"?id==="starjun":chain.id==="colosseum"?b.boss&&["gauchi","regalGT"].includes(id):false;
+ const inChain=chain.id==="ch6Tommy"?["tommy1","tommyInsects2","tommy2","tommy3"].includes(key):chain.id==="ch6Basil"?["basil1","basil2","basil3","razuro"].includes(key):chain.id==="rainbow"?b.boss&&["trollKong","silverback"].includes(id):chain.id==="starjun"?id==="starjun":chain.id==="colosseum"?b.boss&&["gauchi","regalGT"].includes(id):false;
  if(!inChain)return false;
- const later=chain.id==="ch6Tommy"?["tommy2","tommy3"].includes(key):chain.id==="ch6Basil"?["basil2","basil3","razuro"].includes(key):chain.id==="rainbow"?id==="silverback":chain.id==="starjun"?b.starPhase===3:chain.id==="colosseum"?id==="regalGT":false;
+ const later=chain.id==="ch6Tommy"?["tommyInsects2","tommy2","tommy3"].includes(key):chain.id==="ch6Basil"?["basil2","basil3","razuro"].includes(key):chain.id==="rainbow"?id==="silverback":chain.id==="starjun"?b.starPhase===3:chain.id==="colosseum"?id==="regalGT":false;
  if(later&&b.localRetry?.state&&b.localRetry?.route){
  const pending={key,chain:copy(chain),local:copy(b.localRetry)};
  s.phase="explore";s.battle=null;s.dialogue=null;s.victory=null;s.huntMode=false;s.ch6RetryChoice=pending;return true;
