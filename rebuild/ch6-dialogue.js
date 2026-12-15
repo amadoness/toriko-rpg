@@ -2945,7 +2945,7 @@ const CH6_DIALOGUE = {
   },
   "c6S21_1": {
     "title": "美食會の側近・アルファロ",
-    "bg": "アイスヘル・氷山上空",
+    "bg": "アイスヘル・氷原",
     "left": [
       "basil",
       "toriko"
