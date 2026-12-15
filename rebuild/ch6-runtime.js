@@ -31,7 +31,7 @@ function createCh6Runtime(D){
    case "c6S08_2":fullRecover(s);return;
    case "c6S09_1":stage(s,"iceMountain");return;
    case "c6S10_1":fight(s,"pairInsects",["jamGrasshopper","jongalStag","butterflyWorm"],["basil","toriko"],id);return;
-   case "c6S12_1":beginStoryChain(s,"ch6Basil",{scene:id});fight(s,"basil1",Array(3).fill("jamGrasshopper"),["basil"],id);return;
+   case "c6S12_1":delete s.ch6BasilIntroReplay;beginStoryChain(s,"ch6Basil",{scene:"c6S10_2"});fight(s,"basil1",Array(3).fill("jamGrasshopper"),["basil"],"c6S10_2");return;
    case "c6S13_1":fight(s,"razuro",["razuro"],["basil"],id);s.battle.foes[0].razuroPhase=1;s.battle.foes[0].razuroBalance20261215=true;return;
    case "c6S13Full":if(!razuroTransition(s)&&s.battle?.foes[0]?.hp<=0)win(s);return;
    case "c6S13_2":if(!razuroTransition(s)&&s.battle?.foes[0]?.hp<=0)win(s);return;
