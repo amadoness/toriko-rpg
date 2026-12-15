@@ -1000,10 +1000,6 @@ const CH6_DIALOGUE = {
         "basil",
         "なるほど、一石二鳥ですね！",
         "バジル"
-      ],
-      [
-        "",
-        "戦闘開始。"
       ]
     ],
     "sourceLines": [
@@ -1270,10 +1266,6 @@ const CH6_DIALOGUE = {
         "basil",
         "来ますよ、トリコさん！",
         "バジル"
-      ],
-      [
-        "",
-        "戦闘開始。"
       ]
     ],
     "sourceLines": [
@@ -1671,10 +1663,6 @@ const CH6_DIALOGUE = {
         "basil",
         "望むところだ！！",
         "バジル"
-      ],
-      [
-        "",
-        "戦闘開始。"
       ]
     ],
     "sourceLines": [
