@@ -3074,7 +3074,7 @@ const CH6_DIALOGUE = {
   },
   "c6S22_1": {
     "title": "美食人間国宝・節乃",
-    "bg": "アイスヘル・氷山上部",
+    "bg": "アイスヘル・氷原",
     "left": [
       "basil",
       "toriko"
