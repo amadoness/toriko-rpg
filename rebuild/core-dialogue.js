@@ -1546,9 +1546,15 @@ const G=(function core(){
  s.huntMode=false;
  log(s,"ラズロ戦の再戦地点を復元した。獲得済みの成長・報酬は維持。");
  }
+ function restoreStoryBossRetryScene(s,route){
+ if(!s.story||!route||route.scene||!route.boss||!route.ids?.length)return route;
+ const byStage={intro:["boar","boar"],baron2:["garara","garara"],fuguCave:["devilSerpent","fuguBoss"],colosseum:["regalGT","regalAttack"],regalBlack:["rockDrum","rRock"],regalWhite:["heavycliff","rHigh"]};
+ const pair=byStage[s.stage];if(pair&&route.ids.every(id=>id===pair[0]))return {...route,scene:pair[1]};
+ return route;
+ }
  function prepareRetryRoute(s,route,at,context){
  if(!route){s.retryEncounter=null;return;}
- const next=copy(route);
+ const next=restoreStoryBossRetryScene(s,copy(route));
  if(next.scene==="c6S12_1")next.scene="c6S10_2";
  if(next.scene==="rFinal"&&s.stage==="regalSolo"){s.stage="regalDeep";s.step=8;}
  next.step=retryStep(s,next,at);
@@ -1650,7 +1656,7 @@ const G=(function core(){
   else if(s.step!==before.step&&!retry.route?.scene){retry.state.step=before.step;if(retry.route)retry.route.step=s.step;}
  }
  }
- function forwardStep(s,r=Math.random){if(s.phase!=="explore"||s.dialogue||s.victory)return;s.rareFound=null;s.lastFind=null;const st=stages[s.stage];if(s.storyReplay&&s.storyReplay.stage!==s.stage)delete s.storyReplay;const replay=s.story&&s.storyReplay;if(replay?.route&&s.step+1>=replay.target&&!s.retryEncounter){s.step=replay.target;s.retryEncounter=replay.route;delete replay.route;delete replay.target;}if(s.retryEncounter){const route=s.retryEncounter;delete s.retryEncounter;if(Number.isInteger(route.step))s.step=route.step;if(route.ch6Fight)s.ch6Fight=route.ch6Fight;if(route.ch6TommyDamage!==undefined)s.ch6TommyDamage=route.ch6TommyDamage;if(route.scene){if(route.scene==="rFinal")s.retryingFinal=true;if(route.scene==="c6S10_2")s.ch6BasilIntroReplay=true;openDialogue(s,route.scene);}else{const solo=ch6SoloRetryActor(route);if(solo)ch5Party(s,[solo]);battle(s,route.ids,route.boss,route.extra||{});}return}if(s.special){if(s.step>=s.special.distance){startSpecialFinal(s);return}s.step++;randomEvent(s,r);return}if(isFreeExplore(s)){s.freeRun??={bossDone:false,bossWins:0};if(["iceParasite","iceHelboros"].includes(s.stage)&&s.freeRun.bossDone){returnTown(s,true);return}const boss=freeBossId(s.stage);if(boss&&!s.freeRun.bossDone&&s.step>=(st.bossStep||st.steps)){battle(s,[boss],true,{freeBoss:"fixed"});return}s.step++;if(boss&&!s.freeRun.bossDone&&s.step===(st.bossStep||st.steps)){battle(s,[boss],true,{freeBoss:"fixed"});return}randomEvent(s,r);return}if(ch6.forward(s,r,randomEvent))return;if(s.story&&s.stage==="wooJungle"){if(s.step>=15){openDialogue(s,s.flags.bbCornEaten?"c5Grin":"c5Corn");return} s.step++;if(s.step===8&&!s.flags.dialogue_c5GoblinFinish){openDialogue(s,"c5Goblin");return}if(s.step===15){openDialogue(s,s.flags.bbCornEaten?"c5Grin":"c5Corn");return}randomEvent(s,r);return}if(s.story&&s.stage.startsWith("regal")){regalForward(s,r);return}if(s.stage==="fuguCave"&&s.story){s.step++;if(s.step===7&&!s.flags.dialogue_fuguKidnap){openDialogue(s,"fuguKidnap");return}if(s.step===11&&!s.flags.devilDefeated){openDialogue(s,"fuguBoss");return}if(s.step>=12){s.step=12;openDialogue(s,"fuguReunion");return}randomEvent(s,r);return}if(s.stage==="biotope8"){if(s.story&&s.chapter===3){if(s.step>=5&&!seenDialogue(s,"rainbowKnock")){s.step=6;openDialogue(s,"rainbowKnock");return}if(s.step>=6){s.step=7;openDialogue(s,"rainbowBoss");return}}else if(s.step>=8){returnTown(s,true);return}}if(s.story&&s.chapter===2){if(s.stage==="baron1"&&s.step>=1&&!seenDialogue(s,"trouble")){openDialogue(s,"trouble");return}if(s.stage==="baron1"&&s.step>=2&&!seenDialogue(s,"leech")){openDialogue(s,"leech");return}if(s.stage==="baron2"&&!seenDialogue(s,"camp")){openDialogue(s,"camp");return}}if(s.step>=st.steps){if(st.boss){const scene=s.story&&s.chapter===0&&s.stage==="intro"?"boar":s.story&&s.chapter===2&&s.stage==="baron2"?"garara":null;if(scene&&!seenDialogue(s,scene)){openDialogue(s,scene);return}battle(s,[st.boss],true);return}if(st.next&&s.story){log(s,st.event);s.stage=st.next;s.step=0;return}returnTown(s,true);return}s.step++;randomEvent(s,r)}
+ function forwardStep(s,r=Math.random){if(s.phase!=="explore"||s.dialogue||s.victory)return;s.rareFound=null;s.lastFind=null;const st=stages[s.stage];if(s.storyReplay&&s.storyReplay.stage!==s.stage)delete s.storyReplay;const replay=s.story&&s.storyReplay;if(replay?.route&&s.step+1>=replay.target&&!s.retryEncounter){s.step=replay.target;s.retryEncounter=replay.route;delete replay.route;delete replay.target;}if(s.retryEncounter){const route=restoreStoryBossRetryScene(s,s.retryEncounter);delete s.retryEncounter;if(Number.isInteger(route.step))s.step=route.step;if(route.ch6Fight)s.ch6Fight=route.ch6Fight;if(route.ch6TommyDamage!==undefined)s.ch6TommyDamage=route.ch6TommyDamage;if(route.scene){if(route.scene==="rFinal")s.retryingFinal=true;if(route.scene==="c6S10_2")s.ch6BasilIntroReplay=true;openDialogue(s,route.scene);}else{const solo=ch6SoloRetryActor(route);if(solo)ch5Party(s,[solo]);battle(s,route.ids,route.boss,route.extra||{});}return}if(s.special){if(s.step>=s.special.distance){startSpecialFinal(s);return}s.step++;randomEvent(s,r);return}if(isFreeExplore(s)){s.freeRun??={bossDone:false,bossWins:0};if(["iceParasite","iceHelboros"].includes(s.stage)&&s.freeRun.bossDone){returnTown(s,true);return}const boss=freeBossId(s.stage);if(boss&&!s.freeRun.bossDone&&s.step>=(st.bossStep||st.steps)){battle(s,[boss],true,{freeBoss:"fixed"});return}s.step++;if(boss&&!s.freeRun.bossDone&&s.step===(st.bossStep||st.steps)){battle(s,[boss],true,{freeBoss:"fixed"});return}randomEvent(s,r);return}if(ch6.forward(s,r,randomEvent))return;if(s.story&&s.stage==="wooJungle"){if(s.step>=15){openDialogue(s,s.flags.bbCornEaten?"c5Grin":"c5Corn");return} s.step++;if(s.step===8&&!s.flags.dialogue_c5GoblinFinish){openDialogue(s,"c5Goblin");return}if(s.step===15){openDialogue(s,s.flags.bbCornEaten?"c5Grin":"c5Corn");return}randomEvent(s,r);return}if(s.story&&s.stage.startsWith("regal")){regalForward(s,r);return}if(s.stage==="fuguCave"&&s.story){s.step++;if(s.step===7&&!s.flags.dialogue_fuguKidnap){openDialogue(s,"fuguKidnap");return}if(s.step===11&&!s.flags.devilDefeated){openDialogue(s,"fuguBoss");return}if(s.step>=12){s.step=12;openDialogue(s,"fuguReunion");return}randomEvent(s,r);return}if(s.stage==="biotope8"){if(s.story&&s.chapter===3){if(s.step>=5&&!seenDialogue(s,"rainbowKnock")){s.step=6;openDialogue(s,"rainbowKnock");return}if(s.step>=6){s.step=7;openDialogue(s,"rainbowBoss");return}}else if(s.step>=8){returnTown(s,true);return}}if(s.story&&s.chapter===2){if(s.stage==="baron1"&&s.step>=1&&!seenDialogue(s,"trouble")){openDialogue(s,"trouble");return}if(s.stage==="baron1"&&s.step>=2&&!seenDialogue(s,"leech")){openDialogue(s,"leech");return}if(s.stage==="baron2"&&!seenDialogue(s,"camp")){openDialogue(s,"camp");return}}if(s.step>=st.steps){if(st.boss){const scene=s.story&&s.chapter===0&&s.stage==="intro"?"boar":s.story&&s.chapter===2&&s.stage==="baron2"?"garara":null;if(scene&&!seenDialogue(s,scene)){openDialogue(s,scene);return}battle(s,[st.boss],true);return}if(st.next&&s.story){log(s,st.event);s.stage=st.next;s.step=0;return}returnTown(s,true);return}s.step++;randomEvent(s,r)}
 
  const alive=a=>a.hp>0&&a.cal>0;
  const damage=(atk,m,def,guard=false,r=Math.random,power=1)=>Math.max(1,Math.round((atk*m-def)*(.95+.1*r())*(guard?.5:1)*power*Math.max(0,1-Math.log10(Math.max(1,def))/100)));
@@ -1702,14 +1708,14 @@ function resolve(s,r=Math.random){const b=s.battle;if(!b||s.phase!=="battle"||s.
  if(/^c6S/.test(d.id)){ch6.dialogueNext(s,d.id);return true}if(/^p(?:Shionari|Higui|Greenwind|Shoseki|Kyobaku|Chitei)/.test(d.id)){portDialogueNext(s,d.id);return true}if(/^c5/.test(d.id)){ch5DialogueNext(s,d.id);return true}if(/^r[A-Z]/.test(d.id)){regalDialogueNext(s,d.id);return true}
  switch(d.id){
  case "intro":enter(s,"intro",true);break;
- case "boar":battle(s,["boar"],true);break;
+ case "boar":battle(s,["boar"],true,{retryScene:"boar"});break;
  case "meetToriko":openDialogue(s,"apprentice");break;
  case "apprentice":s.chapter=1;join(s,"toriko",20);log(s,"トリコが仲間に加わった！");openDialogue(s,"heat");break;
  case "heat":for(const a of s.party)sync(s,a);log(s,"バジルが灼拳を習得した！");storyReturn(s);break;
  case "year":openDialogue(s,"meetKomatsu");break;
  case "meetKomatsu":openDialogue(s,"ship");break;
  case "ship":s.chapter=2;ensureOpenMarket(s);for(const a of s.party)sync(s,a);log(s,"小松が同行。バロン諸島へ向かう。");enter(s,"baron1",true);break;
- case "garara":battle(s,["garara"],true);break;
+ case "garara":battle(s,["garara"],true,{retryScene:"garara"});break;
  case "rainbowRequest":openDialogue(s,"rainbowWall");break;
  case "rainbowWall":enter(s,"biotope8",true);s.step=1;break;
  case "rainbowKnock":break;
@@ -1720,7 +1726,7 @@ function resolve(s,r=Math.random){const b=s.battle;if(!b||s.phase!=="battle"||s.
  case "fuguCoco":join(s,"coco",Math.max(1,(s.party.find(a=>a.id==="toriko")?.lv||20)-5));openDialogue(s,"fuguEntry");break;
  case "fuguEntry":enter(s,"fuguCave",true);s.step=1;break;
  case "fuguKidnap":break;
- case "fuguBoss":s.flags.devilSkills=true;for(const a of allJoined(s))sync(s,a);battle(s,["devilSerpent"],true);break;
+ case "fuguBoss":s.flags.devilSkills=true;for(const a of allJoined(s))sync(s,a);battle(s,["devilSerpent"],true,{retryScene:"fuguBoss"});break;
  case "fuguDevilVictory":break;
  case "fuguReunion":openDialogue(s,"fuguCapture");break;
  case "fuguCapture":openDialogue(s,"fuguCook");break;
@@ -1731,7 +1737,7 @@ function resolve(s,r=Math.random){const b=s.battle;if(!b||s.phase!=="battle"||s.
  case "regalSpectate":openDialogue(s,"regalArena");break;
  case "regalArena":beginStoryChain(s,"colosseum",null);enter(s,"colosseum",true);battle(s,["gauchi","gerold","elephantSaurus"],true);break;
  case "regalBirth":openDialogue(s,"regalAttack");break;
- case "regalAttack":battle(s,["regalGT"],true);break;
+ case "regalAttack":battle(s,["regalGT"],true,{retryScene:"regalAttack"});break;
  case "regalFinish":openDialogue(s,"regalTerry");break;
  case "regalTerry":if(!s.flags.colosseumDone){if(!join(s,"terry",Math.max(1,(s.party.find(a=>a.id==="toriko")?.lv||20)-10))&&!s.party.some(a=>a.id==="terry"))throw Error("テリー加入失敗");s.flags.colosseumDone=true;log(s,"テリークロスが仲間に加わった！")}s.phase="town";s.stage=null;s.checkpoint=null;s.story=false;s.freeRun=null;storyReturn(s);log(s,"第4章前半：グルメコロシアム終了。リーガル島へ向かおう。");break;
  case "fuguFarewell":delete s.storyPause;delete s.storyReplay;fullRecover(s);leave(s,"coco");s.chapter=5;s.phase="town";s.stage=null;s.checkpoint=null;s.story=false;s.freeRun=null;refreshTown(s);log(s,"第3章 フグ鯨編 CLEAR！ ココが離脱。経験値共有は継続。");break;
