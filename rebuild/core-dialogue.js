@@ -1526,7 +1526,7 @@ const G=(function core(){
  for(const route of [s.retryEncounter,s.storyReplay?.route,s.storyPause?.route,s.chainRetry?.route,s.storyPause?.chainRetry?.route,s.ch6RetryChoice?.chain?.route,s.ch6RetryChoice?.local?.route])normalize(route);
  // An old whole-chain retry already opened the one-line insect scene instead of the conversation.
  // Do not rewind a normal first visit or the new replay that has already shown the conversation.
- if(s.story&&s.stage==="iceMountain"&&s.phase==="explore"&&!s.battle&&!s.victory&&!s.chainRetry&&!s.ch6BasilIntroReplay&&s.dialogue?.id==="c6S12_1"&&s.log?.some(l=>l.startsWith("ボス戦をやり直す：連戦開始前")||l.startsWith("連戦敗北：連戦開始前"))){
+ if(s.story&&s.stage==="iceMountain"&&s.phase==="explore"&&!s.battle&&!s.victory&&!s.chainRetry&&!s.ch6BasilIntroReplay&&s.dialogue?.id==="c6S12_1"&&s.log?.some(l=>l.startsWith("ボス戦前に戻る：連戦開始前")||l.startsWith("ボス戦をやり直す：連戦開始前")||l.startsWith("連戦敗北：連戦開始前"))){
  s.ch6BasilIntroReplay=true;openDialogue(s,"c6S10_2");
  }
  }
@@ -1571,7 +1571,7 @@ const G=(function core(){
  if(old.phase==="town"){s.phase="town";s.retryEncounter=null;}else{s.phase="explore";prepareRetryRoute(s,chain.route,chain.id==="rainbow"?7:undefined);}
  if(s.retryEncounter?.scene==="rStar"){resetPrematureJewel(s);delete s.flags.auto_toriko;}
  if(legacy)for(const a of s.party){const st=stats(a);a.hp=st.hp;a.cal=st.cal;}
- log(s,legacy?"連戦敗北：旧セーブの準備地点へ戻った。戦闘開始時の値がないためHP・CALを回復した。":"ボス戦をやり直す：連戦開始前のHP・CAL・経験値・食材を復元した。準備してから進める。");return true;
+ log(s,legacy?"連戦敗北：旧セーブの準備地点へ戻った。戦闘開始時の値がないためHP・CALを回復した。":"ボス戦前に戻る：連戦開始前のHP・CAL・経験値・食材を復元した。準備してから進める。");return true;
  }
  function restoreLocalRetry(s,retry,chain,nearby=false,direct=false){
  if(!retry?.state)return false;
