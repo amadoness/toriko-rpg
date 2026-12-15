@@ -2393,7 +2393,7 @@ Object.assign(DIALOGUE,{
     ]
   },
   "rJewel": {
-    "title": "ジュエルミート発見",
+    "title": "眩い光",
     "bg": "rJewel",
     "left": [
       "toriko"
@@ -2673,7 +2673,7 @@ Object.assign(DIALOGUE,{
     ]
   },
   "rRinSaved": {
-    "title": "リンの生還",
+    "title": "リンのもとへ",
     "bg": "rDeep",
     "left": [
       "toriko",
