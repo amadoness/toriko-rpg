@@ -1123,10 +1123,6 @@ const CH6_DIALOGUE = {
         "toriko",
         "さあ、もうひと踏ん張りだ。行くぞ！",
         "トリコ"
-      ],
-      [
-        "",
-        "氷山内部へ進む。"
       ]
     ],
     "sourceLines": [
@@ -1146,8 +1142,7 @@ const CH6_DIALOGUE = {
       517,
       519,
       521,
-      523,
-      524
+      523
     ],
     "chapterScene": 9,
     "part": 1
