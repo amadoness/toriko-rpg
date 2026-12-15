@@ -306,6 +306,16 @@ const CH5={
         "zebra": "一般適合"
       }
     },
+    "strawBerry": {
+      "n": "ストロヘビィーのイチゴ",
+      "cl": 6,
+      "xp": 100,
+      "price": 8000,
+      "exactXp": true,
+      "desc": "ストロヘビィーの頭に実る絶品のイチゴ。",
+      "compatible": {"sunny": {"hp": 0.04, "cal": 0.05}},
+      "adaptType": {"sunny": "一般適合"}
+    },
     "strawMeat": {
       "n": "ストロヘビィーの肉",
       "cl": 6,
@@ -587,6 +597,10 @@ const CH5={
         "multiPower": 0.04
       }
     },
+    "strawBerry": {
+      "slot": "デザート",
+      "bonus": {"hp": 0.08, "cal": 0.10}
+    },
     "strawMeat": {
       "slot": "肉料理",
       "bonus": {
@@ -727,6 +741,7 @@ const CH5={
       5
     ]
   },
+  "extraDrops": {"strawHebi": [["strawBerry", 1, 1]]},
   "gather": [
     [
       "butterSap",
