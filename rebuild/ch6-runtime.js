@@ -35,7 +35,7 @@ function createCh6Runtime(D){
    case "c6S13_1":fight(s,"razuro",["razuro"],["basil"],id);s.battle.foes[0].razuroPhase=1;s.battle.foes[0].razuroBalance20261215=true;return;
    case "c6S13Full":if(!razuroTransition(s)&&s.battle?.foes[0]?.hp<=0)win(s);return;
    case "c6S13_2":if(!razuroTransition(s)&&s.battle?.foes[0]?.hp<=0)win(s);return;
-   case "c6S16_1":beginStoryChain(s,"ch6Tommy",{scene:id});fight(s,"tommy1",["jamGrasshopper","jongalStag","butterflyWorm"],["toriko"],id);return;
+   case "c6S16_1":beginStoryChain(s,"ch6Tommy",{scene:id});fight(s,"tommy1",Array(3).fill("jamGrasshopper"),["toriko"],id);return;
    case "c6S16_2":fight(s,"tommy2",["tommyRod"],["toriko"],id);return;
    case "c6S16_3":{const a=s.party.find(a=>a.id==="toriko");a.hp=Math.max(a.hp,Math.ceil(stats(a).hp*.75));fight(s,"tommy3",["tommyRodFull"],["toriko"],id);s.battle.foes[0].hp=Math.max(0,700000-(s.ch6TommyDamage||0));if(s.battle.foes[0].hp===0)win(s);return;}
    case "c6S16_4":s.flags.ch6LegSkills=true;for(const a of s.party)sync(s,a);break;
@@ -74,7 +74,8 @@ function createCh6Runtime(D){
    case "basil2":fight(s,"basil3",Array(2).fill("butterflyWorm"));break;
    case "basil3":openDialogue(s,s.flags.kyobakuClear?"c6S12_2":noPort);break;
    case "razuro":endStoryChain(s,"ch6Basil");openDialogue(s,"c6S14_1");break;
-   case "tommy1":openDialogue(s,"c6S16_2");break;
+   case "tommy1":fight(s,"tommyInsects2",["jongalStag","jongalStag","butterflyWorm"],["toriko"]);break;
+   case "tommyInsects2":openDialogue(s,"c6S16_2");break;
    case "tommy2":openDialogue(s,"c6S16_3");break;
    case "tommy3":endStoryChain(s,"ch6Tommy");s.flags.ch6LegSkills=true;for(const a of s.party)sync(s,a);openDialogue(s,"c6S16_4");break;
   }
