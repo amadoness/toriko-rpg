@@ -46,9 +46,9 @@ function createRegalRuntime(ctx){
  case "rMeal":if(!s.flags.regalMeal){for(const a of allJoined(s))xp(s,a,2000);fullRecover(s);s.flags.regalMeal=true}next("rSunny");break;
  case "rSunny":regalParty(s,["basil","toriko","sunny","terry"]);if(s.phase==="town")enter(s,"regalBlack",true);else regalStage(s,"regalBlack");s.step=1;next("rStart");break;
  case "rStart":case "rRin":break;
- case "rRock":battle(s,["rockDrum","rockDrum","rockDrum"],true);break;
+ case "rRock":battle(s,["rockDrum","rockDrum","rockDrum"],true,{retryScene:"rRock"});break;
  case "rSplit":regalParty(s,["basil","toriko"]);regalStage(s,"regalWhite",1);break;
- case "rHigh":regalParty(s,["basil","toriko","sunny"]);battle(s,["heavycliff","heavycliff","heavycliff"],true);break;
+ case "rHigh":regalParty(s,["basil","toriko","sunny"]);battle(s,["heavycliff","heavycliff","heavycliff"],true,{retryScene:"rHigh"});break;
  case "rCoco":regalParty(s,["basil","toriko","sunny","coco"]);s.flags.regalCoco=true;for(const a of s.party)sync(s,a);next("rPoison");break;
  case "rPoison":next("rGido");break;
  case "rGido":next("rRozIntro");break;
