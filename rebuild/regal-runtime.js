@@ -4,7 +4,7 @@ function createRegalRuntime(ctx){
  function regalParty(s,ids){const people=allJoined(s);for(const id of ids){if(!people.some(a=>a.id===id)){const t=people.find(a=>a.id==="toriko");people.push(actor(id,Math.max(1,(t?.lv||20)-(id==="coco"?5:0))))}}s.party=ids.map(id=>people.find(a=>a.id===id));s.reserve=people.filter(a=>!ids.includes(a.id));for(const a of s.party)delete a.away;for(const a of s.reserve)a.away=true;for(const a of s.party)sync(s,a)}
  function regalStage(s,id,step=0){if(s.storyReplay?.stage!==id)delete s.storyReplay;s.stage=id;s.step=step;s.phase="explore";s.story=true;s.freeRun=null;s.battle=null;s.rareFound=null;s.lastFind=null;log(s,stages[id].n+"へ進んだ")}
  function regalScene(s,id){s.battle=null;s.phase="explore";openDialogue(s,id)}
- function regalSolo(s,id,enemy,phase=0){const scene=enemy==="starjun"&&phase===3?"rFinal":{gido:"rGidoFight",sedoll:"rSedoll",rozma:"rRozma"}[enemy],retry=scene?snapshot(s):null;if(retry){if(enemy==="sedoll")retry.step=9;if(enemy==="rozma")retry.step=7;}regalParty(s,[id]);regalStage(s,"regalSolo");battle(s,[enemy],true,retry?{retryState:retry,retryScene:scene}:{});s.battle.starPhase=phase;if(enemy==="starjun"){s.battle.foes[0].hp=s.flags.starHp??30000;if(phase===2){s.battle.auto.toriko={end:5,used:true};log(s,"トリコ：オートファジー発動！ "+autoBuffText()+"（5ラウンド）");}if(phase===3)s.flags.starFinalStart=s.battle.foes[0].hp}}
+ function regalSolo(s,id,enemy,phase=0){const scene=enemy==="starjun"&&phase===3?"rFinal":{gido:"rGidoFight",sedoll:"rSedoll",rozma:"rRozma"}[enemy],retry=scene?snapshot(s):null;if(retry){if(enemy==="sedoll")retry.step=9;if(enemy==="rozma")retry.step=7;if(enemy==="starjun"&&phase===3){retry.stage="regalDeep";retry.step=8;}}regalParty(s,[id]);regalStage(s,"regalSolo");battle(s,[enemy],true,retry?{retryState:retry,retryScene:scene}:{});s.battle.starPhase=phase;if(enemy==="starjun"){s.battle.foes[0].hp=s.flags.starHp??30000;if(phase===2){s.battle.auto.toriko={end:5,used:true};log(s,"トリコ：オートファジー発動！ "+autoBuffText()+"（5ラウンド）");}if(phase===3)s.flags.starFinalStart=s.battle.foes[0].hp}}
  const autoFactors={atk:1.5,def:1.3,spd:1.5};
  function autoBuffText(){return "攻撃力+"+Math.round((autoFactors.atk-1)*100)+"%・防御力+"+Math.round((autoFactors.def-1)*100)+"%・素早さ+"+Math.round((autoFactors.spd-1)*100)+"%"}
  function autoRemaining(s,a){const z=s.battle?.auto?.[a.id];return z&&alive(a)?Math.max(0,z.end-s.battle.round+1):0}
@@ -73,7 +73,7 @@ function createRegalRuntime(ctx){
  case "rBasil":next("rJewel");break;
  case "rJewel":next("rAwake");break;
  case "rAwake":next("rFinal");regalJewel(s,true);break;
- case "rFinal":{const t=allJoined(s).find(a=>a.id==="toriko");if(t&&s.flags.jewelToriko){jewelRecover(t);log(s,"ジュエルミートの効果：トリコのHP・カロリー全回復！")}regalSolo(s,"toriko","starjun",3);break;}
+ case "rFinal":{const t=allJoined(s).find(a=>a.id==="toriko");if(t&&s.flags.jewelToriko&&!s.retryingFinal){jewelRecover(t);log(s,"ジュエルミートの効果：トリコのHP・カロリー全回復！")}delete s.retryingFinal;regalSolo(s,"toriko","starjun",3);break;}
  case "rArm":{const b=s.battle,e=b.foes[0],t=s.party[0];e.armCut=true;e.hp=Math.max(0,e.hp-damage(stats(t).atk,6,foeData(e).def));if(e.hp<=0)regalWin(s,Math.random());}break;
  case "rFinish":next("rRinSaved");break;
  case "rRinSaved":next("rReunion");break;
