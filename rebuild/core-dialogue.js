@@ -1573,7 +1573,7 @@ const G=(function core(){
  if(legacy)for(const a of s.party){const st=stats(a);a.hp=st.hp;a.cal=st.cal;}
  log(s,legacy?"連戦敗北：旧セーブの準備地点へ戻った。戦闘開始時の値がないためHP・CALを回復した。":"ボス戦をやり直す：連戦開始前のHP・CAL・経験値・食材を復元した。準備してから進める。");return true;
  }
- function restoreLocalRetry(s,retry,chain,nearby=false){
+ function restoreLocalRetry(s,retry,chain,nearby=false,direct=false){
  if(!retry?.state)return false;
  const cp=s.checkpoint,old=copy(retry.state);Object.assign(s,old);
  if(!old.ch6Fight)delete s.ch6Fight;if(old.ch6TommyDamage===undefined)delete s.ch6TommyDamage;
@@ -1581,12 +1581,14 @@ const G=(function core(){
  if(chain)s.chainRetry=copy(chain);else delete s.chainRetry;
  s.checkpoint=cp;s.battle=null;s.dialogue=null;s.victory=null;s.rareFound=null;s.lastFind=null;s.phase="explore";s.huntMode=false;
  if(retry.route){prepareRetryRoute(s,retry.route,retry.at,old);}else{s.retryEncounter=old.retryEncounter||null;if(nearby){delete s.ch6Fight;delete s.ch6TommyDamage;}}
- repairRetryParty(s);log(s,"戦闘直前のマスに戻った。戦闘開始時のHP・CAL・経験値・食材を復元した。");return true;
+ repairRetryParty(s);log(s,direct?"戦いをやり直す：敗北した戦闘の開始時のHP・CAL・経験値・食材を復元した。":"戦闘直前のマスに戻った。戦闘開始時のHP・CAL・経験値・食材を復元した。");return true;
  }
  function selectCh6Retry(s,choice){
  const pending=s.ch6RetryChoice;if(!pending||s.phase!=="explore"||!["local","first"].includes(choice))return false;
  if(choice==="first")return restoreStoryChain(s,pending.chain);
- return restoreLocalRetry(s,pending.local,pending.chain);
+ if(!pending.local?.route||!restoreLocalRetry(s,pending.local,pending.chain,false,true))return false;
+ // Resume the saved encounter immediately, without exposing the exploration menu.
+ forwardStep(s);return true;
  }
  function retryStoryChain(s,b){
  if(b.nearbyHunt)return false;
